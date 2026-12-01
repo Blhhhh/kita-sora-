@@ -1,0 +1,440 @@
+{
+  "testedAt": "2026-12-01T01:38:32.302Z",
+  "variant": "/review/network-1201/after",
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "navigation": {
+    "ttfb": 37,
+    "dom": 278,
+    "load": 1063
+  },
+  "paints": [
+    {
+      "name": "first-paint",
+      "ms": 292
+    },
+    {
+      "name": "first-contentful-paint",
+      "ms": 292
+    }
+  ],
+  "lcp": {
+    "ms": 1176,
+    "element": "MAIN",
+    "url": "https://v1-universe.kita-sora-pages.pages.dev/assets/universe/mobile-1126/sea-tile-1201.webp",
+    "size": 243555
+  },
+  "visibleImages": [
+    {
+      "src": "https://v1-universe.kita-sora-pages.pages.dev/assets/brand/logo-wordmark.png",
+      "loaded": true
+    },
+    {
+      "src": "https://v1-universe.kita-sora-pages.pages.dev/assets/optimized/island-winter-640.webp",
+      "loaded": true
+    },
+    {
+      "src": "https://v1-universe.kita-sora-pages.pages.dev/assets/optimized/island-harbor-640.webp",
+      "loaded": true
+    },
+    {
+      "src": "https://v1-universe.kita-sora-pages.pages.dev/assets/world-map-v1/mugi.webp",
+      "loaded": true
+    }
+  ],
+  "fonts": "loaded",
+  "resources": [
+    {
+      "name": "https://v1-universe.kita-sora-pages.pages.dev/review/network-1201/measure.js",
+      "ms": 32,
+      "bytes": 300,
+      "end": 74
+    },
+    {
+      "name": "https://v1-universe.kita-sora-pages.pages.dev/assets/world-map-correction/islands.css",
+      "ms": 31,
+      "bytes": 300,
+      "end": 73
+    },
+    {
+      "name": "https://v1-universe.kita-sora-pages.pages.dev/assets/world-map-pass-a/static-world.css",
+      "ms": 32,
+      "bytes": 300,
+      "end": 74
+    },
+    {
+      "name": "https://v1-universe.kita-sora-pages.pages.dev/assets/world-map-v1/map.css",
+      "ms": 33,
+      "bytes": 300,
+      "end": 75
+    },
+    {
+      "name": "https://v1-universe.kita-sora-pages.pages.dev/assets/launch-20260915/dressing.css",
+      "ms": 35,
+      "bytes": 300,
+      "end": 78
+    },
+    {
+      "name": "https://v1-universe.kita-sora-pages.pages.dev/assets/launch-20260915/shell.css",
+      "ms": 31,
+      "bytes": 300,
+      "end": 74
+    },
+    {
+      "name": "https://v1-universe.kita-sora-pages.pages.dev/assets/v1-consolidation/shell.css",
+      "ms": 33,
+      "bytes": 300,
+      "end": 76
+    },
+    {
+      "name": "https://v1-universe.kita-sora-pages.pages.dev/assets/universe/v2.css",
+      "ms": 31,
+      "bytes": 300,
+      "end": 73
+    },
+    {
+      "name": "https://v1-universe.kita-sora-pages.pages.dev/assets/universe/universe.css",
+      "ms": 32,
+      "bytes": 300,
+      "end": 75
+    },
+    {
+      "name": "https://v1-universe.kita-sora-pages.pages.dev/assets/universe/scene-links-1125.css",
+      "ms": 32,
+      "bytes": 300,
+      "end": 75
+    },
+    {
+      "name": "https://v1-universe.kita-sora-pages.pages.dev/assets/universe/footer-1125.css",
+      "ms": 35,
+      "bytes": 300,
+      "end": 78
+    },
+    {
+      "name": "https://v1-universe.kita-sora-pages.pages.dev/assets/universe/preview-recovery-1125.css",
+      "ms": 32,
+      "bytes": 300,
+      "end": 74
+    },
+    {
+      "name": "https://v1-universe.kita-sora-pages.pages.dev/assets/universe/navigation-1127.css",
+      "ms": 32,
+      "bytes": 300,
+      "end": 75
+    },
+    {
+      "name": "https://v1-universe.kita-sora-pages.pages.dev/assets/universe/readability-1125.css?v=1201-performance",
+      "ms": 33,
+      "bytes": 300,
+      "end": 76
+    },
+    {
+      "name": "https://v1-universe.kita-sora-pages.pages.dev/assets/universe/mobile-1126/mobile.css",
+      "ms": 34,
+      "bytes": 300,
+      "end": 76
+    },
+    {
+      "name": "https://v1-universe.kita-sora-pages.pages.dev/assets/universe/map-paper-light-1127.css",
+      "ms": 34,
+      "bytes": 300,
+      "end": 77
+    },
+    {
+      "name": "https://v1-universe.kita-sora-pages.pages.dev/assets/universe/mobile-feedback-1127.css?v=1201-performance",
+      "ms": 32,
+      "bytes": 300,
+      "end": 75
+    },
+    {
+      "name": "https://v1-universe.kita-sora-pages.pages.dev/assets/ui-v3-1130/reading-order.css?v=1201-performance",
+      "ms": 32,
+      "bytes": 300,
+      "end": 75
+    },
+    {
+      "name": "https://v1-universe.kita-sora-pages.pages.dev/assets/optimized/island-winter-640.webp",
+      "ms": 32,
+      "bytes": 300,
+      "end": 75
+    },
+    {
+      "name": "https://v1-universe.kita-sora-pages.pages.dev/assets/ui-v3-1130/paper.css?v=1201-performance",
+      "ms": 33,
+      "bytes": 300,
+      "end": 76
+    },
+    {
+      "name": "https://v1-universe.kita-sora-pages.pages.dev/assets/brand/logo-wordmark.png",
+      "ms": 33,
+      "bytes": 300,
+      "end": 76
+    },
+    {
+      "name": "https://v1-universe.kita-sora-pages.pages.dev/assets/world-map-v1/yakumo.webp",
+      "ms": 34,
+      "bytes": 300,
+      "end": 77
+    },
+    {
+      "name": "https://v1-universe.kita-sora-pages.pages.dev/assets/world-map-v1/crochet-daisy.webp",
+      "ms": 178,
+      "bytes": 300,
+      "end": 221
+    },
+    {
+      "name": "https://v1-universe.kita-sora-pages.pages.dev/assets/world-map-v1/mugi.webp",
+      "ms": 179,
+      "bytes": 300,
+      "end": 222
+    },
+    {
+      "name": "https://v1-universe.kita-sora-pages.pages.dev/assets/crochet/little-pig-cutout.png.webp",
+      "ms": 179,
+      "bytes": 300,
+      "end": 222
+    },
+    {
+      "name": "https://v1-universe.kita-sora-pages.pages.dev/assets/world-map-v1/yarn.webp",
+      "ms": 179,
+      "bytes": 300,
+      "end": 222
+    },
+    {
+      "name": "https://v1-universe.kita-sora-pages.pages.dev/assets/crochet/little-tiger-cutout.png.webp",
+      "ms": 179,
+      "bytes": 300,
+      "end": 222
+    },
+    {
+      "name": "https://v1-universe.kita-sora-pages.pages.dev/assets/launch-20260915/postcard-06-ithaca.png.webp",
+      "ms": 180,
+      "bytes": 300,
+      "end": 223
+    },
+    {
+      "name": "https://v1-universe.kita-sora-pages.pages.dev/assets/launch-20260915/postcard-05-almost-there.png.webp",
+      "ms": 181,
+      "bytes": 300,
+      "end": 224
+    },
+    {
+      "name": "https://v1-universe.kita-sora-pages.pages.dev/assets/launch-20260915/postcard-02-no-way-back.png.webp",
+      "ms": 178,
+      "bytes": 300,
+      "end": 221
+    },
+    {
+      "name": "https://v1-universe.kita-sora-pages.pages.dev/assets/launch-20260915/bookmark-upright.png.webp",
+      "ms": 179,
+      "bytes": 300,
+      "end": 222
+    },
+    {
+      "name": "https://v1-universe.kita-sora-pages.pages.dev/assets/world-map-v1/envelope.webp",
+      "ms": 179,
+      "bytes": 300,
+      "end": 222
+    },
+    {
+      "name": "https://v1-universe.kita-sora-pages.pages.dev/assets/launch-20260915/postcard-03-breathing-again.png.webp",
+      "ms": 179,
+      "bytes": 300,
+      "end": 222
+    },
+    {
+      "name": "https://v1-universe.kita-sora-pages.pages.dev/assets/launch-20260915/sticker-home.png.webp",
+      "ms": 179,
+      "bytes": 300,
+      "end": 223
+    },
+    {
+      "name": "https://v1-universe.kita-sora-pages.pages.dev/assets/launch-20260915/postcard-01-leaving-things-behind.png.webp",
+      "ms": 180,
+      "bytes": 300,
+      "end": 223
+    },
+    {
+      "name": "https://v1-universe.kita-sora-pages.pages.dev/assets/launch-20260915/sticker-bear.png.webp",
+      "ms": 180,
+      "bytes": 300,
+      "end": 223
+    },
+    {
+      "name": "https://v1-universe.kita-sora-pages.pages.dev/assets/launch-20260915/burger-source-review.jpg.webp",
+      "ms": 180,
+      "bytes": 300,
+      "end": 223
+    },
+    {
+      "name": "https://v1-universe.kita-sora-pages.pages.dev/assets/launch-20260915/mugi.png.webp",
+      "ms": 180,
+      "bytes": 300,
+      "end": 223
+    },
+    {
+      "name": "https://v1-universe.kita-sora-pages.pages.dev/assets/world-map-pass-a/static-world.js",
+      "ms": 178,
+      "bytes": 300,
+      "end": 221
+    },
+    {
+      "name": "https://v1-universe.kita-sora-pages.pages.dev/assets/launch-20260915/shell.js?v=1201-performance",
+      "ms": 178,
+      "bytes": 300,
+      "end": 221
+    },
+    {
+      "name": "https://v1-universe.kita-sora-pages.pages.dev/assets/launch-20260915/route.js?v=1201-performance",
+      "ms": 179,
+      "bytes": 300,
+      "end": 223
+    },
+    {
+      "name": "https://v1-universe.kita-sora-pages.pages.dev/assets/launch-20260915/coffee-source-review.jpg.webp",
+      "ms": 230,
+      "bytes": 300,
+      "end": 274
+    },
+    {
+      "name": "https://v1-universe.kita-sora-pages.pages.dev/assets/launch-20260915/bananas-source-review.jpg.webp",
+      "ms": 230,
+      "bytes": 300,
+      "end": 274
+    },
+    {
+      "name": "https://v1-universe.kita-sora-pages.pages.dev/assets/world-map-pass-a/boat.webp",
+      "ms": 231,
+      "bytes": 300,
+      "end": 274
+    },
+    {
+      "name": "https://v1-universe.kita-sora-pages.pages.dev/assets/v1-consolidation/shell.js",
+      "ms": 231,
+      "bytes": 300,
+      "end": 274
+    },
+    {
+      "name": "https://v1-universe.kita-sora-pages.pages.dev/assets/universe/universe.js?v=1201-performance",
+      "ms": 231,
+      "bytes": 300,
+      "end": 274
+    },
+    {
+      "name": "https://v1-universe.kita-sora-pages.pages.dev/assets/universe/island-layout.js?v=1201-performance",
+      "ms": 231,
+      "bytes": 300,
+      "end": 275
+    },
+    {
+      "name": "https://v1-universe.kita-sora-pages.pages.dev/assets/universe/mobile-1126/sea.js",
+      "ms": 179,
+      "bytes": 300,
+      "end": 222
+    },
+    {
+      "name": "https://v1-universe.kita-sora-pages.pages.dev/assets/ui-v3-1130/lighthouse-day-1-1201.webp",
+      "ms": 231,
+      "bytes": 300,
+      "end": 275
+    },
+    {
+      "name": "https://v1-universe.kita-sora-pages.pages.dev/assets/ui-v3-1130/fragments-page-1-1201.webp",
+      "ms": 231,
+      "bytes": 300,
+      "end": 275
+    },
+    {
+      "name": "https://v1-universe.kita-sora-pages.pages.dev/assets/ui-v3-1130/latest-notes.js",
+      "ms": 231,
+      "bytes": 300,
+      "end": 274
+    },
+    {
+      "name": "https://v1-universe.kita-sora-pages.pages.dev/assets/universe/readability-1125.js?v=1201-performance",
+      "ms": 231,
+      "bytes": 300,
+      "end": 275
+    },
+    {
+      "name": "https://v1-universe.kita-sora-pages.pages.dev/assets/ui-v3-1130/fonts.css",
+      "ms": 138,
+      "bytes": 300,
+      "end": 221
+    },
+    {
+      "name": "https://v1-universe.kita-sora-pages.pages.dev/assets/universe/mobile-1126/sea-tile-1201.webp",
+      "ms": 832,
+      "bytes": 317806,
+      "end": 1061
+    },
+    {
+      "name": "https://v1-universe.kita-sora-pages.pages.dev/assets/ui-v3-1130/font-4.ttf",
+      "ms": 51,
+      "bytes": 300,
+      "end": 281
+    },
+    {
+      "name": "https://v1-universe.kita-sora-pages.pages.dev/assets/ui-v3-1130/font-2.ttf",
+      "ms": 55,
+      "bytes": 300,
+      "end": 285
+    },
+    {
+      "name": "https://v1-universe.kita-sora-pages.pages.dev/assets/ui-v3-1130/font-0.ttf",
+      "ms": 52,
+      "bytes": 300,
+      "end": 283
+    },
+    {
+      "name": "https://v1-universe.kita-sora-pages.pages.dev/assets/ui-v3-1130/font-3.ttf",
+      "ms": 56,
+      "bytes": 300,
+      "end": 288
+    },
+    {
+      "name": "https://v1-universe.kita-sora-pages.pages.dev/assets/optimized/island-harbor-640.webp",
+      "ms": 51,
+      "bytes": 300,
+      "end": 286
+    },
+    {
+      "name": "https://v1-universe.kita-sora-pages.pages.dev/assets/optimized/island-market-640.webp",
+      "ms": 53,
+      "bytes": 300,
+      "end": 288
+    },
+    {
+      "name": "https://v1-universe.kita-sora-pages.pages.dev/assets/ui-v3-1130/font-6.ttf",
+      "ms": 29,
+      "bytes": 300,
+      "end": 283
+    },
+    {
+      "name": "https://v1-universe.kita-sora-pages.pages.dev/assets/universe/island-layout.json",
+      "ms": 15,
+      "bytes": 300,
+      "end": 292
+    },
+    {
+      "name": "https://v1-universe.kita-sora-pages.pages.dev/assets/ui-v3-1130/latest-notes.json",
+      "ms": 21,
+      "bytes": 300,
+      "end": 298
+    },
+    {
+      "name": "https://v1-universe.kita-sora-pages.pages.dev/assets/ui-v3-1130/lighthouse-day-2-1201.webp",
+      "ms": 15,
+      "bytes": 300,
+      "end": 461
+    },
+    {
+      "name": "https://v1-universe.kita-sora-pages.pages.dev/assets/brand/mugi-boat-32.png",
+      "ms": 14,
+      "bytes": 300,
+      "end": 1079
+    }
+  ]
+}
