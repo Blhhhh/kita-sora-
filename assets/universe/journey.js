@@ -37,12 +37,13 @@
     route.setAttribute('viewBox', `0 0 ${bounds.width} ${bounds.height}`);
     if (matchMedia('(max-width:700px)').matches) {
       const stops = [...map.querySelectorAll('.journey-stop')];
-      const x = bounds.width / 2;
+      const x = 8;
       // Sail only through open water between the centered station/text groups.
       const gaps = stops.slice(0, -1).map((stop, index) => {
         const start = stop.querySelector('article').getBoundingClientRect().bottom - bounds.top + 24;
         const end = stops[index + 1].querySelector('.station-island').getBoundingClientRect().top - bounds.top - 24;
-        return `M ${x} ${start} L ${x} ${Math.max(start + 1, end)}`;
+        const endY = Math.max(start + 1, end);
+        return `M ${x} ${start} C ${x + 18} ${start + (endY-start)*.3}, ${x - 8} ${start + (endY-start)*.7}, ${x} ${endY}`;
       });
       sailed.setAttribute('d', gaps.slice(0, 2).join(' '));
       future.setAttribute('d', gaps.slice(2).join(' '));
@@ -54,11 +55,11 @@
     const textLeft = Math.min(...[...map.querySelectorAll('.journey-stop article')].map(article =>
       article.getBoundingClientRect().left - bounds.left));
     const laneX = Math.max(16, textLeft - boat.offsetWidth / 2 - 28);
-    const sailingPoints = points.map(point => ({x: laneX, y: point.y}));
+    const sailingPoints = points.map((point,index) => ({x: Math.max(12,laneX + (index % 2 ? 20 : -12)), y: point.y}));
     sailed.setAttribute('d', curve(sailingPoints.slice(0, 3)));
     future.setAttribute('d', curve(sailingPoints.slice(2)));
     branches.setAttribute('d', points.map(point =>
-      `M ${laneX} ${point.y} L ${point.x} ${point.y}`).join(' '));
+      `M ${sailingPoints[points.indexOf(point)].x} ${point.y} L ${point.x} ${point.y}`).join(' '));
     length = sailed.getTotalLength();
     placeBoat((elapsed % 90000) / 90000 * length);
   }
