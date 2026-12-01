@@ -3,7 +3,7 @@ body {
  margin:0;
  color:#153449;
  font:400 18px/1.9 Nunito,system-ui,sans-serif;
- background:#dcebee url('../world-map-pass-a/ocean-optimized.webp') center/cover no-repeat;
+ background:#dcebee url('../world-map-pass-a/ocean-optimized-1201.webp') center/cover no-repeat;
  min-height:100svh;
 }
 main {max-width:1160px;margin:auto;padding:125px 35px 40px}

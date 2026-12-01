@@ -148,7 +148,7 @@ body.island-editing {
  }
 }
 body[data-page=index] {
- background:#dcebee url('../world-map-pass-a/ocean-optimized.webp') center/cover no-repeat;
+ background:#dcebee url('../world-map-pass-a/ocean-optimized-1201.webp') center/cover no-repeat;
 }
 body[data-page=ithaca] {
  height:auto;
@@ -193,7 +193,7 @@ body[data-page=index],body[data-page=yakumo],body[data-page=china] {
 
 /* Keep the map's sea visible below its first viewport. */
 [data-page=index] .site-footer {
- background:url('../world-map-pass-a/ocean-optimized.webp') center bottom/cover no-repeat;
+ background:url('../world-map-pass-a/ocean-optimized-1201.webp') center bottom/cover no-repeat;
 }
 @media(max-width:700px) {
  [data-page=index] .site-footer {background-image:url('../world-map-pass-a/ocean-mobile.webp');}

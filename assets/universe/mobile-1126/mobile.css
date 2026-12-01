@@ -5,7 +5,7 @@
 .mobile-sea{display:none}
 /* Desktop map and footer share one fixed painting, never two abutting images. */
 @media(min-width:701px){
- body[data-page=index]{background:#b5dbe3 url('../../world-map-pass-a/ocean.webp') center/cover fixed no-repeat!important}
+ body[data-page=index]{background:#b5dbe3 url('../../world-map-pass-a/ocean-1201.webp') center/cover fixed no-repeat!important}
  body[data-page=index] .map{background:transparent!important}
  body[data-page=index] .map .sea{background:none!important}
  body[data-page=index] .water-depth{display:none!important}
@@ -14,10 +14,10 @@
 @keyframes motion-page-fade{from{opacity:0}to{opacity:1}}
 @media(prefers-reduced-motion:reduce){.motion-page-enter{animation-duration:.15s}}
 @media(max-width:700px){
- body,body[data-page],body[data-page=crochet]{background:#a7d9e3 url('sea-tile.webp') left top/418px 418px repeat!important;background-attachment:scroll!important}
+ body,body[data-page],body[data-page=crochet]{background:#a7d9e3 url('sea-tile-1201.webp') left top/418px 418px repeat!important;background-attachment:scroll!important}
  body.sea-ready,body[data-page].sea-ready{background-image:none!important;position:relative;isolation:isolate}
  .mobile-sea{display:block;position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;background:#a7d9e3}
- .sea-phase{display:block;position:absolute;inset:0;background:url('sea-tile.webp') 0 0/418px 418px repeat}
+ .sea-phase{display:block;position:absolute;inset:0;background:url('sea-tile-1201.webp') 0 0/418px 418px repeat}
  .sea-phase-11{background-position:-209px -209px}
  .sea-phase-01{background-position:0 -209px;mask-image:linear-gradient(90deg,transparent,#000 28px,#000 390px,transparent 418px);mask-size:418px 418px;mask-repeat:repeat}
  .sea-phase-10{background-position:-209px 0;mask-image:linear-gradient(0deg,transparent,#000 28px,#000 390px,transparent 418px);mask-size:418px 418px;mask-repeat:repeat}

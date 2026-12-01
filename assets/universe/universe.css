@@ -135,7 +135,7 @@ html{scroll-padding-top:90px}body{overflow-x:clip}
 .mugi-peek{position:absolute;width:26%;height:auto;left:39%;bottom:100%;z-index:5;transition:opacity .25s ease;pointer-events:none}
 .envelope-scene.is-open .mugi-peek{opacity:0}
 @media(min-width:701px){[data-page=shop] .postcards .object-label{top:66%}}
-@media(max-width:700px){[data-page=crochet] .harbor-entrance::before{background-image:url('harbor-daylight-mobile-1119.webp');background-position:center}[data-page=crochet] .harbor-heading{max-width:calc(100% - 36px);left:18px}}
+@media(max-width:700px){[data-page=crochet] .harbor-entrance::before{background-image:url('harbor-daylight-mobile-1119-1201.webp');background-position:center}[data-page=crochet] .harbor-heading{max-width:calc(100% - 36px);left:18px}}
 
 /* Lynn approved navigation revision 02 · 2026-11-22. */
 .universe-nav{background:transparent;backdrop-filter:none;border-bottom:0;min-height:64px;padding:12px clamp(20px,3vw,40px)!important;text-transform:none;letter-spacing:.025em;box-shadow:none}
