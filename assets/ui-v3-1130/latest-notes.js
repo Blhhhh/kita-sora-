@@ -4,6 +4,7 @@
  const src = new URL('latest-notes.json', document.currentScript.src);
  fetch(src).then(r => { if (!r.ok) throw new Error('Notes unavailable'); return r.json(); }).then(data => {
   for (const item of data.items || []) {
+   if (item.series === "Fragments") continue;
    const article = [...document.querySelectorAll('[data-note-series]')].find(n => n.dataset.noteSeries === item.series);
    if (!article || !Number.isInteger(item.number) || !item.url?.startsWith('https://substack.com/')) continue;
    article.querySelector('[data-note-number]').textContent = `${item.series === 'Lighthouse Notes' ? 'DAY' : 'PAGE'} ${String(item.number).padStart(2, '0')}`;

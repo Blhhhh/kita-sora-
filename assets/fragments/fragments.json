@@ -1,0 +1,96 @@
+{
+  "updated": "2026-12-01",
+  "issues": [
+    {
+      "id": "01",
+      "title": "Issue 01 · Seoul · Winter 2026",
+      "cover": "assets/fragments/issue-01-cover.webp",
+      "capacity": 12
+    }
+  ],
+  "pages": [
+    {
+      "issue": "01",
+      "number": 0,
+      "title": "Fragments · Kita-Sora",
+      "excerpt": "A picture, a small story, a few pieces of an ordinary day.",
+      "date": "2026-11-30",
+      "url": "https://substack.com/@lynnfromkitasora/note/c-399720856",
+      "location": "Seoul",
+      "stop": "korea",
+      "stickers": []
+    },
+    {
+      "issue": "01",
+      "number": 1,
+      "title": "A soup-and-rice afternoon with Mum",
+      "excerpt": "These days in Korea have been moving slowly.",
+      "date": "2026-11-30",
+      "url": "https://substack.com/@lynnfromkitasora/note/c-399728308",
+      "location": "Seoul",
+      "stop": "korea",
+      "stickers": [
+        "the-bear"
+      ],
+      "image": "assets/fragments/img-7.webp",
+      "pin_image": "assets/fragments/pinterest-page01.webp",
+      "design": {
+        "t": "fzpage",
+        "n": 1,
+        "title": "A soup-and-rice afternoon with Mum",
+        "line": "By the time we finished, I felt warm all over.",
+        "eph": [
+          "stamp-07"
+        ],
+        "own": "the-bear",
+        "acc": "#bca080",
+        "img": "assets/fragments/img-7.webp"
+      }
+    }
+  ],
+  "reader": {
+    "meta": {
+      "title": "Fragments",
+      "author": "Lynn",
+      "source": "",
+      "issue": "01",
+      "date": "Winter 2026",
+      "built": "2026-12-01",
+      "coverLine": "",
+      "input": ""
+    },
+    "poems": [],
+    "stickers": {
+      "the-bear": "assets/fragments/the-bear-1.webp"
+    },
+    "eph": {
+      "rail-05": "assets/fragments/rail-05-2.webp",
+      "tags-08": "assets/fragments/tags-08-3.webp",
+      "stamp-07": "assets/fragments/stamp-07-4.webp",
+      "xmas-04": "assets/fragments/xmas-04-5.webp",
+      "flower-01": "assets/fragments/flower-01-6.webp"
+    },
+    "ephUse": {
+      "cover": [
+        "rail-05",
+        "tags-08"
+      ],
+      "next": [
+        "xmas-04"
+      ]
+    },
+    "ofl": "",
+    "outlines": {}
+  },
+  "intro": {
+    "t": "fzintro",
+    "p": [
+      "You might have seen in some of my previous Notes that I love gathering little pieces of my daily life into collages and zines. It’s something I want to keep doing.",
+      "A picture, a small story, a few pieces of an ordinary day. I love recording my daily life, and I want to pay attention to what makes it meaningful. Little by little, I hope these fragments will become a zine I can hold and look back on."
+    ]
+  },
+  "coverDesign": {
+    "t": "fzcover",
+    "img": "assets/fragments/img-7.webp"
+  }
+}

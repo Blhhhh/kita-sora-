@@ -1,0 +1,2087 @@
+<!DOCTYPE html>
+<html lang="en">
+<!--
+  Fragments · Kita-Sora. Page-turn engine: paper-flipbook by Johnny Wang (JW VISUAL LAB),
+  https://github.com/JohnnyWang8802/paper-flipbook — MIT License, Copyright (c) 2026 Johnny Wang.
+  Permission is hereby granted, free of charge, to any person obtaining a copy of this software ... (full text in LICENSE).
+-->
+
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Fragments · Kita-Sora</title>
+<meta name="description" content="Fragments · Kita-Sora — little pieces of ordinary days, a zine you can flip through.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Fragments · Kita-Sora">
+<meta property="og:description" content="Fragments · Kita-Sora — little pieces of ordinary days.">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f1efeb">
+<link rel="icon" type="image/png" href="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23f6f0e4'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='%23c56b5b' font-family='serif' font-style='italic'%3Ef%3C/text%3E%3C/svg%3E">
+<!--
+  Typeface: Paper Mono v1.000 by Paper Design — https://github.com/paper-design/paper-mono
+  Embedded below as a base64 WOFF2 (variable, wght 100–800) under the SIL Open Font License 1.1:
+
+Copyright 2025 The Paper-Mono.Git Project Authors (https://github.com/paper-design/paper-mono.git)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+https://openfontlicense.org
+
+
+- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- --
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- --
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded, 
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting - - in part or in whole - - any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+-->
+<style>
+
+@font-face{font-family:"SE";src:url(assets/fragments/font-8.ttf) format("truetype");font-display:block}
+@font-face{font-family:"Cav";src:url(assets/fragments/font-9.ttf) format("truetype");font-weight:400 700;font-display:block}
+@font-face{font-family:"HA";src:url(assets/fragments/font-10.ttf) format("truetype");font-display:block}
+@font-face{font-family:"Anton";src:url(assets/fragments/font-11.ttf) format("truetype");font-display:block}
+@font-face{font-family:"Vibes";src:url(assets/fragments/font-12.ttf) format("truetype");font-display:block}
+@font-face{font-family:"Corm";src:url(assets/fragments/font-13.ttf) format("truetype");font-style:italic;font-display:block}
+@font-face{font-family:"Corm";src:url(assets/fragments/font-14.ttf) format("truetype");font-weight:600;font-display:block}
+@font-face{font-family:"Paper Mono";src:url(assets/fragments/font-15.ttf) format("woff2");font-weight:100 800;font-style:normal;font-display:block}
+/* palette: cool grey paper, soft cornflower as a material, deep blue only for full-bleed blue pages,
+   ochre only on the dark spread */
+:root{--paper:#edefef;--paper2:#e1e4e5;--card:#f7f8f8;--ink:#1d1d1d;--ink2:#55595d;--meta:#8b8f93;--ink3:#a3a7aa;--line:rgba(29,29,29,.17);
+  --cb:#6f93dc;--cbt:#4f74c6;--blue:#6f93dc;--pale:#cfdcf2;--deep:#2347ff;--night:#222;--ochre:#c9a15a;
+  --grid:rgba(29,29,29,.045);--desk:#f1efeb;--k:1;--pw:594px;--ph:846px}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;background-color:var(--desk)}
+/* ground: plain warm light grey, a soft pool of shade under the book and a gentle vignette (so the book's own shadow is the only
+   structure), plus a barely-there procedural grain. Both layers are fixed and never move, so nothing shimmers during a turn; the grain
+   also dithers the gradients so they do not band. */
+body::before{content:"";position:fixed;left:0;right:0;top:0;bottom:52px;pointer-events:none;z-index:0;
+  background:radial-gradient(ellipse 46% 44% at 50% 52%,rgba(70,58,44,.055),rgba(70,58,44,.025) 55%,transparent 80%),
+             radial-gradient(ellipse 85% 80% at 50% 50%,transparent 58%,rgba(70,58,44,.085) 100%)}
+#deskgrid{position:fixed;left:0;right:0;top:0;bottom:52px;pointer-events:none;z-index:0;background-repeat:repeat;
+  -webkit-mask-image:radial-gradient(ellipse 100% 100% at 50% 50%,#000 62%,rgba(0,0,0,.8) 85%,rgba(0,0,0,.45) 100%);
+          mask-image:radial-gradient(ellipse 100% 100% at 50% 50%,#000 62%,rgba(0,0,0,.8) 85%,rgba(0,0,0,.45) 100%)}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;background-image:var(--deskgrain,none);background-size:256px 256px;opacity:.55}
+body{font-family:"Paper Mono",ui-monospace,monospace;color:var(--ink);-webkit-font-smoothing:antialiased;font-feature-settings:"zero" 1}
+#loading{position:fixed;z-index:1;inset:0;display:grid;place-items:center;font-size:11px;letter-spacing:.06em;color:var(--meta)}
+/* stage & book (engine) */
+#stage{position:fixed;z-index:1;left:0;right:0;top:0;bottom:52px;display:flex;align-items:center;justify-content:center;user-select:none;-webkit-user-select:none;touch-action:none}
+#book{position:relative;width:calc(var(--pw)*2);height:var(--ph);transition:transform .7s cubic-bezier(.45,.05,.25,1);perspective:calc(var(--pw)*6.5);perspective-origin:50% 50%}
+#book.single{width:var(--pw)}
+.block{position:absolute;top:0;height:var(--ph);background:var(--paper2);pointer-events:none}
+.block.r{left:50%;border-radius:0 2px 2px 0;box-shadow:0 26px 46px -24px rgba(50,42,34,.36),0 2px 5px rgba(50,42,34,.12)}
+.block.l{right:50%;border-radius:2px 0 0 2px;box-shadow:0 26px 46px -24px rgba(50,42,34,.36),0 2px 5px rgba(50,42,34,.12)}
+#book.single .block.r{left:0}
+.leaf{position:absolute;top:0;width:var(--pw);height:var(--ph);transform-origin:0 50%;transform-style:preserve-3d;-webkit-transform-style:preserve-3d;will-change:transform}
+.face{position:absolute;inset:0;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:var(--paper)}
+.face.back{transform:rotateY(180deg)}
+.face::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:4;background-image:var(--grain,none);background-size:calc(var(--pw) / 1.46) calc(var(--pw) / 1.46);mix-blend-mode:multiply}
+.face>.sheet,.clip>.sheet{transform:scale(var(--k));transform-origin:0 0}
+.face.front::after,.face.back::after{content:"";position:absolute;top:0;bottom:0;width:8%;pointer-events:none}
+.face.front::after{left:0;background:linear-gradient(90deg,rgba(25,32,45,.13),rgba(25,32,45,.04) 30%,transparent)}
+.face.back::after{right:0;background:linear-gradient(270deg,rgba(25,32,45,.13),rgba(25,32,45,.04) 30%,transparent)}
+#book.single .face.front::after{width:4%;background:linear-gradient(90deg,rgba(25,32,45,.08),transparent)}
+.turner,.strip{position:absolute;top:0;height:var(--ph);transform-origin:0 50%;transform-style:preserve-3d;-webkit-transform-style:preserve-3d}
+.sface{position:absolute;top:0;left:0;height:100%;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:var(--paper)}
+.sface.back{transform:rotateY(180deg)}
+.clip{position:absolute;top:0;width:var(--pw);height:var(--ph)}
+.shade{position:absolute;inset:0;pointer-events:none}
+#cast{position:absolute;top:0;height:100%;pointer-events:none;z-index:900;display:none}
+#book.gl3d .block{visibility:hidden}#book.gl3d #cast{display:none!important}
+#bar{position:fixed;z-index:2;left:0;right:0;bottom:0;height:52px;display:flex;align-items:center;gap:18px;padding:0 22px;font-size:10.5px;letter-spacing:.02em;color:var(--ink2);border-top:1px solid rgba(20,30,40,.08);background:rgba(241,239,235,.84);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+#bar .ttl{white-space:nowrap;color:var(--ink)}
+#bar button{font:inherit;color:var(--ink);background:none;border:1px solid rgba(20,30,40,.2);height:26px;min-width:30px;padding:0 8px;cursor:pointer;border-radius:2px}
+#bar button:hover{border-color:var(--cbt);color:var(--cbt)}
+#bar button:disabled{opacity:.3;cursor:default}
+:focus{outline:none}
+:focus-visible{outline:2px solid var(--cbt);outline-offset:2px}
+#bar button:focus-visible,#track:focus-visible{outline:2px solid var(--cbt);outline-offset:2px}
+[data-goto]:focus-visible{outline:2px solid var(--cbt);outline-offset:-2px;background:rgba(111,147,220,.14)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+#track{position:relative;flex:1;height:26px;cursor:pointer;min-width:80px}
+#track .ticks{position:absolute;left:0;right:0;top:12px;height:1px;background:rgba(20,30,40,.15)}
+#track i{position:absolute;top:9px;width:1px;height:7px;background:rgba(20,30,40,.25)}
+#track .pos{position:absolute;top:6px;height:13px;background:var(--cb);opacity:.95;transition:left .5s,width .5s}
+#ind{min-width:92px;text-align:center;color:var(--ink);font-feature-settings:"tnum" 1,"zero" 1}
+#bar .hint{white-space:nowrap;color:var(--meta)}
+@media (max-width:720px){#bar .hint,#bar .ttl{display:none}#bar{gap:10px;padding:0 12px}}
+
+/* ═════════ sheets: 594 × 846 · grid = one Paper Mono cell (0.61em × 27px) at body size ═════════ */
+.sheet{position:absolute;left:0;top:0;width:594px;height:846px;background:var(--paper);overflow:hidden;color:var(--ink);
+  font-family:"Paper Mono",monospace;font-size:17.5px;line-height:27px;font-feature-settings:"zero" 1}
+.sheet.bg-black{background:var(--night);color:#eceeee;--line:rgba(255,255,255,.2);--meta:rgba(236,238,238,.48);--blue:#8fb0ee;--cbt:#8fb0ee;--card:#2b2b2b;--paper:#222}
+.sheet.bg-black.ochre{--blue:var(--ochre);--cbt:var(--ochre);--cb:var(--ochre)}
+.sheet.bg-blue{background:var(--deep);color:#f2f4ff;--line:rgba(255,255,255,.35);--meta:rgba(242,244,255,.66);--blue:#fff;--cbt:#fff;--cb:#fff;--card:#2f52ff;--paper:var(--deep)}
+.sheet.bg-pale{background:var(--pale)}
+.sheet .grid{position:absolute;inset:0;pointer-events:none;
+  background-image:linear-gradient(90deg,var(--grid) 1px,transparent 1px),linear-gradient(var(--grid) 1px,transparent 1px);
+  background-size:10.675px 27px;background-position:35px 18px}
+.sheet .grid.strong{--grid:rgba(29,29,29,.075)}
+.bg-black .grid{--grid:rgba(255,255,255,.045)}
+.bg-blue .grid{--grid:rgba(255,255,255,.07)}
+.sheet.blankback .grid{opacity:.6}
+.body{position:absolute;top:72px;height:702px;left:35px;right:35px}
+/* quiet three-part running heads and feet (folio · title ……… topic), last item in the accent */
+.mh,.mf{position:absolute;left:27px;right:27px;height:12px;display:flex;font-size:8.5px;line-height:12px;letter-spacing:.01em;color:var(--meta);white-space:nowrap;font-feature-settings:"tnum" 1,"zero" 1;z-index:5}
+.mh{top:27px}.mf{top:807px}
+.mh .f,.mf .f{width:53px}.mh .x,.mf .x{margin-left:auto}
+.mf .x{color:var(--cbt)}
+.mh .x{color:var(--ink2)}.bg-black .mh .x,.bg-blue .mh .x{color:inherit}
+/* verse */
+.st+.st{margin-top:13.5px}
+.vl{position:relative;padding-left:3ch;text-indent:-3ch;overflow-wrap:anywhere;font-feature-settings:"ss02" 1,"zero" 1}
+.vl[data-ln]::before{content:attr(data-ln);position:absolute;left:-31px;width:22px;text-indent:0;text-align:right;font-size:7.5px;line-height:27px;color:var(--meta);font-feature-settings:"tnum" 1;font-weight:400}
+.sh{height:94.5px;display:flex;align-items:flex-start;gap:12px;overflow:hidden}
+* + .sh{margin-top:40.5px}
+.sh .n{font-size:84px;line-height:81px;font-weight:100;letter-spacing:-.04em;margin-left:-.05em;color:var(--ink)}
+.sh .m{font-size:8.5px;line-height:12px;color:var(--meta);margin-top:47px;white-space:nowrap;font-feature-settings:"tnum" 1}
+.sh .m b{font-weight:400;color:var(--cbt)}
+.sh .r{flex:1;height:1px;background:var(--cb);margin-top:52px;position:relative}
+.sh .r::before,.sh .r::after{content:"";position:absolute;top:-3px;width:7px;height:7px;background:var(--cb);transform:rotate(45deg)}
+.sh .r::before{left:0}.sh .r::after{right:0;background:var(--paper);border:1px solid var(--cb);width:6px;height:6px}
+.st.cont{margin-top:0}
+/* titled frame: the title is set into the border */
+.frame{position:relative;border:1px solid var(--cb);border-radius:7px;padding:21px 19px 17px}
+.frame>.ft{position:absolute;top:-7px;left:13px;padding:0 7px;background:var(--paper);font-size:8.5px;line-height:12px;color:var(--cbt);letter-spacing:.02em;white-space:nowrap;font-weight:400}
+.pq{margin-top:27px;font-size:25px;line-height:31px;font-weight:600;letter-spacing:-.02em;font-feature-settings:"ss02" 1}
+.pq + *{margin-top:27px !important}
+.prose{font-feature-settings:"ss02" 1,"zero" 1;hyphens:auto;-webkit-hyphens:auto}
+.endmark{margin-top:27px;color:var(--cbt);font-size:8.5px;line-height:27px;white-space:nowrap}
+/* window cards with key/value tables */
+.card{position:absolute;background:var(--card);border:1px solid var(--line);font-size:9.5px;line-height:15px;box-shadow:3px 3px 0 -1px var(--paper),3px 3px 0 0 var(--line),6px 6px 0 -1px var(--paper),6px 6px 0 0 var(--line);font-feature-settings:"tnum" 1,"zero" 1}
+.card.flat{box-shadow:none}
+.card .tb{display:flex;justify-content:space-between;height:19px;padding:0 7px;border-bottom:1px solid var(--line);font-size:8.5px;line-height:18px;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;color:var(--ink)}
+.card .tb::after{content:"×";text-transform:none;color:var(--meta)}
+.card .cb{padding:7px 8px 8px}
+.kv{display:flex;justify-content:space-between;gap:12px;white-space:nowrap}
+.kv span:last-child{color:var(--ink)}.kv span:first-child{color:var(--ink2)}
+.bg-black .kv span:last-child{color:#eceeee}.bg-black .kv span:first-child{color:rgba(236,238,238,.55)}
+.card.inline{position:relative}
+.bg-black .card .tb{color:#eceeee}
+.bg-pale .mh span,.bg-pale .mf span{background:var(--pale);box-shadow:0 0 0 4px var(--pale)}
+.bg-pale{--paper:var(--pale)}
+/* registration squares on framed elements */
+.reg{position:absolute;width:5px;height:5px;background:currentColor}
+/* dot-gradient bars (dense → sparse) */
+.ramp{display:flex;height:24px;gap:0}
+.ramp i{flex:1;background-image:radial-gradient(circle,var(--rc,var(--cb)) var(--r),transparent calc(var(--r) + .6px));background-size:5px 5px}
+/* micro-text textures */
+.micro{position:absolute;font-size:6px;line-height:7.5px;letter-spacing:0;overflow:hidden;white-space:normal;word-break:break-all;font-feature-settings:"ss02" 0}
+.micro.v{writing-mode:vertical-rl}
+/* generic art */
+.abs{position:absolute;white-space:nowrap}
+.lbl{font-size:8.5px;line-height:12px;letter-spacing:.01em;white-space:nowrap;color:var(--meta)}
+.lbl.cap{text-transform:uppercase;letter-spacing:.06em}
+.blue{color:var(--blue)}
+.cbt{color:var(--cbt)}
+.dim{opacity:.6}
+pre.bx{font-family:inherit;white-space:pre;font-feature-settings:"zero" 1,"ss02" 0;margin:0}
+pre.bx.s15{font-size:15px;line-height:18px}
+pre.bx.s22{font-size:22.5px;line-height:27px;font-weight:300}
+.disp{font-feature-settings:"zero" 1,"ss02" 0;line-height:.8;white-space:nowrap;display:inline-block;position:absolute}
+.guide{position:absolute;left:0;right:0;height:0;border-top:1px solid rgba(111,147,220,.6);z-index:3}
+.guide.dash{border-top-style:dashed;border-top-color:rgba(111,147,220,.5)}
+.guide b{position:absolute;top:3px;padding:0 4px;background:var(--paper);font-size:8.5px;line-height:12px;font-weight:400;color:var(--cbt);white-space:nowrap;font-feature-settings:"tnum" 1}
+svg.cons{position:absolute;overflow:visible;pointer-events:none}
+.toc-row{display:flex;align-items:baseline;gap:14px;height:54px;cursor:pointer;border-top:1px solid var(--line)}
+.toc-row .pg{font-size:40px;line-height:54px;font-weight:100;color:var(--cbt);width:2.4ch;letter-spacing:-.04em;font-feature-settings:"tnum" 1}
+.toc-row .tt{font-size:20px;line-height:27px;font-weight:500;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.toc-row .ld{flex:1;border-bottom:1px dotted var(--ink3);transform:translateY(-6px)}
+.toc-row .sc{font-size:8.5px;color:var(--meta)}
+.toc-row:hover .tt{color:var(--cbt)}
+.secgrid{display:grid;grid-template-columns:repeat(4,1fr);border-left:1px solid var(--line);border-top:1px solid var(--line)}
+.secgrid span{border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:4px 8px;font-size:11px;line-height:19px;display:flex;justify-content:space-between;cursor:pointer;font-feature-settings:"tnum" 1,"zero" 1}
+.secgrid span b{font-weight:400;color:var(--cbt)}
+.secgrid span:hover{background:var(--pale)}
+.note p{font-feature-settings:"ss02" 1,"zero" 1;margin-bottom:27px}
+.ofl{column-count:2;column-gap:18px;font-size:6.4px;line-height:9px;color:var(--ink2);white-space:pre-wrap}
+.poemtxt .vl{font-size:inherit}
+.tile{display:inline-flex;align-items:center;justify-content:center}
+
+:root{--paper:#f8f3ea;--paper2:#ece3d4;--desk:#efe8dd;--cb:#c56b5b;--cbt:#b45f50;--navy:#1f2e44;--coral:#c56b5b}
+body{font-family:"Corm",Georgia,serif}
+#deskgrid{display:none}
+body::before{background:radial-gradient(ellipse 60% 50% at 20% 15%,rgba(150,180,212,.22),transparent 70%),
+  radial-gradient(ellipse 55% 50% at 85% 85%,rgba(236,176,160,.22),transparent 70%),
+  radial-gradient(ellipse 46% 44% at 50% 52%,rgba(70,58,44,.05),transparent 80%)}
+#bar{font-family:"Corm",Georgia,serif;font-size:14px;background:rgba(246,240,230,.86)}
+#bar .ttl{font-family:"Vibes",cursive;font-size:24px;color:var(--navy)}
+#bar .hint{font-style:italic}
+#bar a.sub{color:var(--coral);font-style:italic;text-decoration:none;white-space:nowrap}
+#bar button{border-color:rgba(31,46,68,.22);border-radius:14px}
+#loading{font-family:"Corm",Georgia,serif;font-style:italic;font-size:16px}
+.sheet.fz{font-family:"Corm",Georgia,serif;color:var(--navy)}
+.fz .eyebrow{position:absolute;left:0;right:0;text-align:center;font-family:"Corm";font-weight:600;font-size:10px;letter-spacing:.32em;text-transform:uppercase;color:#7a8597}
+.fz .script{position:absolute;left:0;right:0;text-align:center;font-family:"Vibes",cursive;color:var(--navy);line-height:1}
+.fz .ital{position:absolute;left:52px;right:52px;text-align:center;font-family:"Corm";font-style:italic;color:#3c4a60}
+.fz .photo{position:absolute;left:47px;width:500px;height:667px;top:46px;object-fit:cover;box-shadow:0 1px 2px rgba(40,30,20,.18),0 8px 18px -10px rgba(40,30,20,.35)}
+.fz .tape{position:absolute;width:92px;height:24px;background:rgba(226,214,180,.72);top:34px;left:251px;transform:rotate(-3deg)}
+.fz .folio{position:absolute;bottom:26px;left:0;right:0;text-align:center;font-family:"Corm";font-weight:600;font-size:9px;letter-spacing:.3em;color:#8a93a3}
+.fz .wash{position:absolute;inset:0;background:radial-gradient(ellipse 70% 45% at 30% 20%,rgba(150,180,212,.28),transparent 70%),radial-gradient(ellipse 60% 40% at 75% 85%,rgba(236,176,160,.26),transparent 70%)}
+.fz .cap-t{position:absolute;left:47px;right:47px;top:728px;font-family:"Corm";font-weight:600;font-size:19px;letter-spacing:.01em}
+.fz .cap-l{position:absolute;left:47px;right:47px;top:756px;font-family:"Corm";font-style:italic;font-size:16px;color:#4a566b}
+@media (max-width:720px){#track{display:none}#bar a.sub{font-size:13px}#bar{gap:8px;padding:0 10px}#bar .ttl{display:inline;font-size:20px}}
+.fz .cap-n{position:absolute;right:47px;top:730px;font-family:"Vibes";font-size:26px;color:var(--coral)}
+
+/* ═════ junk journal layers ═════ */
+.fz.jj .wash{display:none}
+.jjbg{position:absolute;inset:0}
+.jj-grid{background:#f4eee2;background-image:linear-gradient(rgba(31,46,68,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(31,46,68,.07) 1px,transparent 1px);background-size:18px 18px}
+.jj-lined{background:#f6f1e6;background-image:linear-gradient(transparent 26px,rgba(31,46,68,.09) 26px,rgba(31,46,68,.09) 27px);background-size:100% 27px}
+.jj-lined::before{content:"";position:absolute;top:0;bottom:0;left:58px;width:1px;background:rgba(184,100,79,.28)}
+.jj-dots{background:#f2ece0;background-image:radial-gradient(rgba(31,46,68,.12) 1.1px,transparent 1.3px);background-size:16px 16px}
+.jj-plain{background:#f3ede1}
+.jj-kraft{background:#e3d3b8}
+.scrap{position:absolute;box-shadow:0 1px 2px rgba(40,30,20,.15)}
+.scrap.ledger{background:#ece3d0;background-image:linear-gradient(transparent 15px,rgba(31,46,68,.12) 15px,rgba(31,46,68,.12) 16px),linear-gradient(90deg,transparent 40px,rgba(184,100,79,.25) 40px,rgba(184,100,79,.25) 41px);background-size:100% 16px,100% 100%}
+.scrap.kraft{background:#dccaa9}
+.scrap.ging{background:#fff;background-image:repeating-linear-gradient(0deg,rgba(80,120,170,.28) 0 8px,transparent 8px 16px),repeating-linear-gradient(90deg,rgba(80,120,170,.28) 0 8px,transparent 8px 16px)}
+.scrap.print{background:#f4efe4;color:rgba(31,46,68,.28);font:italic 9px/11px "Corm";padding:6px;overflow:hidden;text-align:justify}
+.mat{position:absolute;background:#fffdf8;box-shadow:0 2px 3px rgba(40,30,20,.2),0 10px 22px -12px rgba(40,30,20,.45)}
+.fz.jj .photo{box-shadow:none}
+.washi{position:absolute;height:26px;opacity:.86;box-shadow:0 1px 1px rgba(0,0,0,.06)}
+.washi.stripe{background:repeating-linear-gradient(45deg,rgba(197,107,91,.75) 0 6px,rgba(255,240,230,.75) 6px 12px)}
+.washi.dot{background:rgba(160,190,220,.8);background-image:radial-gradient(#fff 1.6px,transparent 2px);background-size:10px 10px}
+.washi.plain{background:rgba(226,214,180,.8)}
+.washi.check{background:rgba(255,255,255,.7);background-image:repeating-linear-gradient(0deg,rgba(31,46,68,.25) 0 5px,transparent 5px 10px),repeating-linear-gradient(90deg,rgba(31,46,68,.25) 0 5px,transparent 5px 10px)}
+.label{position:absolute;background:#fffaf0;padding:8px 14px 9px;box-shadow:0 1px 2px rgba(40,30,20,.2)}
+.label .lt{font:600 18px/22px "Corm";color:#1f2e44}
+.label .ll{font:italic 15px/19px "Corm";color:#4a566b;margin-top:2px}
+.label.kraftl{background:#e6d8bf}
+.stamp{position:absolute;width:84px;height:84px;border:2px solid rgba(197,107,91,.85);border-radius:50%;color:rgba(197,107,91,.9);display:flex;flex-direction:column;align-items:center;justify-content:center;font:600 7px/9px "Corm";letter-spacing:.12em;text-transform:uppercase}
+.stamp b{font:400 30px/30px "Vibes";letter-spacing:0;text-transform:none}
+.tick{position:absolute;background:#f1e2c4;border:1px dashed rgba(31,46,68,.35);font:600 8px/10px "Corm";letter-spacing:.22em;text-transform:uppercase;color:#1f2e44;padding:6px 10px}
+.star{position:absolute}
+
+.fz video.photo{object-fit:cover;background:transparent}
+.livetag{position:absolute;font:400 10px/14px "SE";letter-spacing:.14em;color:#fff;background:rgba(31,46,68,.55);padding:2px 8px;border-radius:10px}
+
+@keyframes stkSway{0%,100%{transform:rotate(var(--r,0deg)) translateY(0)}50%{transform:rotate(calc(var(--r,0deg) + 3deg)) translateY(-3px)}}
+.stk{animation:stkSway 6s ease-in-out infinite;transform-origin:50% 90%;transition:filter .25s}
+.stk:hover{filter:drop-shadow(0 3px 2px rgba(40,30,20,.3)) drop-shadow(0 12px 14px rgba(40,30,20,.25))}
+@media (prefers-reduced-motion:reduce){.stk{animation:none}}
+
+.fz.jj{box-shadow:inset 0 0 38px rgba(120,90,50,.16)}
+.note{position:absolute;font:500 22px/22px "Cav";color:#2f4a7a;white-space:nowrap}
+.arrow{position:absolute}
+.pocket{position:absolute;width:150px;height:120px}
+.pocket .bk{position:absolute;inset:0;background:#c9a978;clip-path:polygon(0 18%,100% 0,100% 100%,0 100%)}
+.pocket .tag{position:absolute;left:30px;top:-62px;width:76px;height:130px;background:#f3e6c9;clip-path:polygon(22% 0,78% 0,100% 14%,100% 100%,0 100%,0 14%);transform:rotate(-8deg);box-shadow:0 1px 2px rgba(0,0,0,.2)}
+.pocket .tag i{position:absolute;left:31px;top:11px;width:13px;height:13px;border-radius:50%;background:#fff;border:3px solid #b9935a}
+.pocket .tag b{position:absolute;left:8px;right:8px;top:40px;font:400 9px/12px "SE";letter-spacing:.16em;color:#1f2e44;text-align:center;font-weight:400}
+.pocket .fr{position:absolute;left:0;right:0;bottom:0;height:78px;background:#d8bf98;clip-path:polygon(0 0,100% 22%,100% 100%,0 100%);box-shadow:0 -1px 2px rgba(0,0,0,.12)}
+.pocket .tw{position:absolute;left:62px;top:-50px;width:2px;height:70px;background:#a8834e;transform:rotate(18deg)}
+.lace{position:absolute;height:26px;background:radial-gradient(circle at 10px 0,rgba(255,255,255,.95) 9px,transparent 10px) 0 100%/20px 13px repeat-x,linear-gradient(rgba(255,255,255,.92),rgba(255,255,255,.92)) 0 0/100% 14px no-repeat;opacity:.9}
+.lace::after{content:"";position:absolute;left:0;right:0;top:3px;height:6px;background:radial-gradient(circle,rgba(200,190,170,.7) 1.4px,transparent 1.8px) 0 0/10px 6px repeat-x}
+.film{position:absolute;width:34px;background:#1d1d1d;background-image:radial-gradient(#f3ede2 3px,transparent 3.5px),radial-gradient(#f3ede2 3px,transparent 3.5px);background-size:34px 16px;background-position:6px 4px,28px 4px;background-repeat:repeat-y}
+.bigcut{position:absolute;display:flex;gap:6px}
+.bigcut span{display:inline-block;padding:2px 8px 4px;font:400 44px/1 "Anton";box-shadow:0 1px 2px rgba(0,0,0,.2)}
+
+.eng{position:absolute;mix-blend-mode:multiply;opacity:.75;filter:sepia(.35)}
+.stk.eph{filter:sepia(.3) saturate(.7) drop-shadow(0 1px 1px rgba(40,30,20,.25)) drop-shadow(0 4px 6px rgba(40,30,20,.15))}
+.washi.acc{opacity:.7}
+.stk.eph{animation-duration:9s}
+.stk{position:absolute;filter:drop-shadow(0 1px 1px rgba(40,30,20,.25)) drop-shadow(0 4px 6px rgba(40,30,20,.18))}
+
+.label .lt{font:400 15px/20px "SE";letter-spacing:.02em;color:#1f2e44}
+.label .ll{font:500 21px/22px "Cav";color:#3c4a60;margin-top:3px}
+.tick{font:400 9px/11px "SE"!important;letter-spacing:.16em!important}
+.fz .ital.hand{font-family:"Cav";font-style:normal;color:#2b3a52}
+.pstamp{position:absolute;width:92px;height:112px;padding:7px;background:#fff;
+  -webkit-mask:linear-gradient(#000 0 0) content-box,radial-gradient(circle 3.2px at 3.2px 3.2px,transparent 98%,#000) -3.2px -3.2px/8px 8px;mask:linear-gradient(#000 0 0) content-box,radial-gradient(circle 3.2px at 3.2px 3.2px,transparent 98%,#000) -3.2px -3.2px/8px 8px;filter:drop-shadow(0 1px 1px rgba(0,0,0,.18))}
+.pstamp .in{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:6px 2px 5px;font:400 8px/9px "SE";letter-spacing:.08em;color:#1f2e44}
+.pstamp .in b{font:400 20px/18px "SE";color:#1f2e44}
+.pmark{position:absolute;width:150px;height:80px;pointer-events:none}
+.admit{position:absolute;height:30px;display:flex;align-items:center;font:400 9px/10px "SE";letter-spacing:.14em;color:#1f2e44;box-shadow:0 1px 2px rgba(0,0,0,.15);
+  -webkit-mask:radial-gradient(circle 6px at 0 50%,transparent 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 6px at 100% 50%,transparent 98%,#000) right/51% 100% no-repeat;mask:radial-gradient(circle 6px at 0 50%,transparent 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 6px at 100% 50%,transparent 98%,#000) right/51% 100% no-repeat}
+.admit span{padding:0 12px}.admit i{font-style:normal;border-left:1px dashed rgba(31,46,68,.5);padding:0 10px;height:100%;display:flex;align-items:center}
+.airmail{position:absolute;padding:5px;background:repeating-linear-gradient(-45deg,#c56b5b 0 8px,#fff 8px 14px,#4a6fa5 14px 22px,#fff 22px 28px);box-shadow:0 1px 2px rgba(0,0,0,.15)}
+.airmail span{display:block;background:#fbf7ee;font:400 11px/14px "SE";letter-spacing:.2em;color:#1f2e44;padding:5px 10px}
+.clip{position:absolute;width:24px;height:64px}
+.cut{position:absolute;display:inline-block;padding:2px 7px 4px;box-shadow:0 1px 2px rgba(0,0,0,.2);line-height:1}
+</style>
+<style>.page-links a{color:#a14e3c;text-decoration:none}.page-links a:hover{text-decoration:underline}</style></head>
+<body>
+<div id="loading">opening the zine …</div>
+<div id="stage" role="region" aria-label="Zine pages"><div id="book"></div></div>
+<div id="bar">
+  <span class="ttl" id="barTitle"></span>
+  <button id="prev" aria-label="Previous page">←</button>
+  <span id="ind" aria-live="polite" aria-atomic="true">—</span>
+  <button id="next" aria-label="Next page">→</button>
+  <div id="track" role="slider" tabindex="0" aria-label="Page" aria-valuemin="1"><div class="ticks"></div><div class="pos"></div></div>
+  <span class="hint">drag a corner · ← → keys</span><a class="sub" href="https://lynnfromkitasora.substack.com/subscribe?utm_source=website&utm_medium=fragments" target="_blank" rel="noopener">a letter every Sunday →</a>
+</div>
+<div id="pool" style="position:absolute;left:-20000px;top:0;width:594px;height:846px;overflow:hidden" aria-hidden="true"></div>
+
+<script>
+(async function(){
+"use strict";
+const publicData = await fetch('assets/fragments/fragments.json').then(r => {if(!r.ok)throw new Error('Fragments unavailable');return r.json()});
+const issueId = new URLSearchParams(location.search).get('issue') || publicData.issues.at(-1).id;
+const publishedPages = publicData.pages.filter(p => p.issue === issueId && p.url);
+const D = {...publicData.reader,plan:{items:[publicData.coverDesign,publicData.intro,...publishedPages.filter(p=>p.number>0).map(p=>({...p.design,url:p.url,stop:p.stop,own:p.stickers[0]})),{t:'fznext'},{t:'fzback'}]}};
+const M = D.meta, PW = 594, PH = 846, LH = 27, BODY_H = 702;
+const $ = (s, r=document) => r.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const pad2 = n => String(n).padStart(2, "0");
+const pool = $("#pool");
+function el(tag, cls, html){ const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
+const numWords = ["zero","one","two","three","four","five","six","seven","eight","nine","ten","eleven","twelve"];
+const isLong = p => p.sections.length > 1;
+const secNums = p => p.sections.map(s => s.n).filter(Boolean);
+function secRange(list){ return list.length > 1 ? `${list[0]}–${list[list.length-1]}` : (list[0] || ""); }
+function rng(seed){ let a = seed >>> 0; return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+const poemBy = t => D.poems.find(p => p.title.toLowerCase() === String(t).toLowerCase()) || D.poems[0];
+function rangeSet(r){ const out = []; String(r || "").split(",").forEach(c => { const m = c.split("-"); if (m.length === 2) for (let i = +m[0]; i <= +m[1]; i++) out.push(String(i)); else if (c.trim()) out.push(c.trim()); }); return out; }
+const accent = s => esc(s).replace(/([,;:.!?—]+)$/, '<span class="blue">$1</span>');
+
+/* ---------- box drawing ---------- */
+function boxTable(rows, opts={}){
+  const cols = rows[0].length, w = new Array(cols).fill(0);
+  rows.forEach(r => r.forEach((c,i) => w[i] = Math.max(w[i], String(c).length)));
+  const line = (l,m,r) => l + w.map(x => "─".repeat(x+2)).join(m) + r;
+  const row = r => "│" + r.map((c,i) => " " + (opts.right && opts.right.includes(i) ? String(c).padStart(w[i]) : String(c).padEnd(w[i])) + " ").join("│") + "│";
+  const out = [line("┌","┬","┐")];
+  rows.forEach((r,i) => { out.push(row(r)); if (opts.head && i === 0) out.push(line("├","┼","┤")); });
+  out.push(line("└","┴","┘"));
+  return out.join("\n");
+}
+const colorBox = (s, cls="blue") => esc(s).replace(/[┌┐└┘├┤┬┴┼─│]+/g, m => `<span class="${cls}">${m}</span>`);
+
+/* ---------- vocabulary: cards, titled frames, ramps, registration marks, construction drawings ---------- */
+const CELL = 17.5 * 0.61, MG = 35, lc = s => String(s).toLowerCase();
+const kv = rows => rows.map(([a, b]) => `<div class="kv"><span>${esc(a)}</span><span>${esc(b)}</span></div>`).join("");
+const card = (title, inner, css = "", cls = "") => `<div class="card ${cls}" style="${css}"><div class="tb"><span>${esc(title)}</span></div><div class="cb">${inner}</div></div>`;
+const frame = (title, inner, css = "", cls = "") => `<div class="frame ${cls}" style="${css}"><span class="ft">${esc(title)}</span>${inner}</div>`;
+function ramp(n = 7, css = "", color){ let h = ""; for (let i = 0; i < n; i++) h += `<i style="--r:${(2.25 * (1 - i / (n - 1)) + 0.3).toFixed(2)}px"></i>`; return `<div class="ramp" style="${css}${color ? ";--rc:" + color : ""}">${h}</div>`; }
+function regMarks(parent, x, y, w, h, color = "var(--cb)", o = 2){
+  [[x - o - 5, y - o - 5], [x + w + o, y - o - 5], [x - o - 5, y + h + o], [x + w + o, y + h + o]].forEach(([a, b]) => put(parent, "reg", "", `left:${a}px;top:${b}px;color:${color}`));
+}
+const OUT = D.outlines || {};
+function contourD(c, X, Y){
+  const n = c.length, s = c.findIndex(p => p[2]);
+  const pts = s >= 0 ? c.slice(s).concat(c.slice(0, s)) : c.slice();
+  const start = s >= 0 ? pts[0] : [(c[0][0] + c[n - 1][0]) / 2, (c[0][1] + c[n - 1][1]) / 2, 1];
+  let d = `M${X(start[0])} ${Y(start[1])}`, ctrl = null;
+  for (const p of (s >= 0 ? pts.slice(1) : pts).concat([start])){
+    if (p[2]){ d += ctrl ? `Q${X(ctrl[0])} ${Y(ctrl[1])} ${X(p[0])} ${Y(p[1])}` : `L${X(p[0])} ${Y(p[1])}`; ctrl = null; }
+    else { if (ctrl) d += `Q${X(ctrl[0])} ${Y(ctrl[1])} ${X((ctrl[0] + p[0]) / 2)} ${Y((ctrl[1] + p[1]) / 2)}`; ctrl = p; }
+  }
+  return d + "Z";
+}
+/* a glyph drawing with its TrueType points: on-curve ◆ (accent), off-curve ■ (ink), hairline handles */
+function construct(text, fs, o = {}){
+  const sx = fs / 1000, asc = 955, H = (955 + 245) * sx, chars = [...text];
+  const W = chars.reduce((a, ch) => a + ((OUT[ch] || {}).a || 606), 0) * sx;
+  const r = v => v.toFixed(1);
+  let path = "", hand = "", on = "", off = "", labels = "", ox = 0;
+  const stroke = o.stroke || "var(--ink)", acc = o.accent || "var(--cb)", ink = o.ink || "var(--ink)", sw = o.sw || 1;
+  chars.forEach(ch => {
+    const g = OUT[ch]; if (!g){ ox += 606 * sx; return; }
+    const X = x => r(ox + x * sx), Y = y => r((asc - y) * sx);
+    g.c.forEach(c => {
+      path += contourD(c, X, Y);
+      if (o.points === false) return;
+      c.forEach((p, i) => {
+        if (p[2]){ const q = 3.6 * (o.ps || 1); on += `<rect x="${r(ox + p[0] * sx - q)}" y="${r((asc - p[1]) * sx - q)}" width="${r(2 * q)}" height="${r(2 * q)}" transform="rotate(45 ${X(p[0])} ${Y(p[1])})"/>`; }
+        else {
+          const q = 2.4 * (o.ps || 1); off += `<rect x="${r(ox + p[0] * sx - q)}" y="${r((asc - p[1]) * sx - q)}" width="${r(2 * q)}" height="${r(2 * q)}"/>`;
+          const a = c[(i - 1 + c.length) % c.length], b = c[(i + 1) % c.length];
+          hand += `M${X(a[0])} ${Y(a[1])}L${X(p[0])} ${Y(p[1])}L${X(b[0])} ${Y(b[1])}`;
+        }
+      });
+      if (o.coords){ const ext = [c.reduce((m, p) => p[2] && p[1] > m[1] ? p : m, [0, -1e9]), c.reduce((m, p) => p[2] && p[0] < m[0] ? p : m, [1e9, 0])];
+        ext.forEach(p => { if (p[1] > -1e8 && p[0] < 1e8) labels += `<text x="${r(ox + p[0] * sx + 9)}" y="${r((asc - p[1]) * sx - 8)}">${p[0]}, ${p[1]}</text>`; }); }
+    });
+    ox += (g.a || 606) * sx;
+  });
+  const svg = `<svg class="cons" width="${r(W)}" height="${r(H)}" viewBox="0 0 ${r(W)} ${r(H)}" style="${o.css || ""}">
+    <path d="${path}" fill="${o.fill || "none"}" stroke="${stroke}" stroke-width="${sw}" fill-rule="nonzero"/>
+    <path d="${hand}" fill="none" stroke="${o.handle || stroke}" stroke-width="${o.hsw || 0.6}" opacity="${o.ho ?? 0.55}"/>
+    <g fill="${acc}">${on}</g><g fill="${ink}">${off}</g>
+    <g fill="${o.labelColor || acc}" font-size="${o.lfs || 8.5}" font-family="Paper Mono">${labels}</g></svg>`;
+  return {svg, w: W, h: H, base: asc * sx, sx};
+}
+function baselineOf(d){ const m = document.createElement("span"); m.style.cssText = "display:inline-block;width:0;height:0;vertical-align:baseline"; d.appendChild(m); const y = m.offsetTop; m.remove(); return d.offsetTop + y; }
+function guide(parent, y, label, o = {}){ const g = put(parent, "guide" + (o.dash ? " dash" : ""), label ? `<b style="${o.right ? "right" : "left"}:${o.inset ?? MG}px">${esc(label)}</b>` : "", `top:${y}px;${o.css || ""}`); return g; }
+function microText(words, n){ let s = ""; while (s.length < n) s += words + " "; return s.slice(0, n); }
+function sectionText(p, nums){ return p.sections.filter(s => !nums || nums.includes(s.n)).map(s => s.stanzas.map(st => (st.l || [st.p]).join(" ")).join(" ")).join(" "); }
+function secStats(sec){ const L = sec.stanzas.flatMap(st => st.l || [st.p]); return {lines: L.length, words: L.join(" ").split(/\s+/).filter(Boolean).length, stanzas: sec.stanzas.length, longest: Math.max(...L.map(l => l.length))}; }
+
+/* ---------- sheets ---------- */
+const pages = [], toc = [], used = new Set();
+const nextNo = () => pages.length + 1;
+function newSheet(kind, o={}){
+  const n = nextNo();
+  const s = el("div", `sheet ${kind} ${n % 2 ? "recto" : "verso"} bg-${o.bg || "paper"}${o.cls ? " " + o.cls : ""}`);
+  s.dataset.page = n; s.dataset.tpl = o.tpl || kind;
+  if (kind === "text") s.innerHTML = '<div class="grid"></div><div class="body"></div>';
+  else if (o.grid) s.innerHTML = `<div class="grid${o.grid === "strong" ? " strong" : ""}"></div>`;
+  if (o.nofolio) s.dataset.nofolio = 1;
+  if (o.nometa) s.dataset.nometa = 1;
+  pool.appendChild(s); pages.push(s); s._secs = []; s._topic = o.topic;
+  return s;
+}
+function put(parent, cls, html, css){ const e = el("div", cls, html); if (css) e.style.cssText = css; parent.appendChild(e); return e; }
+function fitW(e, target){ e.style.fontSize = "100px"; const w = e.offsetWidth || 1; const fs = 100 * target / w; e.style.fontSize = fs + "px"; return fs; }
+function fitBox(e, maxFs, minFs, test){ let f = maxFs; e.style.fontSize = f + "px"; while (f > minFs && !test()){ f -= 1; e.style.fontSize = f + "px"; } return f; }
+const snap = v => Math.round(v / LH) * LH;
+function spreadPair(o){ const L = newSheet("art", o), R = newSheet("art", o); const W = el("div", "wide"); W.style.cssText = "position:absolute;left:0;top:0;width:1188px;height:846px"; L.appendChild(W);
+  return {L, R, W, done(){ const c = W.cloneNode(true); c.style.left = "-594px"; R.appendChild(c); }}; }
+
+/* parity fillers are designed specimen pages, never empty filler */
+let fillIdx = 0;
+function ensureSide(side){
+  const want = side === "L" ? 0 : 1;
+  if (nextNo() % 2 !== want){ const kinds = D.plan.fillerKinds || ["alphabet", "figures"]; specimen({kind: kinds[fillIdx++ % kinds.length]}); }
+}
+
+/* ═════════ templates ═════════ */
+function cover(it){
+  const s = newSheet("art", {bg: it.bg || "blue", tpl: "cover", nofolio: 1});
+  const g = put(s, "disp", esc(it.word || "GRASS"), "font-weight:800;letter-spacing:-.04em;transform-origin:0 0;transform:rotate(-90deg)");
+  const fs = fitW(g, PH * 1.07);
+  g.style.left = (-0.16 * fs) + "px"; g.style.top = (PH + 0.035 * PH) + "px";
+  const colX = Math.round(0.62 * fs + 18);
+  put(s, "lbl abs", `${esc(lc(M.title))}`, `left:${colX}px;top:27px;color:#fff`);
+  put(s, "lbl abs", `nº ${esc(M.issue)}`, `right:27px;top:27px;color:rgba(255,255,255,.66)`);
+  put(s, "lbl abs", `${esc(lc(M.date))}<br>a magazine set in paper mono`, `left:${colX}px;top:45px;color:rgba(255,255,255,.66)`);
+  const words = (it.lines || [M.coverLine]);
+  const d = put(s, "abs", words.map(esc).join("<br>"), `left:${colX}px;top:243px;font-weight:300;letter-spacing:-.035em;line-height:1;white-space:nowrap;font-feature-settings:'ss02' 1`);
+  fitBox(d, 64, 20, () => d.offsetWidth <= PW - colX - 27);
+  put(s, "lbl abs", `${esc(lc(M.author))} · ${esc(lc(D.poems[0].title))}`, `left:${colX}px;top:${243 + d.offsetHeight + 27}px;color:rgba(255,255,255,.66)`);
+  const n = put(s, "disp", esc(M.issue), "font-weight:100;letter-spacing:-.08em");
+  n.style.fontSize = "430px"; n.style.right = "-30px"; n.style.bottom = "-118px"; n.style.lineHeight = "1";
+  put(s, "lbl abs", `by&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;paper mono`, `left:${colX}px;bottom:27px;color:rgba(255,255,255,.66)`);
+  regMarks(s, 14, 14, PW - 28, PH - 28, "rgba(255,255,255,.9)", -5);
+}
+
+function masthead(it){
+  const s = newSheet("art", {tpl: "masthead", grid: true, topic: "masthead"});
+  const p0 = D.poems[0], rest = D.poems.length - 1;
+  const words = D.poems.reduce((a, p) => a + p.stats.words, 0), lines = D.poems.reduce((a, p) => a + p.stats.lines, 0);
+  // ghost: the issue number drawn with its construction points, cropped off the bottom-left
+  const g = construct(String(M.issue), 760, {stroke: "var(--cb)", sw: 1, ps: 1.1, coords: true});
+  put(s, "abs", g.svg, `left:-60px;top:${PH - g.base - 66}px;opacity:.9`);
+  put(s, "abs", card("masthead", kv([["issue", "nº " + M.issue], ["date", lc(M.date)], ["author", lc(M.author)], ["poems", String(D.poems.length)], ["pages", "@@"], ["lines", String(lines)], ["words", String(words)], ["typeface", "paper mono 1.000"], ["weights", "100–800"]])), "left:35px;top:72px;width:236px");
+  put(s, "abs", card("about this issue", `<div style="font-size:13.5px;line-height:20px;white-space:normal;font-feature-settings:'ss02' 1">${esc(M.author)}, in Paper Mono: ${esc(p0.title)}${isLong(p0) ? ", sections " + esc(secRange(secNums(p0))) : ""}${rest ? `, and ${numWords[rest] || rest} shorter poem${rest > 1 ? "s" : ""}` : ""}. Long lines hang from a three-character indent. Some pages are for reading; some are for looking.</div>`), "left:251px;top:216px;width:308px");
+  put(s, "abs", card("controls", kv([["→  ←", "turn the page"], ["drag", "pull a page across"], ["hover", "lift the corner"], ["home  end", "cover · back"]])), "left:59px;top:404px;width:222px");
+  put(s, "abs", card("metrics / units", kv([["width", "606"], ["cap height", "710"], ["x-height", "509"], ["ascender", "955"], ["descender", "−245"], ["axis", "wght 100–800"]])), "left:331px;top:432px;width:228px");
+  put(s, "abs", `<div style="font-size:8.5px;line-height:12px;letter-spacing:.3em;text-align:center">FOR&nbsp; THE&nbsp; LOVE<br>OF&nbsp; THE&nbsp; GRASS</div>`, "left:331px;top:648px;width:150px;padding:9px 0;border:1px solid var(--cb);color:var(--cbt);background:var(--card);box-shadow:3px 3px 0 -1px var(--paper),3px 3px 0 0 var(--cb)");
+  put(s, "abs", `<div style="font-size:8.5px;line-height:12px;color:var(--meta);white-space:normal">Text: ${esc(M.source)}. Built from ${esc(M.input)} by build.py, ${esc(M.built)}.</div>`, "left:331px;top:732px;width:228px");
+}
+
+let tocSheet;
+function contents(){ tocSheet = newSheet("text", {tpl: "contents", topic: "contents"}); }
+function fillContents(){
+  const b = tocSheet.querySelector(".body");
+  let h = `<div style="display:flex;justify-content:space-between;align-items:flex-start;height:108px"><div style="font-size:72px;line-height:81px;font-weight:100;letter-spacing:-.05em">contents</div><div class="lbl" style="margin-top:62px;text-align:right">nº ${esc(M.issue)} · <span class="pn">@@</span> pages<br><span class="cbt">${esc(lc(M.date))}</span></div></div>`;
+  const subs = toc.filter(t => t.level === 1);
+  toc.filter(t => t.level === 0).forEach(t => {
+    h += `<div class="toc-row" data-goto="${t.page}"><span class="pg">${pad2(t.page)}</span><span class="tt">${esc(t.label)}</span><span class="ld"></span><span class="sc">${esc(t.sc || "")}</span></div>`;
+    if (t.first && subs.length){
+      h += `<div class="card inline flat" style="margin:6px 0 21px 0"><div class="tb"><span>${esc(lc(t.label))} · sections</span></div><div class="cb" style="padding:8px"><div class="secgrid">${subs.map(x => `<span data-goto="${x.page}">§${pad2(x.no)} <b>${pad2(x.page)}</b></span>`).join("")}</div></div></div>`;
+    }
+  });
+  const names = {"spread-line": "specimen", giant: "giant", weights: "weights", rotated: "rotated", invert: "the soul", texture: "micro-text", "box-grass": "box drawing", "numeral-spread": "construction", "ramp-L": "weight ramps", "box-figures": "the dark spread", "specimen-alphabet": "a–z", "specimen-figures": "figures"};
+  const seen = new Set(), idx = [];
+  pages.forEach((s, i) => { const t = s.dataset.tpl, nm = names[t] || (t === "giant" ? "giant" : null); if (nm && !seen.has(nm + (t === "giant" ? i : ""))){ seen.add(nm + (t === "giant" ? i : "")); idx.push([nm === "giant" ? lc((s.querySelector(".disp") || {}).textContent || "giant") : nm, pad2(i + 1)]); } });
+  const half = Math.ceil(idx.length / 2);
+  h += `<div class="card inline" style="margin-top:27px;width:${524 - 6}px"><div class="tb"><span>spreads · for looking</span></div><div class="cb" style="display:grid;grid-template-columns:1fr 1fr;column-gap:28px">${kv(idx.slice(0, half))}<div>${kv(idx.slice(half))}</div></div></div>`.replace(`${kv(idx.slice(0, half))}<div>`, `<div>${kv(idx.slice(0, half))}</div><div>`);
+  b.innerHTML = h;
+  b.querySelectorAll(".card .kv").forEach(k => { const pgn = +k.lastElementChild.textContent; if (pgn){ k.dataset.goto = pgn; k.style.cursor = "pointer"; } });
+  const last = b.lastElementChild, rem = BODY_H - (last.offsetTop + last.offsetHeight);
+  if (rem > 60) put(tocSheet, "abs", ramp(9, "height:18px"), `left:35px;right:35px;top:${72 + BODY_H - 18}px`);
+}
+
+/* (b) a key line set enormous across both pages, with specimen baselines and weight labels */
+function spreadLine(it){
+  ensureSide("L");
+  const P = spreadPair({tpl: "spread-line", bg: it.bg || "paper", grid: true, topic: "specimen · wght " + (it.weights || []).join(" / ")});
+  const lines = it.lines, ws = it.weights || [], top0 = it.top || 70;
+  let y = top0;
+  lines.forEach((ln, i) => {
+    const d = put(P.W, "disp", esc(ln), `font-weight:${ws[i] || 400};letter-spacing:-.045em`);
+    const fs = fitW(d, 1188 * (it.bleed || 1.03));
+    d.style.left = (-(1188 * ((it.bleed || 1.03) - 1)) / 2 - fs * 0.01) + "px"; d.style.top = y + "px";
+    if (it.blue && it.blue.includes(i)) d.classList.add("blue");
+    const by = baselineOf(d);
+    guide(P.W, by, `wght ${ws[i] || 400} · ${Math.round(fs)} px · baseline`, {inset: 35});
+    if (i === 0) guide(P.W, by - 0.71 * fs, "cap height 710", {dash: true, inset: 35});
+    y += fs * (it.leading || 0.86);
+  });
+  if (it.caption) put(P.W, "lbl abs cbt", esc(lc(it.caption)), `left:35px;top:${PH - 81}px`);
+  const all = lines.join(" ");
+  put(P.W, "abs", card("line 1", kv([["words", String(all.split(/\s+/).length)], ["characters", String(all.length)], ["weights", ws.join(" · ")], ["measure", "1188 px · 2 pages"]])), `left:${594 + 299}px;top:${Math.max(y + 30, PH - 216)}px;width:224px`);
+  put(P.W, "abs", ramp(8, "height:18px"), `left:${594 + 35}px;width:240px;top:${Math.max(y + 36, PH - 210)}px`);
+  P.done();
+}
+
+/* (a) one giant word, edge to edge (optionally rotated), optionally with its vertical metrics drawn */
+function giant(it){
+  if (it.side) ensureSide(it.side);
+  const s = newSheet("art", {bg: it.bg || "paper", tpl: "giant", grid: it.metrics ? true : false, topic: it.topic || lc(it.word)});
+  const d = put(s, "disp", esc(it.word), `font-weight:${it.weight || 800};letter-spacing:${it.ls ?? -0.05}em`);
+  if (it.color) d.style.color = it.color === "blue" ? "var(--blue)" : it.color;
+  if (it.rotate){
+    d.style.transformOrigin = "0 0"; d.style.transform = "rotate(-90deg)";
+    const fs = fitW(d, PH * (it.scale || 1.04));
+    d.style.left = ((it.x ?? (PW - 0.62 * fs) / 2) - 0.08 * fs) + "px"; d.style.top = (PH + (PH * ((it.scale || 1.04) - 1)) / 2) + "px";
+    regMarks(s, 14, 14, PW - 28, PH - 28, "rgba(255,255,255,.85)", -5);
+  } else {
+    const fs = fitW(d, PW * (it.scale || 1.04));
+    d.style.left = (-(PW * ((it.scale || 1.04) - 1)) / 2) + "px";
+    d.style.top = (it.y != null ? it.y : (PH - 0.71 * fs) / 2 - 0.1 * fs) + "px";
+    if (it.metrics){
+      const by = baselineOf(d);
+      [[955, "ascender 955"], [710, "cap height 710"], [509, "x-height 509"], [0, "baseline 0"], [-245, "descender −245"]].forEach(([u, l]) =>
+        guide(s, by - u * fs / 1000, l, {right: true, inset: 35, dash: u !== 0 && u !== 710}));
+      put(s, "lbl abs", `${Math.round(fs)} px · wght ${it.weight || 800} · ${lc(it.word).length} cells × 606 units`, `left:35px;top:${by - 0.955 * fs - 21}px`);
+      if (it.card) put(s, "abs", card(it.card.title, kv(it.card.rows)), `right:35px;top:${it.card.y || 252}px;width:${it.card.w || 220}px`);
+    }
+  }
+  if (it.caption){ used.add(it.caption); put(s, "abs", accent(it.caption), `left:35px;right:35px;top:${it.capY || 729}px;white-space:normal;font-size:19px;line-height:27px;font-feature-settings:'ss02' 1`); }
+  if (it.src) put(s, "lbl abs cbt", esc(lc(it.src)), `left:35px;top:${(it.capY || 729) - 21}px`);
+  return s;
+}
+
+/* (h) variable-weight gradient: one word, Thin → ExtraBold */
+function weights(it){
+  if (it.side) ensureSide(it.side);
+  const s = newSheet("art", {bg: it.bg || "paper", tpl: "weights", topic: "wght 100 → 800"});
+  const n = it.rows || 5; let y = it.top ?? -40;
+  for (let i = 0; i < n; i++){
+    const w = Math.round(100 + 700 * i / (n - 1));
+    const d = put(s, "disp", esc(it.word), `font-weight:${w};letter-spacing:-.05em`);
+    const fs = fitW(d, PW * 1.02); d.style.left = (-PW * 0.01) + "px"; d.style.top = y + "px";
+    if (i === n - 1 && it.lastBlue) d.classList.add("blue");
+    if (y + fs * 0.62 < PH - 120) put(s, "lbl abs", `wght ${w}`, `right:27px;top:${y + fs * 0.62}px`);
+    y += fs * (it.leading || 0.74);
+  }
+  s.dataset.nofoot = 1;
+  if (it.caption){ used.add(it.caption); put(s, "abs", `${it.src ? `<div class="lbl cbt" style="margin-bottom:6px">${esc(lc(it.src))}</div>` : ""}${accent(it.caption)}`, `left:27px;right:27px;bottom:27px;white-space:normal;font-size:19px;line-height:27px;background:var(--paper);padding:10px 8px 8px;font-feature-settings:'ss02' 1`); }
+  return s;
+}
+
+/* (e) one line in vast white space (auto plans only) */
+function sparse(it){
+  if (it.side) ensureSide(it.side);
+  const s = newSheet("art", {bg: it.bg || "paper", tpl: "sparse", grid: true});
+  used.add(it.text);
+  const y = it.y || 594;
+  put(s, "abs", accent(it.text), `left:35px;right:63px;top:${y}px;white-space:normal;font-size:19px;line-height:27px;font-feature-settings:'ss02' 1`);
+  if (it.src) put(s, "lbl abs cbt", esc(lc(it.src)), `left:35px;top:${y - 21}px`);
+  regMarks(s, 35, y - 40, 0, 0);
+  return s;
+}
+
+/* (c) inverted page: black / blue, white type, over a micro-text layer of its section */
+function invert(it){
+  if (it.side) ensureSide(it.side);
+  const s = newSheet("art", {bg: it.bg || "black", tpl: "invert", grid: true, topic: it.topic || "§ " + pad2((it.src || "").replace(/\D/g, "") || 0)});
+  used.add(it.text);
+  if (it.micro){ const p = poemBy(it.micro.poem); put(s, "micro", esc(microText(sectionText(p, [String(it.micro.section)]), 9000)), `left:35px;right:35px;top:72px;height:${it.microH || 270}px;color:rgba(236,238,238,.22)`); }
+  const d = put(s, "abs", accent(it.text), `left:35px;right:30px;white-space:normal;font-weight:${it.weight || 300};letter-spacing:-.04em;line-height:1.02;font-feature-settings:'ss02' 1`);
+  fitBox(d, it.size || 96, 30, () => d.scrollWidth <= PW - 65 && d.offsetHeight <= (it.maxH || 520));
+  d.style.top = (it.y != null ? it.y : PH - 117 - d.offsetHeight) + "px";
+  if (it.src) put(s, "lbl abs", esc(lc(it.src)), `left:35px;top:${PH - 81}px`);
+  return s;
+}
+
+/* (d) huge numerals drawn as glyph constructions, cropped off the edges */
+function numeral(it){
+  if (it.spread){
+    ensureSide("L");
+    const P = spreadPair({tpl: "numeral-spread", bg: it.bg || "paper", grid: true, topic: "§ " + pad2(it.n) + " · construction"});
+    const txt = String(it.n).length < 2 ? pad2(it.n) : String(it.n);
+    const fs = 1188 / (txt.length * 606) * 1000 * (it.scale || 1.0);
+    const g = construct(txt, fs, {stroke: "var(--ink)", sw: 1.1, fill: "rgba(111,147,220,.07)", ps: 1.35, coords: true, hsw: .7});
+    put(P.W, "abs", g.svg, `left:${(1188 - g.w) / 2}px;top:${-g.base + 0.71 * fs - 40 + (it.dy || 0)}px`);
+    const by = -g.base + 0.71 * fs - 40 + (it.dy || 0) + g.base;
+    guide(P.W, by, `baseline · ${Math.round(fs)} px · 2 × 606 units`, {inset: 35});
+    if (it.caption){ used.add(it.caption); put(P.W, "abs", frame(`§ ${it.n} · ${lc(it.poem || D.poems[0].title)}`, `<div style="font-size:22px;line-height:27px;font-weight:600;letter-spacing:-.02em;white-space:normal;font-feature-settings:'ss02' 1">${accent(it.caption)}</div>`), `left:${594 + 35}px;width:${594 - 70}px;top:${Math.min(PH - 150, by + 27)}px;background:var(--paper);white-space:normal`); }
+    P.done(); return;
+  }
+  if (it.side) ensureSide(it.side);
+  const s = newSheet("art", {bg: it.bg || "paper", tpl: "numeral", grid: true, topic: "§ " + pad2(it.n)});
+  const g = construct(String(it.n), it.size || 1100, {stroke: "var(--ink)", fill: "rgba(111,147,220,.07)", ps: 1.3, coords: true});
+  put(s, "abs", g.svg, `left:${it.x ?? -120}px;top:${it.y ?? -170}px`);
+  if (it.caption){ used.add(it.caption); put(s, "abs", accent(it.caption), `right:35px;width:300px;top:81px;white-space:normal;font-size:19px;line-height:27px;font-feature-settings:'ss02' 1`); }
+}
+
+/* (g) box-drawing compositions */
+function grassField(cols, rows, horizon, seed, blueCol){
+  const R = rng(seed), g = Array.from({length: rows}, () => Array(cols).fill(" "));
+  for (let c = 0; c < cols; c++) g[horizon][c] = "─";
+  const ph1 = R() * 6, ph2 = R() * 6, blue = new Set();
+  for (let c = 0; c < cols; c++){
+    const clump = 0.5 + 0.5 * Math.sin(c * 0.11 + ph1) * Math.sin(c * 0.037 + ph2);
+    if (c !== blueCol && R() > 0.35 + 0.6 * clump) continue;
+    let h = Math.max(1, Math.floor((3 + 17 * clump) * (0.35 + 0.65 * R())));
+    if (c === blueCol) h = horizon - 3;
+    const lean = c === blueCol ? 0 : (R() < 0.5 ? -1 : 1), bend = c === blueCol ? 999 : Math.floor(h * (0.45 + R() * 0.4));
+    let x = c;
+    for (let k = 1; k <= h; k++){
+      const r = horizon - k; if (r < 0 || x < 0 || x >= cols) break;
+      let ch = "│";
+      if (k > bend){ ch = lean > 0 ? "╱" : "╲"; if (k > bend + 1) x += lean; if (x < 0 || x >= cols) break; }
+      else if (k === h) ch = "╷";
+      if (g[r][x] === " ") g[r][x] = ch;
+      if (c === blueCol) blue.add(r + "," + x);
+    }
+    g[horizon][c] = R() < 0.5 ? "┴" : "┸";
+    if (R() < 0.12 && horizon + 2 < rows) g[horizon + 1 + Math.floor(R() * 3)][c] = "·";
+  }
+  return g.map((row, r) => row.map((ch, c) => blue.has(r + "," + c) && ch !== " " ? `<b class="blue" style="font-weight:800;text-shadow:0 0 0 currentColor,1px 0 0 currentColor">${esc(ch)}</b>` : esc(ch)).join("")).join("\n");
+}
+function grass(it){
+  ensureSide("L");
+  const P = spreadPair({tpl: "box-grass", bg: "paper", topic: "grass · box drawing"});
+  const cols = Math.ceil(1188 / 9.15) + 1, rows = 47, hz = it.horizon || 34;
+  put(P.W, "abs", `<pre class="bx s15">${grassField(cols, rows, hz, it.seed || 7, it.blueCol || 115)}</pre>`, "left:0;top:0");
+  // under the horizon: a root table — counts of the field, like a specimen readout
+  if (it.question){ used.add(it.question);
+    put(P.W, "abs", accent(it.question), `left:35px;width:480px;top:81px;white-space:normal;font-size:40px;line-height:45px;font-weight:300;letter-spacing:-.03em;font-feature-settings:'ss02' 1`); }
+  if (it.answer) put(P.W, "abs", frame("the answer", `<div style="font-size:17.5px;line-height:27px;white-space:normal;font-feature-settings:'ss02' 1">${esc(it.answer)}</div>`), `left:${594 + 35}px;width:330px;top:90px;background:var(--paper);white-space:normal`);
+  const hy = hz * 18;
+  put(P.W, "abs", card("field", kv([["columns", String(cols)], ["horizon", "row " + hz], ["glyphs", "│ ╱ ╲ ╷ ┴ ┸"], ["accent", "one blade"], ["seed", String(it.seed || 7)]])), `left:${594 + 35}px;top:${hy + 54}px;width:212px`);
+  put(P.W, "abs", ramp(8, "height:18px"), `left:${594 + 287}px;width:272px;top:${hy + 60}px`);
+  if (it.src) put(P.W, "lbl abs cbt", esc(lc(it.src)), `left:35px;top:${hy + 36}px`);
+  P.done();
+}
+function lineChars(grid, x0, y0, x1, y1){
+  const dx = x1 - x0, dy = y1 - y0, n = Math.max(Math.abs(dx), Math.abs(dy) * 2);
+  const slope = dy / (dx || 0.0001), ch = Math.abs(slope) < 0.18 ? "─" : Math.abs(slope) > 2.5 ? "│" : (slope > 0 ? "╲" : "╱");
+  for (let i = 0; i <= n; i++){ const x = Math.round(x0 + dx * i / n), y = Math.round(y0 + dy * i / n); if (grid[y] && grid[y][x] !== undefined && grid[y][x] === " ") grid[y][x] = ch; }
+}
+function filaments(cols, rows, sx, sy, seed){
+  const R = rng(seed), g = Array.from({length: rows}, () => Array(cols).fill(" "));
+  for (let r = sy + 1; r < rows; r++) for (let c = 0; c <= Math.max(0, sx - 2 + Math.floor((r - sy) * 0.22)); c++) g[r][c] = r === sy + 1 ? "▁" : "▒";
+  const targets = [];
+  for (let i = 0; i < 9; i++) targets.push([cols - 1, Math.floor(R() * rows * 0.9)]);
+  for (let i = 0; i < 4; i++) targets.push([Math.floor(cols * (0.3 + R() * 0.7)), 0]);
+  targets.forEach(([tx, ty]) => lineChars(g, sx, sy, tx, ty));
+  g[sy][sx] = "╋";
+  return g.map(r => r.join("")).join("\n");
+}
+function figures(it){
+  if (it.side) ensureSide(it.side);
+  const s = newSheet("art", {bg: it.bg || "paper", cls: it.ochre ? "ochre" : "", grid: true, tpl: "box-figures", topic: "figures · the proofs"});
+  const R = rng(it.seed || 3);
+  const rows = [["", "ADD", "DIVIDE", "MEASURE"]];
+  for (let i = 0; i < 11; i++) rows.push([pad2(i + 1), String(Math.floor(R() * 9e5 + 1e5)), (R() * 99).toFixed(3), (R() * 9.99).toFixed(4)]);
+  const t = put(s, "abs", `<pre class="bx s15">${colorBox(boxTable(rows, {head: true, right: [1,2,3]}), "blue")}</pre>`, "left:35px;top:81px");
+  regMarks(s, 35, 81, t.offsetWidth, t.offsetHeight);
+  put(s, "abs", card("columns", kv([["rows", "11"], ["sum", rows.slice(1).reduce((a, r) => a + +r[1], 0).toLocaleString("en")], ["mean", (rows.slice(1).reduce((a, r) => a + +r[2], 0) / 11).toFixed(3)], ["units", "unknown"]])), `left:${Math.min(380, 35 + t.offsetWidth + 24)}px;top:81px;width:${PW - 35 - Math.min(380, 35 + t.offsetWidth + 24)}px`);
+  const bars = "▁▂▃▄▅▆▇█"; let chart = ""; for (let i = 0; i < 40; i++) chart += bars[Math.floor(Math.abs(Math.sin(i * 0.37 + R())) * 7.99)];
+  put(s, "abs", `<pre class="bx s15"><span class="blue">${esc(chart)}</span>\n${"─".repeat(40)}\n${esc("0         10        20        30")}</pre>`, "left:35px;top:405px");
+  put(s, "abs", ramp(10, "height:18px"), "left:35px;right:35px;top:486px");
+  if (it.caption){ used.add(it.caption); put(s, "abs", accent(it.caption), `left:35px;right:63px;top:594px;white-space:normal;font-size:24px;line-height:31.5px;font-weight:600;letter-spacing:-.02em;font-feature-settings:'ss02' 1`); }
+  if (it.src) put(s, "lbl abs cbt", esc(lc(it.src)), "left:35px;top:567px");
+}
+/* designed page for a short poem: black/blue/paper with optional decoration */
+function poemPage(it){
+  if (it.side) ensureSide(it.side);
+  const p = poemBy(it.poem);
+  const s = newSheet("art", {bg: it.bg || "paper", cls: it.ochre ? "ochre" : "", grid: !it.deco, tpl: "poem-" + (it.bg || "paper"), topic: lc(p.title)});
+  if (it.deco === "stars"){
+    const R = rng(11); let g = "";
+    for (let r = 0; r < 14; r++){ let row = ""; for (let c = 0; c < 66; c++){ const x = R(); row += x < 0.012 ? "+" : x < 0.05 ? "·" : x < 0.056 ? "∙" : " "; } g += row + "\n"; }
+    put(s, "abs", `<pre class="bx s15">${esc(g)}</pre>`, "left:0;top:45px;opacity:.85");
+    put(s, "abs", "+", "left:440px;top:145px;color:var(--blue);font-size:30px;font-weight:300");
+  }
+  if (it.deco === "filament") put(s, "abs", `<pre class="bx s15">${esc(filaments(66, 47, 5, 22, 5))}</pre>`, "left:0;top:0;opacity:.5");
+  const t = put(s, "abs", esc(p.title), `left:35px;right:35px;top:${it.titleY || 81}px;white-space:normal;font-size:${it.titleSize || 46}px;line-height:1;font-weight:${it.titleWeight || 200};letter-spacing:-.04em;font-feature-settings:'ss02' 1`);
+  const lines = p.sections.flatMap(sec => sec.stanzas.map(st => st.l || [st.p]));
+  const box = put(s, "abs poemtxt", lines.map(st => `<div class="st">${st.map(l => `<div class="vl">${esc(l)}</div>`).join("")}</div>`).join(""), `left:${it.textLeft || 35}px;right:35px;white-space:normal;font-size:${it.size || 19}px;line-height:27px`);
+  if (it.hl) box.querySelectorAll(".vl").forEach(v => { if (it.hl.includes(v.textContent)) v.style.cssText += ";color:var(--blue);font-weight:600"; });
+  const avail = PH - 99 - (t.offsetTop + t.offsetHeight + (it.card ? 135 : 54));
+  fitBox(box, it.size || 19, 13, () => box.offsetHeight <= avail);
+  box.style.top = Math.max(t.offsetTop + t.offsetHeight + 27, snap(PH - 99 - box.offsetHeight)) + "px";
+  put(s, "lbl abs", `${esc(lc(M.author))} · ${p.stats.lines} lines · ${p.stats.words} words`, `left:35px;top:${(it.titleY || 81) - 21}px`);
+  if (it.card){ const st = secStats(p.sections[0]); put(s, "abs", card(lc(p.title).slice(0, 26), kv([["lines", String(st.lines)], ["words", String(st.words)], ["longest", st.longest + " ch"]])), `right:35px;top:${(it.titleY || 81) + t.offsetHeight + 27}px;width:190px`); }
+  toc.push({level: 0, label: p.title, page: +s.dataset.page});
+  return s;
+}
+/* mirrored weight ramps across a spread: left ascends Thin → ExtraBold, right descends, right-aligned */
+function ramps(it){
+  ensureSide("L");
+  const L = newSheet("art", {tpl: "ramp-L", grid: "strong", topic: "wght 100 → 800"}), R = newSheet("art", {tpl: "ramp-R", topic: "wght 800 → 100"});
+  const a = it.left, b = it.right, n = a.length;
+  const fsL = (PW - 70) / (Math.max(...a.map(w => w.length)) * 0.606) * 0.995, rowL = Math.min(fsL * 1.02, (BODY_H + 18) / n);
+  a.forEach((w, i) => { const d = put(L, "disp", esc(w), `font-weight:${Math.round(100 + 700 * i / (n - 1))};letter-spacing:0;line-height:1;font-size:${fsL}px;left:${MG - fsL * 0.02}px;top:${72 + i * rowL}px`); if (it.blueL && it.blueL.includes(w)) d.classList.add("blue"); });
+  const m = b.length, fsR = Math.min(66, (PW - 150) / (Math.max(...b.map(w => w.length)) * 0.606)), rowR = (BODY_H + 18) / m;
+  b.forEach((w, i) => {
+    const wt = Math.round(800 - 700 * i / (m - 1));
+    const d = put(R, "disp", esc(w), `font-weight:${wt};letter-spacing:-.01em;line-height:1;font-size:${fsR}px;right:${MG}px;top:${72 + i * rowR}px`);
+    if (it.blueR && it.blueR.includes(w)) d.classList.add("blue");
+    put(R, "disp", (it.marks || "①②③④⑤⑥⑦⑧⑨")[i] || "", `font-weight:300;font-size:${fsR * 0.62}px;line-height:1;left:${MG}px;top:${72 + i * rowR + fsR * 0.22}px;color:var(--ink2)`);
+  });
+  put(R, "lbl abs", esc(lc(it.label || "")), `left:${MG + fsR * 0.62 + 30}px;top:${PH - 99}px;transform-origin:0 0;transform:rotate(-90deg)`);
+  put(R, "lbl abs", "wght 800 → 100", `left:${MG + fsR * 0.62 + 30}px;top:96px;transform-origin:0 0;transform:rotate(90deg) translateY(-12px)`);
+}
+/* (f) rotated column + stacked words */
+function stack(it){
+  if (it.side) ensureSide(it.side);
+  const s = newSheet("art", {bg: it.bg || "paper", tpl: "stack", grid: true});
+  const n = it.words.length, rowH = Math.floor((PH - 126) / n);
+  it.words.forEach((w, i) => {
+    const wt = Math.round(100 + 700 * i / (n - 1));
+    const d = put(s, "disp", esc(w), `font-weight:${wt};letter-spacing:-.04em;line-height:1`);
+    d.style.fontSize = Math.min(rowH * 1.18, (PW - 72) / (w.length * 0.606) * 0.98) + "px";
+    d.style.top = (63 + i * rowH - rowH * 0.12) + "px";
+    if (i % 2) d.style.right = "35px"; else d.style.left = "35px";
+    if (it.blue && it.blue.includes(w)) d.classList.add("blue");
+  });
+}
+function rotated(it){
+  if (it.side) ensureSide(it.side);
+  const s = newSheet("art", {bg: it.bg || "paper", grid: true, tpl: "rotated", topic: "§ " + pad2(it.section) + " · rotated"});
+  const p = poemBy(it.poem), sec = p.sections.find(x => x.n === String(it.section)) || p.sections[0];
+  const st = sec.stanzas.find(x => (x.l || [x.p])[0].startsWith(it.starts)) || sec.stanzas[0];
+  const lines = st.l || [st.p];
+  const col = put(s, "abs", lines.map(l => `<div class="vl">${esc(l)}</div>`).join(""), `width:${PH - 144}px;white-space:normal;font-size:${it.size || 24}px;line-height:36px;transform-origin:0 0;transform:rotate(-90deg)`);
+  fitBox(col, it.size || 24, 14, () => col.offsetHeight <= (it.colW || 330));
+  col.style.left = "35px"; col.style.top = (PH - 72) + "px";
+  const x0 = 35 + col.offsetHeight + 36;
+  const words = it.stackWords || ["WHAT", "I", "AM"];
+  let y = 72;
+  words.forEach((w, i) => {
+    const d = put(s, "disp", esc(w), `font-weight:${i === words.length - 1 ? 800 : 100 + 350 * i};letter-spacing:-.06em;line-height:.74`);
+    const fs = Math.min(fitW(d, PW - x0 - 27), (PH - 150) / words.length / 0.76); d.style.fontSize = fs + "px";
+    d.style.left = x0 + "px"; d.style.top = y + "px"; if (i === words.length - 1) d.classList.add("blue");
+    put(s, "lbl abs", `wght ${i === words.length - 1 ? 800 : 100 + 350 * i}`, `left:${x0}px;top:${y + fs * 0.76 + 2}px`);
+    y += fs * 0.78 + 12;
+  });
+  put(s, "lbl abs cbt", `${esc(lc(p.title))} · § ${esc(sec.n)}`, `left:${x0}px;top:${PH - 81}px`);
+}
+
+/* micro-text texture spread: a whole section set at 6 px in vertical columns, with a drawn glyph and a readout card */
+function texture(it){
+  ensureSide("L");
+  const p = poemBy(it.poem), sec = p.sections.find(x => x.n === String(it.section)) || p.sections[0], st = secStats(sec);
+  const P = spreadPair({tpl: "texture", bg: "pale", topic: `§ ${pad2(sec.n)} · micro-text`});
+  const txt = esc(microText(sectionText(p, [sec.n]), 40000)).replace(/\b(grass)\b/gi, '<b style="color:var(--deep);font-weight:700">$1</b>');
+  put(P.W, "micro v", txt, "left:0;top:0;width:1188px;height:846px;color:#5d80cc;font-size:6.2px;line-height:7.6px");
+  const g = construct(it.glyph || "G", 900, {stroke: "#fff", sw: 1.6, accent: "var(--deep)", ink: "#fff", ps: 1.5, handle: "#fff", ho: .8, hsw: .8, coords: true, labelColor: "var(--deep)"});
+  put(P.W, "abs", g.svg, `left:${(594 - g.w) / 2 + 6}px;top:${(PH - 0.71 * 900) / 2 - g.base + 0.71 * 900 + 10}px`);
+  const big = (k, v, tag = "") => `<div style="display:flex;align-items:baseline;gap:14px;height:70px"><span class="lbl" style="width:12px">${k}</span><span style="font-size:60px;line-height:70px;letter-spacing:-.02em;color:var(--cbt);font-feature-settings:'tnum' 1,'zero' 1">${v}</span><span class="lbl" style="margin-left:auto">${tag}</span></div>`;
+  const inner = `<div style="font-size:60px;line-height:70px;color:var(--cbt);letter-spacing:-.02em">${esc(lc(it.word || "grass"))}(</div>` +
+    big("§", pad2(sec.n), "section") + big("w", st.words, "words") + big("l", st.lines, "lines") + big("s", st.stanzas + ")", "stanzas") +
+    `<div style="display:flex;align-items:center;gap:12px;margin-top:16px;padding-top:12px;border-top:1px solid var(--cb)">${ramp(5, "width:90px;height:16px")}<span class="lbl">#6F93DC</span><span class="lbl" style="margin-left:auto">PAPER MONO™</span></div>`;
+  put(P.W, "abs", inner, `left:${594 + 92}px;top:150px;width:410px;padding:18px 22px 16px;background:#f7f9fc;border:2px solid var(--cb);white-space:normal`);
+  if (it.caption){ used.add(it.caption); put(P.W, "abs", accent(it.caption), `left:${594 + 92}px;width:410px;top:648px;padding:10px 14px;background:#f7f9fc;white-space:normal;font-size:17.5px;line-height:27px;font-feature-settings:'ss02' 1`); }
+  P.done();
+}
+
+/* specimen pages (also the parity fillers): an alphabet on checker tiles, or the figure set */
+function specimen(it){
+  const kind = it.kind || "alphabet";
+  const s = newSheet("art", {bg: it.bg || "paper", tpl: "specimen-" + kind, grid: kind === "figures", topic: kind === "alphabet" ? "specimen · a–z" : "specimen · figures"});
+  if (kind === "alphabet"){
+    const rows = ["AaBbCcDdEe", "FfGgHhIiJj", "KkLlMmNnOo", "PpQqRrSsTt", "UuVvWwXxYy", "Zz&§¶?!@#%"];
+    const cw = (PW - 70) / 10, fs = cw / 0.606, rh = fs * 0.98;
+    rows.forEach((r, ri) => [...r].forEach((ch, ci) => {
+      const tile = (ri + ci) % 2 === 0;
+      put(s, "abs tile", esc(ch), `left:${MG + ci * cw}px;top:${72 + ri * rh}px;width:${cw}px;height:${rh}px;font-size:${fs}px;line-height:${rh}px;font-weight:${ri === 5 ? 300 : 500};${tile ? "background:var(--pale);" : ""}${ri === 5 ? "color:var(--cbt)" : ""}`);
+    }));
+    const y = 72 + 6 * rh + 27;
+    put(s, "abs", `every letter the same width, every line on the grid. ${esc(lc(M.title))}, set from a plain-text file in one monospaced family — thin to extrabold — and turned like paper.`, `left:35px;right:35px;top:${y}px;white-space:normal;font-size:17.5px;line-height:27px;font-feature-settings:'ss02' 1`);
+    put(s, "lbl abs", "52 letters · 10 marks · wght 500 / 300 · tiles 1 cell", `left:35px;top:${y + 4 * 27 + 9}px`);
+  } else {
+    let y = 72;
+    const row = (html, fsz, css = "") => { const d = put(s, "disp", html, `font-size:${fsz}px;line-height:1;left:${MG}px;top:${y}px;${css}`); y += fsz * 1.06; return d; };
+    const one = d => fitW(d, PW - 70);
+    let d = row("0123456789", 80, "font-weight:300"); one(d); y = 72 + d.offsetHeight + 6;
+    d = row(`<span style="color:var(--cb)">①②③④⑤⑥⑦⑧⑨</span>`, 80); one(d); y = d.offsetTop + d.offsetHeight + 6;
+    d = row("½⅓¼¾⅛ ±×÷≠≈", 80, "font-weight:300"); one(d); y = d.offsetTop + d.offsetHeight + 12;
+    d = row("⁰¹²³⁴⁵⁶⁷⁸⁹ ₀₁₂", 80); one(d); y = d.offsetTop + d.offsetHeight + 6;
+    d = row(`<span style="color:var(--cb)">(+/−@°=#)</span>`, 80, "font-weight:300"); one(d); y = d.offsetTop + d.offsetHeight + 6;
+    d = row("0123456789", 80, "font-weight:700;transform:rotate(180deg)"); one(d);
+    put(s, "lbl abs", "figures · circled · fractions · superiors · symbols · rotated 180°", `left:35px;top:${PH - 72}px`);
+  }
+}
+
+/* (i) flowing text: ghost construction of the section number behind, margin line numbers, titled pull-quote frames */
+function flow(it){
+  const p = poemBy(it.poem);
+  const want = it.sections ? rangeSet(it.sections) : null;
+  const secs = want ? p.sections.filter(s => want.includes(s.n)) : p.sections;
+  const pulls = it.pulls || [];
+  let s = null, body = null, curSec = secs.length && secs[0].n != null ? secs[0].n : null, pg = 0;
+  const ghost = () => {
+    const ch = curSec != null ? String(curSec).slice(-1) : (p.title.match(/[A-Za-z]/) || ["A"])[0].toUpperCase();
+    if (!OUT[ch]) return;
+    const g = construct(ch, 900, {stroke: "var(--cb)", sw: 1, ps: 1.1, hsw: .6, ho: .7});
+    const right = (pages.length + pg) % 2 === 1, dy = [70, 150, 20][pg % 3];
+    const gx = right ? PW - g.w * 0.55 : -g.w * 0.45;   // mostly off the text column (it read as a spiral over the poem on phones)
+    const gh = put(s, "abs", g.svg, `left:${gx}px;top:${PH - g.base - 40 + dy + 60}px;opacity:.2`);
+    s.insertBefore(gh, body);
+  };
+  const open = (first) => { s = newSheet("text", {tpl: "text"}); body = s.querySelector(".body"); s._poem = p; if (curSec && !first) s._secs.push(curSec); ghost(); pg++; };
+  const bottom = node => node.offsetTop + node.offsetHeight;
+  const fits = (extra=0) => { const last = body.lastElementChild; return !last || bottom(last) + extra <= BODY_H; };
+  open(true);
+  if (!isLong(p) || it.title){
+    put(body, "", esc(p.title), "font-size:40px;line-height:54px;font-weight:200;letter-spacing:-.04em;margin-bottom:27px");
+    toc.push({level: 0, label: p.title, page: +s.dataset.page});
+  }
+  secs.forEach((sec, si) => {
+    curSec = sec.n; let ln = 0;
+    if (sec.n != null){
+      const st = secStats(sec);
+      const head = el("div", "sh", `<span class="n">${pad2(sec.n)}</span><span class="m">§ ${pad2(sec.n)} · ${esc(lc(p.title))}<br><b>${st.lines} lines · ${st.words} words</b></span><span class="r"></span>`);
+      body.appendChild(head);
+      if (!fits(81)){ head.remove(); open(); body.appendChild(head); }
+      if (body.firstElementChild === head) s._secs = [];
+      s._secs.push(sec.n);
+      const fl = (sec.stanzas[0].l || [sec.stanzas[0].p])[0];
+      toc.push({level: 1, no: sec.n, label: fl, page: +s.dataset.page});
+      if (si === 0 && it.tocMain){ toc.push({level: 0, label: p.title, page: +s.dataset.page, first: true, sc: "§§ " + secRange(secNums(p))}); }
+    }
+    sec.stanzas.forEach(stz => {
+      const L = stz.l || [stz.p];
+      let box = el("div", "st"); body.appendChild(box);
+      for (let i = 0; i < L.length; i++){
+        const node = el("div", "vl", esc(L[i])); box.appendChild(node);
+        if (fits()){ ln++; if (ln % 5 === 0) node.dataset.ln = ln; continue; }
+        node.remove();
+        const placed = box.children.length, remaining = L.length - i;
+        if (placed <= 1 && L.length > 2){ if (placed && box.lastElementChild.dataset.ln) {} ln -= placed; i -= placed; box.remove(); open(); box = el("div", "st"); body.appendChild(box); i -= 1; continue; }
+        if (remaining === 1 && placed >= 3){ box.lastElementChild.remove(); ln--; i -= 1; }
+        if (box.children.length === 0) box.remove();
+        open(); box = el("div", "st cont"); body.appendChild(box); i -= 1;
+      }
+      const hit = pulls.find(q => L.includes(q));
+      if (hit && !used.has(hit)){
+        used.add(hit);
+        const q = el("div", "pq frame", `<span class="ft">${esc(lc(p.title))} · § ${pad2(sec.n)}</span>${esc(hit.replace(/[,;:]$/, ""))}`);
+        body.appendChild(q);
+        if (!fits()){ q.remove(); open(); body.appendChild(q); q.style.marginTop = "9px"; }
+      }
+    });
+    if (it.end && si === secs.length - 1){ const em = el("div", "endmark", `━━━━ ■&nbsp;&nbsp;end of selection · §§ ${esc(secRange(secNums(p)))}`); body.appendChild(em); if (!fits()) em.remove(); }
+  });
+  // fill rule: a text page never ends half empty — finish it with an overview card, a ramp, and a texture of the section
+  const last = body.lastElementChild, rem = BODY_H - bottom(last);
+  if (rem >= 72 && rem < 190 && curSec != null){
+    const st = secStats(p.sections.find(x => x.n === curSec));
+    const e = el("div", "", `<span class="lbl">§ ${pad2(curSec)} · ${st.lines} lines · ${st.words} words · end</span>${ramp(9, "flex:1;height:14px")}`);
+    e.style.cssText = "display:flex;align-items:center;gap:14px;margin-top:27px;height:27px"; body.appendChild(e);
+  }
+  if (rem >= 190 && curSec != null){
+    const sec = p.sections.find(x => x.n === curSec), st = secStats(sec), ns = s._secs.filter(Boolean);
+    const c = el("div", "card inline", `<div class="tb"><span>§ ${pad2(curSec)} · overview</span></div><div class="cb">${kv([["lines", String(st.lines)], ["words", String(st.words)], ["stanzas", String(st.stanzas)], ["longest line", st.longest + " ch"], ["pages", ns.length ? "§ " + ns.map(pad2).join(", ") : "—"]])}</div>`);
+    c.style.cssText = "margin-top:27px;width:250px"; body.appendChild(c);
+    const r2 = BODY_H - bottom(c);
+    if (r2 > 70){
+      const tx = el("div", "", ""); tx.style.cssText = `position:absolute;left:274px;right:0;top:${c.offsetTop}px;height:${c.offsetHeight}px;display:flex;flex-direction:column;justify-content:space-between`;
+      tx.innerHTML = `<div class="lbl">first line</div><div style="font-size:13.5px;line-height:20px;white-space:normal;font-feature-settings:'ss02' 1">${esc((sec.stanzas[0].l || [sec.stanzas[0].p])[0])}</div>${ramp(7, "height:18px")}`;
+      body.appendChild(tx);
+      const h = BODY_H - bottom(c) - 27;
+      if (h > 60){ const m = el("div", "micro", esc(microText(sectionText(p, [curSec]), 12000))); m.style.cssText = `position:absolute;left:0;right:0;top:${bottom(c) + 27}px;height:${Math.floor(h / 7.5) * 7.5}px;color:var(--cb);opacity:.75`; body.appendChild(m); }
+    }
+  }
+}
+
+function colophon(){
+  ensureSide("L");
+  const s = newSheet("text", {tpl: "colophon", topic: "colophon"}); const b = s.querySelector(".body");
+  const W = [100,200,300,400,500,600,700,800];
+  let h = `<div style="font-size:72px;line-height:81px;font-weight:100;letter-spacing:-.05em;height:108px">colophon</div>
+    <p style="font-feature-settings:'ss02' 1;margin-bottom:27px">Set entirely in Paper Mono v1.000 by Paper Design: one variable font, wght 100–800, embedded in this file. The page turns are drawn with WebGL from the pages themselves.</p>`;
+  W.forEach(w => { h += `<div style="display:flex;align-items:baseline;height:36px;border-top:1px solid var(--line)"><span class="lbl" style="width:7ch">${w}</span><span style="font-weight:${w};font-size:30px;letter-spacing:-.03em">Leaves of Grass</span></div>`; });
+  b.innerHTML = h;
+  put(b, "", card("specification", kv([["page", "594 × 846 · cell 10.68 × 27"], ["body", "17.5 / 27 · ss02 · zero"], ["pages", "@@"], ["paper", "#EDEFEF · ink #1D1D1D"], ["accent", "#6F93DC · deep #2347FF"], ["built", M.built]])), "position:relative;margin-top:27px;width:300px");
+  put(b, "", ramp(6, "height:18px"), "position:absolute;left:324px;right:0;top:" + (b.lastElementChild.offsetTop + 30) + "px");
+  toc.push({level: 0, label: "Colophon & Credits", page: +s.dataset.page});
+}
+function credits(){
+  const s = newSheet("text", {tpl: "credits", topic: "credits & license"}); const b = s.querySelector(".body");
+  b.innerHTML = `<p style="font-size:15px;line-height:22.5px;margin-bottom:13.5px;font-feature-settings:'ss02' 1"><b style="font-weight:600">Text.</b> ${esc(M.author)}, ${esc(M.title)}. ${esc(M.source)}.</p>
+    <p style="font-size:15px;line-height:22.5px;margin-bottom:13.5px;font-feature-settings:'ss02' 1"><b style="font-weight:600">Type.</b> Paper Mono © 2025 The Paper Mono Project Authors, github.com/paper-design/paper-mono. SIL Open Font License 1.1, in full:</p><div class="ofl"></div>`;
+  const o = b.querySelector(".ofl"); o.textContent = D.ofl.trim();
+  const avail = BODY_H - o.offsetTop; o.style.height = avail + "px";
+  let fs = 6.6; while (fs > 4.5 && (o.scrollWidth > o.clientWidth + 1 || o.scrollHeight > avail + 1)){ fs -= .2; o.style.fontSize = fs + "px"; o.style.lineHeight = (fs * 1.38).toFixed(2) + "px"; }
+}
+function back(it){
+  if (nextNo() % 2 === 1) specimen({kind: "alphabet"});
+  const s = newSheet("art", {bg: it.bg || "black", tpl: "back", nofolio: 1, grid: true});
+  const d = put(s, "disp", accent(it.text || "O my soul."), `font-weight:${it.weight || 200};letter-spacing:-.06em;line-height:.9;white-space:normal;width:${PW * 1.1}px`);
+  if (it.lines){ d.innerHTML = it.lines.map((l, i) => i === it.lines.length - 1 ? accent(l) : esc(l)).join("<br>"); d.style.whiteSpace = "nowrap"; d.style.width = "auto"; fitW(d, PW * 1.06); }
+  d.style.left = "-14px"; d.style.top = (it.y || 300) + "px";
+  put(s, "lbl abs", `${esc(lc(M.title))}&nbsp;&nbsp;&nbsp;nº ${esc(M.issue)}`, "left:27px;top:27px");
+  put(s, "lbl abs", esc(lc(M.date)), "right:27px;top:27px");
+  put(s, "abs", card("license", kv([["paper mono", "sil ofl 1.1"], ["text", "public domain"], ["pages", "@@"]])), "left:35px;top:669px;width:220px");
+  put(s, "abs", ramp(6, "height:18px"), "left:290px;right:35px;top:675px");
+  put(s, "lbl abs", "by&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;walt whitman", "left:27px;top:807px");
+  put(s, "lbl abs cbt", "a paper mono zine", "right:27px;top:807px");
+}
+
+/* running heads & feet: folio · title ……… topic   /   by · author ……… a paper mono zine */
+function decorate(){
+  const N = pages.length;
+  document.querySelectorAll("#pool .pn, #pool .kv span").forEach(e => { if (e.textContent === "@@") e.textContent = String(N); });
+  pages.forEach((s, i) => {
+    const n = i + 1;
+    if (s.dataset.nofolio || s.dataset.nometa) return;
+    let topic = s._topic || "";
+    if (s._poem){ const secs = [...new Set(s._secs.filter(x => x != null))];
+      topic = lc(s._poem.title) + (secs.length ? " · § " + (secs.length > 1 ? pad2(secs[0]) + "–" + pad2(secs[secs.length - 1]) : pad2(secs[0])) : ""); }
+    put(s, "mh", `<span class="f">${pad2(n)}</span><span class="t">${esc(lc(M.title))}</span><span class="x">${esc(topic)}</span>`);
+    if (!s.dataset.nofoot) put(s, "mf", `<span class="f">by</span><span class="t">${esc(lc(M.author))}</span><span class="x">a paper mono zine</span>`);
+  });
+}
+
+
+/* ═════════ Fragments · Kita-Sora templates ═════════ */
+function fzSheet(o){ const s = newSheet("art", Object.assign({nofolio: 1, nometa: 1, cls: "fz"}, o)); put(s, "wash", ""); return s; }
+function fzcover(it){
+  const s = fzSheet({tpl: "fzcover"});
+  put(s, "eyebrow", "Kita-Sora &nbsp;·&nbsp; Issue 01 &nbsp;·&nbsp; Winter 2026", "top:44px");
+  const papers = ["#fff","#1f2e44","#f2d7a6","#c56b5b","#cfe0ee","#fbf7ee","#d9c19d","#f3c9bf","#fff"];
+  const inks = ["#1f2e44","#fff","#1f2e44","#fff","#1f2e44","#c56b5b","#1f2e44","#1f2e44","#4a6fa5"];
+  const fams = ['"Anton"','"SE"','"Corm"','"Anton"','"SE"','"Vibes"','"Anton"','"SE"','"Corm"'];
+  const rr = rng(42); let x = 34;
+  "FRAGMENTS".split("").forEach((ch, i) => { const fsz = 46 + rr()*16; const e = put(s, "cut", ch, `left:${x}px;top:${92 + rr()*26}px;background:${papers[i]};color:${inks[i]};font-family:${fams[i]};font-size:${fsz}px;font-weight:${fams[i]==='"Corm"'?600:400};transform:rotate(${((rr()-.5)*14).toFixed(1)}deg);clip-path:${torn(i*31+5, 8, 6)}`); x += e.offsetWidth + 12; });
+  const im = el("img", "photo"); im.src = it.img; im.loading="lazy"; im.decoding="async"; im.style.cssText = "top:262px;left:137px;width:320px;height:427px;transform:rotate(-2.5deg)"; s.appendChild(im);
+  put(s, "tape", "", "top:250px;left:250px");
+  { const e = el("img", "stk eph"); e.src = D.eph[D.ephUse.cover[0]]; e.style.cssText = "left:396px;top:612px;width:150px;--r:7deg;transform:rotate(var(--r))"; s.appendChild(e); }
+  put(s, "ital hand", "little pieces of ordinary days", "top:712px;font-size:28px");
+  put(s, "eyebrow", "a zine by Lynn", "top:770px");
+}
+function fzintro(it){
+  const s = newSheet("art", {nofolio: 1, nometa: 1, cls: "fz jj", tpl: "fzintro"}); put(s, "jjbg jj-lined", "");
+  put(s, "washi plain", "", "left:200px;top:98px;width:200px;transform:rotate(-2deg)");
+  put(s, "script", "hello, you", "top:118px;font-size:44px;font-family:'HA',cursive");
+  { const e = el("img", "stk eph"); e.src = D.eph[D.ephUse.cover[1]]; e.style.cssText = "left:440px;top:600px;width:84px;--r:-9deg;transform:rotate(var(--r))"; s.appendChild(e); }
+  put(s, "ital hand", it.p.map(p => `<p style="margin-bottom:27px">${esc(p)}</p>`).join(""), "top:244px;font-size:25px;line-height:27px;text-align:left;left:72px");
+  put(s, "ital hand", "— Lynn", "top:600px;font-size:30px;text-align:right");
+  put(s, "folio", "PAGE 00");
+}
+
+function torn(seed, n = 36, amp = 2.4){ const r = rng(seed); const pts = [];
+  const side = (fx, fy) => { for (let i = 0; i <= n; i++){ const t = i / n; pts.push(fx(t, (r() - .5) * amp)); } };
+  side((t, j) => `${(t*100).toFixed(1)}% ${Math.max(0, j + amp/2).toFixed(1)}%`);
+  side((t, j) => `${(100 - Math.max(0, j + amp/2)).toFixed(1)}% ${(t*100).toFixed(1)}%`);
+  side((t, j) => `${(100 - t*100).toFixed(1)}% ${(100 - Math.max(0, j + amp/2)).toFixed(1)}%`);
+  side((t, j) => `${Math.max(0, j + amp/2).toFixed(1)}% ${(100 - t*100).toFixed(1)}%`);
+  return `polygon(${pts.join(",")})`; }
+const STAR = c => `<svg viewBox="0 0 40 40" width="100%" height="100%"><path d="M20 2l4.6 12.4L38 15l-10.6 8.3L31 37 20 29.4 9 37l3.6-13.7L2 15l13.4-.6z" fill="${c}"/></svg>`;
+const SPARK = c => `<svg viewBox="0 0 40 40" width="100%" height="100%"><path d="M20 0C21 14 26 19 40 20 26 21 21 26 20 40 19 26 14 21 0 20 14 19 19 14 20 0z" fill="${c}"/></svg>`;
+
+const BOAT = `<svg viewBox="0 0 40 34" width="46" height="39"><path d="M19 2v22" stroke="#1f2e44" stroke-width="1.4"/><path d="M20 4l13 18H20z" fill="#e9b7a8"/><path d="M19 7L8 22h11z" fill="#9fbad6"/><path d="M19 2l7 2.5-7 2.5z" fill="#c56b5b"/><path d="M4 25h32l-5 6H9z" fill="#1f2e44"/><path d="M1 32q5-3 10 0t10 0 10 0 9 0" stroke="#7fa6cf" stroke-width="1.2" fill="none"/></svg>`;
+function pmark(city, date, col, id){
+  return `<svg class="pmark" viewBox="0 0 150 80"><defs><path id="pm${id}" d="M40 40 m-27 0 a27 27 0 1 1 54 0 a27 27 0 1 1 -54 0"/></defs>
+  <g fill="none" stroke="${col}" stroke-width="1.8" opacity=".9"><circle cx="40" cy="40" r="34"/><circle cx="40" cy="40" r="21"/>
+  ${[0,1,2,3,4].map(i => `<path d="M80 ${22 + i*9} q8 -5 16 0 t16 0 t16 0 t16 0"/>`).join("")}</g>
+  <text font-family="SE" font-size="8" fill="${col}" opacity=".85" letter-spacing="2"><textPath href="#pm${id}">${city} · KITA-SORA · ${city} ·</textPath></text>
+  <text x="40" y="44" font-family="SE" font-size="9" text-anchor="middle" fill="${col}" opacity=".85">${date}</text></svg>`;
+}
+const CLIP = `<svg viewBox="0 0 24 64" width="24" height="64"><path d="M8 58V14a6 6 0 0 1 12 0v40a9 9 0 0 1-18 0V10" fill="none" stroke="#9aa4ae" stroke-width="2.4" stroke-linecap="round"/></svg>`;
+
+
+const ARROW = c => `<svg viewBox="0 0 90 60" width="90" height="60"><path d="M4 8c22 2 52 6 66 38" fill="none" stroke="${c}" stroke-width="2.2" stroke-linecap="round"/><path d="M60 40l10 8 3-13" fill="none" stroke="${c}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+function rectIn(e, sheet){ const a = e.getBoundingClientRect(), b = sheet.getBoundingClientRect(); return {l: a.left - b.left, t: a.top - b.top, r: a.right - b.left, b: a.bottom - b.top}; }
+const hit = (p, q) => !(p.r < q.l || q.r < p.l || p.b < q.t || q.b < p.t);
+
+const BGS = ["jj-grid","jj-lined","jj-dots","jj-plain"];
+const PRINT = "little pieces of ordinary days kita-sora fragments seoul november mum market soup photo booth swing stars window river light cups souvenirs ";
+function fzpage(it){
+  // calm junk-journal page (CODEX 5.3c): one cluster around the photo, ≤3 small pieces, lots of air
+  const n = it.n, r = rng(n * 7919 + 3), s = newSheet("art", {nofolio: 1, nometa: 1, cls: "fz jj", tpl: "fzpage"});
+  put(s, "jjbg " + BGS[(n - 1) % BGS.length], "");
+  const J = (a, b) => a + r() * (b - a);
+  const v = n % 3;
+  const PH = [[96, 104, 350, 467], [122, 196, 350, 467], [140, 96, 350, 467]][v];
+  const [px, py, pw, phh] = [PH[0] + J(-6, 6), PH[1] + J(-6, 6), PH[2], PH[3]];
+  const rot = J(-1.8, 1.8).toFixed(2), rot2 = J(-3.5, 3.5).toFixed(2);
+  // paper layers behind the photo (offset so their edges show)
+  const off = [[26, 34], [-30, -26], [-28, 30]][v];
+  put(s, "scrap " + (n % 2 ? "kraft" : "ledger"), "", `left:${px + off[0]}px;top:${py + off[1]}px;width:${pw + 10}px;height:${phh + 20}px;transform:rotate(${J(-4, 4).toFixed(1)}deg);clip-path:${torn(n*3, 34, 3)}`);
+  const fl = [[px + pw - 120, py - 46], [px - 70, py + phh - 190], [px + pw - 110, py - 40]][v];
+  { const f = el("img", "eng"); f.src = D.eph["flower-" + pad2(n)]; f.style.cssText = `left:${fl[0]}px;top:${fl[1]}px;width:${J(165, 185)}px;transform:rotate(${J(-6, 6).toFixed(1)}deg)`; s.appendChild(f); }
+  put(s, "mat", "", `left:${px - 14}px;top:${py - 14}px;width:${pw + 28}px;height:${phh + 38}px;transform:rotate(${rot2}deg);clip-path:${torn(n*11, 44, 3)}`);
+  const im = el("img", "photo"); im.src = it.img; im.loading="lazy"; im.decoding="async"; im.style.cssText = `left:${px}px;top:${py}px;width:${pw}px;height:${phh}px;transform:rotate(${rot}deg)`; s.appendChild(im);
+  if (it.vid){ const vd = document.createElement("video"); vd.className = "photo live"; vd.muted = true; vd.loop = true; vd.autoplay = true; vd.playsInline = true; vd.setAttribute("muted", ""); vd.setAttribute("playsinline", ""); vd.setAttribute("autoplay", ""); vd.setAttribute("loop", "");
+    vd.poster = it.img; vd.src = it.vid; vd.style.cssText = im.style.cssText; s.appendChild(vd);
+    put(s, "livetag", "◉ live", `left:${px + 10}px;top:${py + phh - 30}px;transform:rotate(${rot}deg)`); }
+  const kinds = ["stripe","dot","plain","check"];
+  put(s, "washi acc", "", `background:${it.acc};left:${px - 22}px;top:${py - 18}px;width:${J(100, 130)}px;height:24px;transform:rotate(${J(-38, -26).toFixed(1)}deg);clip-path:${torn(n*13, 10, 8)}`);
+  if (v === 1) put(s, "washi plain", "", `left:${px + pw - 80}px;top:${py - 14}px;width:${J(100, 120)}px;height:24px;transform:rotate(${J(24, 36).toFixed(1)}deg);clip-path:${torn(n*17, 10, 8)}`);
+  // caption: below (v0 left, v2 right) or above (v1)
+  const lab = [[px - 8, py + phh + 40], [px - 4, 70], [px + pw - 352, py + phh + 40]][v];
+  const labEl = put(s, "label" + (n % 3 === 1 ? " kraftl" : ""), `<div class="lt">${esc(it.title)}</div><div class="ll">${esc(it.line)}</div>`, `left:${lab[0]}px;top:${lab[1]}px;max-width:352px;transform:rotate(${J(-1.5, 1.5).toFixed(2)}deg);clip-path:${torn(n*23, 22, 4)}`);
+  // ≤3 small pieces, each touching the cluster edge: brand stamp + vintage piece + (Lynn's sticker | ticket)
+  const ST = [[px + pw - 58, py - 36], [px + pw - 64, py + phh - 70], [px - 50, py - 34]][v];
+  put(s, "pstamp", `<div class="in" style="background:color-mix(in srgb, ${it.acc} 35%, #fbf7ef)"><span>KITA-SORA</span>${BOAT}<b>${pad2(n)}</b></div>`, `left:${ST[0]}px;top:${ST[1]}px;transform:rotate(${J(-6, 6).toFixed(1)}deg)`);
+  put(s, "", pmark("SEOUL", "NOV 2026", "rgba(31,46,68,.7)", n), `position:absolute;left:${ST[0] - 34}px;top:${ST[1] + 58}px;transform:rotate(${J(-10, 10).toFixed(1)}deg)`);
+  const add = (k, x, y, w, cls) => { const e = el("img", "stk" + (cls ? " " + cls : "")); e.src = cls ? D.eph[k] : D.stickers[k]; e.style.cssText = `left:${x}px;top:${y}px;width:${w}px;--r:${J(-8, 8).toFixed(1)}deg;transform:rotate(var(--r));animation-delay:${(-J(0, 6)).toFixed(2)}s;animation-duration:${J(5, 8).toFixed(1)}s`; s.appendChild(e); return e; };
+  const EP = [[px + pw - 64, py + phh - 26], [px + pw - 40, py + 150], [px - 92, py + 150]][v];
+  add(it.eph[0], EP[0], EP[1], J(120, 140), "eph");
+  const T3 = [[px - 84, py + phh - 150], [px - 84, py + phh - 70], [px + pw - 46, py + phh - 170]][v];
+  if (it.own) add(it.own, T3[0], T3[1], J(100, 116));
+  else put(s, "admit", `<span>ADMIT ONE</span><i>No. ${String(n).padStart(4, "0")}</i>`, `background:color-mix(in srgb, ${it.acc} 45%, #fbf7ef);left:${T3[0]}px;top:${T3[1] + 40}px;transform:rotate(${J(-8, -3).toFixed(1)}deg)`);
+  s.appendChild(labEl);   // caption always on top
+  put(s, 'page-links', `<a href="ithaca.html#${esc(it.stop || 'korea')}">SEOUL →</a> · <a href="${esc(it.url)}" target="_blank" rel="noopener noreferrer">read the story on Substack →</a>${it.own ? ' · <a href="shop.html#stickers">this sticker lives in the Market →</a>' : ''}`, 'position:absolute;left:55px;right:55px;bottom:45px;font:italic 14px/1.7 Corm,serif;text-align:center');
+  // keep pieces off the caption and the stamp
+  const keep = [...s.querySelectorAll(".label,.pstamp")].map(e => rectIn(e, s)); const lr = rectIn(labEl, s);
+  s.querySelectorAll(".stk,.admit,.airmail").forEach(st => { let q = rectIn(st, s), g = 0;
+    while (keep.some(k => hit(q, k)) && g++ < 12){ const top = parseFloat(st.style.top); st.style.top = (q.t < lr.t ? top - 16 : top + 16) + "px"; q = rectIn(st, s); } });
+}
+function fznext(){
+  const s = newSheet("art", {nofolio: 1, nometa: 1, cls: "fz jj", tpl: "fznext"}); put(s, "jjbg jj-grid", "");
+  { const a = el("img", "stk eph"); a.src = D.eph[D.ephUse.next[0]]; a.style.cssText = "left:28px;top:60px;width:150px;--r:-7deg;transform:rotate(var(--r))"; s.appendChild(a); }
+  put(s, "label", "", "left:70px;top:220px;width:454px;height:430px;transform:rotate(-1deg)");
+  put(s, "eyebrow", "Next page", "top:250px");
+  put(s, "script", "coming soon", "top:290px;font-size:76px");
+  put(s, "ital hand", "A new page arrives on Substack Notes every Tuesday, Thursday and Saturday. Every page lands here too.", "top:420px;font-size:20px;line-height:29px");
+  put(s, "ital", "<span style='color:#c56b5b'>a letter every Sunday →</span><br><span style='font-size:15px;color:#7a8597'>lynnfromkitasora.substack.com</span>", "top:560px;font-size:22px;line-height:30px");
+}
+function fzback(){
+  const s = newSheet("art", {nofolio: 1, nometa: 1, cls: "fz jj", tpl: "fzback"}); put(s, "jjbg jj-kraft", "");
+  put(s, "script", "Kita-Sora", "top:330px;font-size:70px");
+  put(s, "ital", "exploring outward, settling inward", "top:430px;font-size:20px");
+  put(s, "eyebrow", "kita-sora.com", "top:760px");
+}
+
+const T = { fzcover, fzintro, fzpage, fznext, fzback, cover, masthead, contents, "spread-line": spreadLine, giant, weights, sparse, invert, numeral, grass, figures, "poem-page": poemPage, stack, ramps, rotated, texture, specimen, flow, colophon, credits, back };
+function buildPages(){
+  D.plan.items.forEach(it => { const f = T[it.t]; if (!f) { console.warn("unknown template", it.t); return; } f(it); });
+  if (tocSheet) fillContents();
+  decorate();
+  window.__zine = { pages: pages.length, overflow: pages.filter(s => { const b = s.querySelector(".text .body, .body"); return b && (b.scrollHeight > BODY_H + 1 || b.scrollWidth > b.clientWidth + 1); }).map(s => +s.dataset.page),
+                    templates: pages.map(s => s.dataset.tpl) };
+}
+
+/* ═══════════════ GL page turner: plain WebGL, no libraries ═══════════════
+   The turning leaf is one flexible sheet drawn over the flat DOM book. Its look is an exact
+   raster of the DOM page (SVG foreignObject → canvas → texture), so flat == DOM, pixel for pixel.
+   Deformation along the arc u (spine → free edge) for each row v (top → bottom):
+     φ(u,v) = θs − m·Λ·twist(v)·u^P + m·Π·peel(u,v) + m·A·cos(πu)
+     x = pw∫cosφ du, z = pw∫sinφ du (inextensible); a sheet that meets the table slides flat.
+   θs spine angle, Λ edge lag (critically damped spring toward a gravity target), Π corner peel,
+   A arch (the early bulge toward the viewer). This CSS model is the fallback; the WebGL book below is the main renderer. */
+const GLT = (() => {
+  /* A true 3D book in hand-written WebGL2 (no libraries).
+     Every rendered sheet is a 64×88 grid deformed on the GPU: a resting spine hump + low-frequency wrinkle shared by
+     each stack, and a turning model in which the sheet rotates about the spine while the part beyond a fold line
+     wraps around a cylinder. The fold line tilts with the grab height (±45°), corners sag with gravity, and every turn
+     is jittered a little. Stacks have real thickness: every leaf is its own sheet (full-res near the top, low-res edge rings below). A 2048² directional
+     shadow map (PCSS-style blocker search + Poisson PCF) lets sheets shadow each other and the desk. */
+  const P = {"GU": 64, "GV": 88, "D": 3.0, "light": [-0.5, 0.4, 0.77], "kh": 0.45, "kd": 0.65, "ks": 0.9, "rough": 0.5, "ground": [0.63, 0.68, 0.69], "shadow": 0.85, "shadowMap": 2048, "show": 0.04, "grainK": 0.075, "grainTiles": 1.46, "gutter": 0.12, "rest": 0.024, "wrinkle": 0.01, "thick": 0.0016, "depth": 1, "flipTime": 0.85, "tScale": 1.0, "arc": 0.88, "arcJitter": 0.2, "foldMax": 45, "foldJitter": 6, "sag": 0.35, "follow": 0.02, "peel": 0.05, "hoverP": 0.03, "dragSmooth": 0.05, "fallTime": 0.9, "hoverPeel": 24, "wrap": 0.25, "shadowLow": 2048, "deepGU": 24, "deepGV": 32, "jitter": 1.0, "shadowSkip": false, "deepSheets": true, "tapsMove": [8, 12], "nOff": 1.5, "shBias": 1.6};
+  const rad = d => d * Math.PI / 180, cl = (x, a, b) => Math.max(a, Math.min(b, x));
+  const sstep = t => { t = cl(t, 0, 1); return t * t * (3 - 2 * t); };
+  const gl2 = true; let gl = null, cv = null, ok = false, maxAniso = 0, extAniso = null;
+  let deepVAO, deepN = 0, smHi = null, smLo = null, smCur = null, frameNo = 0, progS, progD, gridVAO, gridN = 0, blockVAO = null, blockN = 0, blockBuf = null, groundVAO, shTex, shFB, sampCmp, sampRaw, blankTex, grainTex;
+  let cw = 0, ch = 0, mx = 0, my = 0, dpr = 1, bookEl, getS, SM = 2048;
+  const GU = P.GU, GV = P.GV;
+  const cache = new Map(), pending = new Map();
+  let hoverT = null, active = null, suspended = false; const sus = new Set();
+  let frameMs = [], blockKey = "", shadowKey = "", lastSheets = null;
+  /* ---------- procedural paper fibre (our own: periodic value-noise fbm + wrapped fibre strokes) ----------
+     The map is a MULTIPLY map: 1 = untouched paper, darker = fibre speck. The same canvas is used by the
+     shader and, as a CSS multiply overlay, by the flat DOM pages, so GL and DOM paper match. */
+  function makeGrain(N = 256){
+    let seed = 1979; const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+    const H = new Float32Array(N * N);
+    const lattice = p => { const a = new Float32Array(p * p); for (let i = 0; i < p * p; i++) a[i] = rnd(); return a; };
+    [[8, .5], [16, .26], [32, .14], [64, .1]].forEach(([p, amp]) => {
+      const L = lattice(p), s = N / p;
+      for (let y = 0; y < N; y++) for (let x = 0; x < N; x++){
+        const fx = x / s, fy = y / s, ix = Math.floor(fx), iy = Math.floor(fy), tx = sstep(fx - ix), ty = sstep(fy - iy);
+        const g = (i, j) => L[((j % p + p) % p) * p + ((i % p + p) % p)];
+        H[y * N + x] += amp * ((g(ix, iy) * (1 - tx) + g(ix + 1, iy) * tx) * (1 - ty) + (g(ix, iy + 1) * (1 - tx) + g(ix + 1, iy + 1) * tx) * ty);
+      }
+    });
+    for (let f = 0; f < 520; f++){                       // fibres: short, slightly curved, mostly along the grain direction
+      let x = rnd() * N, y = rnd() * N, a = (rnd() - 0.5) * 1.2 + (rnd() < 0.3 ? Math.PI / 2 : 0); const len = 3 + rnd() * 12, w = 0.08 + rnd() * 0.14;
+      for (let s = 0; s < len; s += 0.5){ a += (rnd() - 0.5) * 0.15; x += Math.cos(a) * 0.5; y += Math.sin(a) * 0.5;
+        const xi = ((Math.round(x) % N) + N) % N, yi = ((Math.round(y) % N) + N) % N; H[yi * N + xi] += w; }
+    }
+    const can = document.createElement("canvas"); can.width = can.height = N; const g = can.getContext("2d"), im = g.createImageData(N, N);
+    let lo = 1e9, hi = -1e9; for (let i = 0; i < N * N; i++){ H[i] += (rnd() - 0.5) * 0.06; lo = Math.min(lo, H[i]); hi = Math.max(hi, H[i]); }
+    for (let i = 0; i < N * N; i++){
+      const v = 0.62 + 0.36 * (H[i] - lo) / (hi - lo);       // 0.62…0.98, sparse bright peaks
+      const pat = Math.min(1, 2 * Math.pow(v, 7)), m = 1 - P.grainK * pat;
+      const b = Math.round(255 * m); im.data[4 * i] = im.data[4 * i + 1] = im.data[4 * i + 2] = b; im.data[4 * i + 3] = 255;
+    }
+    g.putImageData(im, 0, 0); return can;
+  }
+  let grainCanvas = null;
+  function grain(){ return grainCanvas || (grainCanvas = makeGrain()); }
+  /* ---------- shaders ---------- */
+  const COMMON = `
+    uniform float uW, uH, uSpineX; uniform vec2 uOff;
+    uniform vec4 uA;   // theta (spine rotation), bend (rad), fold angle, fold start (px)
+    uniform vec4 uB;   // dir, rest hump (px), wrinkle (px), wrinkle blend R→L
+    uniform vec4 uC;   // base z, floor z right, floor z left, gravity sag
+    uniform vec4 uD;   // peel (px), peel row centre v, follow lift (rad), mode (0 sheet, 1 mesh)
+    float hsh(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+    float vnoise(vec2 p){ vec2 i = floor(p), f = fract(p), u = f * f * (3.0 - 2.0 * f);
+      return mix(mix(hsh(i), hsh(i + vec2(1, 0)), u.x), mix(hsh(i + vec2(0, 1)), hsh(i + vec2(1, 1)), u.x), u.y); }
+    float wrk(vec2 uv, float s){ vec2 q = uv * vec2(2.6, 3.4) + vec2(s * 7.31, s * 3.17); return (vnoise(q) * 0.65 + vnoise(q * 2.1 + 5.0) * 0.35) - 0.5; }
+    float restProf(float u){
+      if (u < 0.12) return sin(u / 0.12 * 1.5707963);
+      if (u < 0.55) return 1.0 - 0.18 * smoothstep(0.0, 1.0, (u - 0.12) / 0.43);
+      if (u < 0.78) return 0.82 + 0.12 * smoothstep(0.0, 1.0, (u - 0.55) / 0.23);
+      return 0.94 - 0.26 * (1.0 - cos((u - 0.78) / 0.22 * 1.5707963));
+    }
+    vec3 sheetPos(vec2 uv){
+      float x = uv.x * uW, y = (0.5 - uv.y) * uH, th = uA.x, dir = uB.x;
+      float ct = cos(th), st = sin(th);
+      // resting shape (offset along the sheet normal; "up" for a page lying on either side)
+      float w = mix(wrk(uv, 1.0), wrk(uv, 2.0), uB.w) * 2.0 * smoothstep(0.0, 0.35, uv.x);
+      float pk = max(0.0, 1.0 - 1.6 * abs(uv.y - uD.y));
+      float h = (uB.y * restProf(uv.x) + uB.z * w + uD.x * uv.x * uv.x * pk) * ct;
+      // fold line rotated by uA.z; beyond it the sheet wraps a cylinder (curling back against the turn)
+      float ca = cos(uA.z), sa = sin(uA.z);
+      float p = x * ca + y * sa, q = -x * sa + y * ca;
+      float beyond = max(0.0, p - uA.w), len = max(uW - uA.w, 1.0);
+      float yy = y / (0.5 * uH);
+      float ang = beyond / len * uA.y * (1.0 + uC.w * yy * yy) + uD.z * uv.x;
+      float sc = abs(ang) < 1e-4 ? 1.0 : sin(ang) / ang, vs = abs(ang) < 1e-4 ? 0.0 : (1.0 - cos(ang)) / ang;
+      float p2 = p - beyond + beyond * sc, z2 = -dir * beyond * vs;
+      p2 += h * dir * sin(ang) * step(0.0, beyond); z2 += h * cos(ang);
+      float x2 = p2 * ca - q * sa, y2 = p2 * sa + q * ca;
+      float X = x2 * ct - z2 * st, Z = x2 * st + z2 * ct;
+      // the turning leaf may not sink into the page it lies over: the floor follows that page's resting hump and wrinkle
+      // (a flat floor let the hump of the page below poke through the leaf near the spine as a column of white teeth)
+      float uu = clamp(abs(X) / uW, 0.0, 1.0);
+      float fl = (X >= 0.0 ? uC.y : uC.z) + uB.y * restProf(uu) + uB.z * smoothstep(0.0, 0.35, uu) + 0.6;
+      float za = Z + uC.x, kk = 0.012 * uW, hk = max(kk - abs(za - fl), 0.0) / kk;
+      Z = max(za, fl) + hk * hk * kk * 0.25;                  // smooth max: no crease, so finite-difference normals stay continuous
+      // per-sheet jitter grows from 0 at the hinge, so every sheet stays bound to the spine (a flat shift opened a see-through crack there)
+      return vec3(uSpineX + X + uOff.x * ct * uv.x, y2 + uOff.y * uv.x, Z);
+    }`;
+  const VS = `#version 300 es
+    precision highp float;
+    in vec2 aUV; in vec3 aP; in vec3 aN;
+    uniform mat4 uVP, uLVP; uniform float uNOff; uniform vec3 uLdir; ${COMMON}
+    out vec2 vUV; out vec3 vN; out vec3 vP; out vec4 vL;
+    void main(){
+      vec3 p, n;
+      if (uD.w < 0.5){
+        p = sheetPos(aUV);
+        vec3 px = sheetPos(aUV + vec2(0.012, 0.0)), py = sheetPos(aUV + vec2(0.0, 0.009));
+        n = normalize(cross(py - p, px - p));
+      } else { p = aP; n = aN; }
+      vUV = aUV; vN = n; vP = p;
+      // normal-offset shadow lookup: step the receiver ~1.5 shadow texels off its surface (towards the light) so steep, near-coplanar
+      // paper (the spine hump, a leaf landing) does not self-shadow into speckle/acne
+      vL = uLVP * vec4(p + n * sign(dot(n, uLdir) + 1e-4) * uNOff, 1.0);
+      gl_Position = uVP * vec4(p, 1.0);
+    }`;
+  const FS_DEPTH = `#version 300 es
+    precision mediump float; out vec4 o; void main(){ o = vec4(1.0); }`;
+  const FS = `#version 300 es
+    precision highp float; precision highp sampler2DShadow;
+    in vec2 vUV; in vec3 vN; in vec3 vP; in vec4 vL; out vec4 o;
+    uniform sampler2D uTex, uOther, uGrain, uRaw; uniform sampler2DShadow uShadow;
+    uniform vec3 uL, uEye, uGround, uEdge; uniform vec4 uLight; uniform vec2 uGrainScale, uRect;
+    uniform int uTapsB, uTapsP; uniform float uBias; uniform float uWrap, uAlpha, uShow, uSpecFlat, uFlat, uGrainK, uGutter, uMode, uShStr, uSMs, uLDepth, uStripe;
+    const vec2 PD[12] = vec2[](vec2(-0.326,-0.406), vec2(-0.840,-0.074), vec2(-0.696,0.457), vec2(-0.203,0.621), vec2(0.962,-0.195), vec2(0.473,-0.480),
+                               vec2(0.519,0.767), vec2(0.185,-0.893), vec2(0.507,0.064), vec2(0.896,0.412), vec2(-0.322,-0.933), vec2(-0.792,-0.598));
+    float shadowVis(){
+      vec3 s = vL.xyz / vL.w * 0.5 + 0.5;
+      if (s.x < 0.0 || s.x > 1.0 || s.y < 0.0 || s.y > 1.0) return 1.0;
+      float bias = uBias / uLDepth, d = s.z - bias, tx = 1.0 / 2048.0;
+      // blocker search → penumbra grows with the gap between occluder and receiver
+      float sum = 0.0, cnt = 0.0;
+      for (int i = 0; i < 8; i++){ if (i >= uTapsB) break; float b = texture(uRaw, s.xy + PD[i] * tx * 22.0).r; if (b < d){ sum += b; cnt += 1.0; } }
+      if (cnt < 0.5) return 1.0;
+      float gap = (d - sum / cnt) * uLDepth;                   // px
+      float r = clamp(gap * 0.32, 2.5, 26.0) * tx;           // ≥2.5 texels: no stair-stepped hard edges
+      float v = 0.0; for (int i = 0; i < 12; i++){ if (i >= uTapsP) break; v += texture(uShadow, vec3(s.xy + PD[i] * r, d)); }
+      return v / float(uTapsP);
+    }
+    void main(){
+      if (uMode > 2.5){                                        // deep stack sheet: only its edge shows; plain paper, edge line, no shadow lookups
+        float ed = min((1.0 - vUV.x) * uEdge.x * 2.0 * 594.0 / 846.0, min(vUV.y, 1.0 - vUV.y) * uEdge.x * 2.0);
+        vec3 nn = normalize(vN) * (gl_FrontFacing ? 1.0 : -1.0);
+        float sh = (uLight.x * mix(uGround.g, 1.0, nn.z * 0.5 + 0.5) + uLight.y * max((dot(nn, uL) + uWrap) / (1.0 + uWrap), 0.0)) / uFlat;
+        o = vec4(vec3(0.93, 0.937, 0.937) * min(sh, 1.05) * (1.0 - 0.14 * exp(-ed / 1.3)), 1.0); return;
+      }
+      float vis = shadowVis();
+      if (uMode > 1.5){                                        // desk: shadow + a soft contact darkening round the book
+        vec2 dd = max(abs(vP.xy - vec2(uRect.x, 0.0)) - vec2(uRect.y, uEdge.x), 0.0);
+        float a = (1.0 - vis) * 0.17 + 0.10 * exp(-length(dd) / 9.0);
+        o = vec4(0.075, 0.062, 0.05, 1.0) * a; return;      // warm shade, matching the warm-grey desk
+      }
+      vec3 n = normalize(vN) * (gl_FrontFacing ? 1.0 : -1.0);
+      vec3 base; float ink = 0.0, pat = 0.0, ao = 1.0;
+      if (uMode < 0.5){
+        vec2 uv = vec2(gl_FrontFacing ? vUV.x : 1.0 - vUV.x, vUV.y);
+        vec4 c = gl_FrontFacing ? texture(uTex, uv) : texture(uOther, uv);
+        vec3 ot = gl_FrontFacing ? texture(uOther, vec2(1.0 - uv.x, uv.y)).rgb : texture(uTex, vec2(1.0 - uv.x, uv.y)).rgb;
+        float g = texture(uGrain, uv * uGrainScale).r; pat = (1.0 - g) / uGrainK;
+        base = c.rgb * mix(vec3(1.0), ot, uShow) * g;
+        ink = clamp(1.0 - dot(c.rgb, vec3(0.299, 0.587, 0.114)), 0.0, 1.0);
+        ao = 1.0 - uGutter * exp(-vUV.x / 0.035);
+        float ed = min((1.0 - vUV.x) * uEdge.x * 2.0 * 594.0 / 846.0, min(vUV.y, 1.0 - vUV.y) * uEdge.x * 2.0);
+        ao *= 1.0 - 0.10 * exp(-ed / 1.3);   // the cut edge of each sheet reads as a faint line where it peeks out of the stack
+      } else {                                                 // stack edge walls: fine sheet lines
+        float l = 0.5 + 0.5 * sin(vP.z * uStripe);
+        base = uEdge.yyy * vec3(0.94, 0.955, 0.96) * (0.9 + 0.1 * l);
+      }
+      vec3 V = normalize(uEye - vP), H = normalize(uL + V);
+      float nl = max((dot(n, uL) + uWrap) / (1.0 + uWrap), 0.0) * mix(1.0, vis, uShStr);
+      vec3 hemi = mix(uGround, vec3(1.0), n.z * 0.5 + 0.5);
+      vec3 diff = min((uLight.x * hemi + uLight.y * nl) / uFlat, vec3(1.08));
+      float r = mix(uLight.w * (1.0 - 0.33 * ink), 1.0, clamp(pat * 0.33, 0.0, 1.0)), a2 = r * r * r * r;
+      float nh = max(dot(n, H), 0.0), dn = nh * nh * (a2 - 1.0) + 1.0;
+      float F = 0.04 + 0.96 * pow(1.0 - max(dot(H, V), 0.0), 5.0);
+      float spec = uLight.z * a2 / (3.14159 * dn * dn) * F * nl * (1.0 + 0.5 * ink) - uSpecFlat;
+      vec3 lin = pow(base, vec3(2.2)) * diff * ao + spec;
+      o = vec4(pow(max(lin, vec3(0.0)), vec3(1.0 / 2.2)) * uAlpha, uAlpha);
+    }`;
+  function sh(type, src){ const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s)); return s; }
+  function program(vs, fs){ const p = gl.createProgram(); gl.attachShader(p, sh(gl.VERTEX_SHADER, vs)); gl.attachShader(p, sh(gl.FRAGMENT_SHADER, fs));
+    ["aUV", "aP", "aN"].forEach((a, i) => gl.bindAttribLocation(p, i, a)); gl.linkProgram(p); if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(p));
+    const u = {}; const n = gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS); for (let i = 0; i < n; i++){ const nm = gl.getActiveUniform(p, i).name.replace(/\[0\]$/, ""); u[nm] = gl.getUniformLocation(p, nm); }
+    return {p, u: new Proxy(u, {get: (o, k) => o[k] ?? null})}; }
+
+  function init(book, getState){
+    bookEl = book; getS = getState;
+    try {
+      cv = document.createElement("canvas"); cv.id = "glturn"; cv.setAttribute("aria-hidden", "true");
+      cv.style.cssText = "position:absolute;pointer-events:none;z-index:1500;display:none";
+      gl = cv.getContext("webgl2", {alpha: true, premultipliedAlpha: true, antialias: true, preserveDrawingBuffer: true, depth: true});
+      if (!gl) return false;                                   // no WebGL2 → the DOM book with the CSS turner
+      extAniso = gl.getExtension("EXT_texture_filter_anisotropic"); if (extAniso) maxAniso = gl.getParameter(extAniso.MAX_TEXTURE_MAX_ANISOTROPY_EXT);
+      progS = program(VS, FS); progD = program(VS, FS_DEPTH);
+      // the sheet grid (uv only; position comes from the vertex shader)
+      const uv = [], idx = [];
+      for (let j = 0; j <= GV; j++) for (let i = 0; i <= GU; i++) uv.push(Math.pow(i / GU, 1.6), j / GV);  // columns crowd towards the spine, where the leaf lifts off the page
+      for (let j = 0; j < GV; j++) for (let i = 0; i < GU; i++){ const a = j * (GU + 1) + i, b = a + 1, c = a + GU + 1, d = c + 1; idx.push(a, c, b, b, c, d); }
+      gridVAO = gl.createVertexArray(); gl.bindVertexArray(gridVAO);
+      const ub = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, ub); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(uv), gl.STATIC_DRAW);
+      gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+      const ib = gl.createBuffer(); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, ib); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint16Array(idx), gl.STATIC_DRAW); gridN = idx.length;
+      gl.vertexAttrib3f(1, 0, 0, 0); gl.vertexAttrib3f(2, 0, 0, 1);
+      { const GU2 = P.deepGU, GV2 = P.deepGV, uv2 = [], id2 = [];               // low-res grid for sheets deep in a stack
+        for (let j = 0; j <= GV2; j++) for (let i = 0; i <= GU2; i++) uv2.push(i / GU2, j / GV2);
+        // only a ring along the outer, head and foot edges: the interior of a deep sheet is always under the sheet above it
+        for (let j = 0; j < GV2; j++) for (let i = 0; i < GU2; i++){ if (!(i >= GU2 - 3 || j < 2 || j >= GV2 - 2)) continue; const a = j * (GU2 + 1) + i, b = a + 1, c = a + GU2 + 1, d = c + 1; id2.push(a, c, b, b, c, d); }
+        deepVAO = gl.createVertexArray(); gl.bindVertexArray(deepVAO);
+        const b1 = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b1); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(uv2), gl.STATIC_DRAW);
+        gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+        const b2 = gl.createBuffer(); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, b2); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint16Array(id2), gl.STATIC_DRAW); deepN = id2.length; }
+      groundVAO = gl.createVertexArray(); gl.bindVertexArray(groundVAO);
+      const gb = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, gb); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1e4, -1e4, 0, 1e4, -1e4, 0, -1e4, 1e4, 0, 1e4, 1e4, 0]), gl.STATIC_DRAW);
+      gl.enableVertexAttribArray(1); gl.vertexAttribPointer(1, 3, gl.FLOAT, false, 0, 0);
+      gl.bindVertexArray(null);
+      blockVAO = gl.createVertexArray(); blockBuf = gl.createBuffer();
+      // shadow map: a depth texture read through two samplers (compare for PCF, raw for the blocker search)
+      const mkSM = size => { const t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t); gl.texStorage2D(gl.TEXTURE_2D, 1, gl.DEPTH_COMPONENT24, size, size);
+        const f = gl.createFramebuffer(); gl.bindFramebuffer(gl.FRAMEBUFFER, f); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.TEXTURE_2D, t, 0);
+        gl.drawBuffers([gl.NONE]); gl.readBuffer(gl.NONE); gl.bindFramebuffer(gl.FRAMEBUFFER, null); return {tex: t, fb: f, size, key: ""}; };
+      // adaptive shadows: a full-res map once the book is still, a smaller one refreshed every other frame while a leaf moves
+      const mxT = gl.getParameter(gl.MAX_TEXTURE_SIZE); smHi = mkSM(Math.min(P.shadowMap, mxT)); smLo = P.shadowLow >= P.shadowMap ? smHi : mkSM(Math.min(P.shadowLow, mxT)); smCur = smHi; SM = smHi.size;
+      sampCmp = gl.createSampler(); gl.samplerParameteri(sampCmp, gl.TEXTURE_COMPARE_MODE, gl.COMPARE_REF_TO_TEXTURE); gl.samplerParameteri(sampCmp, gl.TEXTURE_COMPARE_FUNC, gl.LEQUAL);
+      sampRaw = gl.createSampler();
+      [sampCmp, sampRaw].forEach((s, k) => { gl.samplerParameteri(s, gl.TEXTURE_MIN_FILTER, k ? gl.NEAREST : gl.LINEAR); gl.samplerParameteri(s, gl.TEXTURE_MAG_FILTER, k ? gl.NEAREST : gl.LINEAR);
+        gl.samplerParameteri(s, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.samplerParameteri(s, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE); });
+      blankTex = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, blankTex); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array([237, 239, 239, 255]));
+      grainTex = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, grainTex);
+      gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, grain()); gl.generateMipmap(gl.TEXTURE_2D);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
+      [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T].forEach(k => gl.texParameteri(gl.TEXTURE_2D, k, gl.REPEAT));
+      cv.addEventListener("webglcontextlost", e => { e.preventDefault(); ok = false; show(false); });
+      ok = true;
+    } catch (e) { console.warn("GL book unavailable; using the DOM book", e); ok = false; }
+    return ok;
+  }
+  function attach(){ if (cv && cv.parentNode !== bookEl) bookEl.appendChild(cv); }
+  function show(on){ if (!cv) return; cv.style.display = on ? "block" : "none"; bookEl.classList.toggle("gl3d", !!on); }
+  function resize(){
+    if (!ok) return; attach();
+    const S = getS(), W = S.spread ? 2 * S.pw : S.pw, H = Math.round(S.pw * 846 / 594);
+    mx = Math.round(S.pw * 0.5); my = Math.round(H * 0.32); cw = W + 2 * mx; ch = H + 2 * my;
+    dpr = Math.min(2, window.devicePixelRatio || 1);
+    Object.assign(cv.style, {left: -mx + "px", top: -my + "px", width: cw + "px", height: ch + "px"});
+    cv.width = Math.round(cw * dpr); cv.height = Math.round(ch * dpr);
+    cache.forEach(c => { gl.deleteTexture(c.front); gl.deleteTexture(c.back); }); cache.clear(); pending.clear();
+    blockKey = ""; shadowKey = ""; if (smHi){ smHi.key = ""; smLo.key = ""; } show(false);
+  }
+  /* ---------- page textures ---------- */
+  const isWebKit = /^((?!chrome|chromium|android|crios|fxios).)*safari/i.test(navigator.userAgent);
+  // page rasters are expensive (SVG → canvas → texture + mipmaps). Pages on screen are done at once; look-ahead pages wait until
+  // no leaf is moving, so their cost never lands inside a turn.
+  const quiet = () => new Promise(r => { const t = () => (active || hoverT) ? setTimeout(t, 80) : r(); t(); });
+  let rasterChain = Promise.resolve();
+  let cssText = null;
+  function css(){ return cssText || (cssText = [...document.querySelectorAll("style")].map(s => s.textContent).join("\n").replace(/:root\s*\{/g, ":root,.fo-root{")); }
+  async function raster(sheet, W, H){
+    const c = sheet.cloneNode(true);
+    await Promise.all([...c.querySelectorAll('img')].map(async img => {if(img.src && !img.src.startsWith('data:')){const blob=await fetch(img.src).then(r=>r.blob());img.src=await new Promise(resolve=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.readAsDataURL(blob)});}})); c.style.transform = "none"; c.style.left = "0px"; c.style.top = "0px"; c.style.visibility = "visible";
+    const html = new XMLSerializer().serializeToString(c), z = W / 594;
+    const root = `font-family:'Paper Mono',monospace;color:#1d1d1d;-webkit-font-smoothing:antialiased;width:594px;height:846px;position:relative;margin:0;zoom:${z}`;
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}"><foreignObject x="0" y="0" width="${W}" height="${H}"><div xmlns="http://www.w3.org/1999/xhtml" class="fo-root" style="${root}"><style><![CDATA[${css().replace(/]]>/g, "")}]]></style>${html}</div></foreignObject></svg>`;
+    const img = new Image(); img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+    await img.decode();
+    let tw = W, th = H;
+    if (!gl2){ tw = Math.min(2048, 1 << Math.ceil(Math.log2(W))); th = Math.min(2048, 1 << Math.ceil(Math.log2(H))); }
+    const can = document.createElement("canvas"); can.width = tw; can.height = th;
+    const g = can.getContext("2d"); g.drawImage(img, 0, 0, tw, th);
+    if (isWebKit){ await new Promise(r => requestAnimationFrame(r)); g.clearRect(0, 0, tw, th); g.drawImage(img, 0, 0, tw, th); }  // WebKit paints SVG fonts a frame late
+    return can;
+  }
+  function upload(can){
+    const t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t);
+    gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, can);
+    gl.generateMipmap(gl.TEXTURE_2D);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+    [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T].forEach(k => gl.texParameteri(gl.TEXTURE_2D, k, gl.CLAMP_TO_EDGE));
+    if (extAniso) gl.texParameterf(gl.TEXTURE_2D, extAniso.TEXTURE_MAX_ANISOTROPY_EXT, Math.min(8, maxAniso));
+    return t;
+  }
+  function prefetch(list){
+    if (!ok) return Promise.resolve();
+    const S = getS(), k = cl(S.pw * (window.devicePixelRatio || 1) * 1.6 / 594, 1.5, 3.4), W = Math.round(594 * k), H = Math.round(846 * k);
+    return Promise.all(list.filter(i => i >= 0 && i < S.leaves.length).map(i => {
+      if (cache.has(i)) return Promise.resolve(); if (pending.has(i)) return pending.get(i);
+      const lf = S.leaves[i], urgent = statics(null).some(s => s.idx === i);
+      const job = async () => { if (!urgent) await quiet(); const a = await raster(lf._front, W, H); if (!urgent) await quiet();
+        const b = await raster(lf._back, W, H); if (!urgent) await quiet(); return [a, b]; };
+      const run = urgent ? job() : (rasterChain = rasterChain.then(job, job));
+      const pr = run.then(([a, b]) => {
+        pending.delete(i); if (!ok) return;
+        const tx = {front: upload(a), back: upload(b)}; cache.set(i, tx); warm(tx);
+        if (cache.size > 10){ const keep = new Set(statics(active || hoverT).map(s => s.idx)); if (active) keep.add(active.idx); if (hoverT) keep.add(hoverT.idx);
+          const far = [...cache.keys()].filter(x => !keep.has(x)).sort((x, y) => Math.abs(y - getS().cur) - Math.abs(x - getS().cur))[0];
+          if (far != null){ const c = cache.get(far); gl.deleteTexture(c.front); gl.deleteTexture(c.back); cache.delete(far); } }
+        idle();
+      }).catch(e => { pending.delete(i); console.warn("page raster failed, CSS turner will be used", e); });
+      pending.set(i, pr); return pr;
+    }));
+  }
+  // drivers (ANGLE in particular) defer texture uploads and mip builds until first use; touch new textures once while the
+  // book is still so that cost never lands on a frame of a turn
+  let warmFB = null, warmTex = null;
+  function warm(tx){
+    if (!warmFB){ warmTex = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, warmTex); gl.texStorage2D(gl.TEXTURE_2D, 1, gl.RGBA8, 4, 4);
+      warmFB = gl.createFramebuffer(); gl.bindFramebuffer(gl.FRAMEBUFFER, warmFB); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, warmTex, 0); }
+    gl.bindFramebuffer(gl.FRAMEBUFFER, warmFB); gl.viewport(0, 0, 4, 4); gl.disable(gl.DEPTH_TEST); gl.disable(gl.BLEND);
+    gl.useProgram(progS.p); const u = progS.u; gl.uniform1f(u.uMode, 0); gl.uniform4f(u.uD, 0, 0, 0, 0);
+    gl.uniformMatrix4fv(u.uVP, false, new Float32Array([1e-4,0,0,0, 0,1e-4,0,0, 0,0,1e-4,0, 0,0,0,1]));
+    gl.uniform1i(u.uTex, 0); gl.uniform1i(u.uOther, 1); gl.uniform1i(u.uGrain, 2); gl.uniform1i(u.uShadow, 3); gl.uniform1i(u.uRaw, 4);
+    gl.activeTexture(gl.TEXTURE3); gl.bindTexture(gl.TEXTURE_2D, smCur.tex); gl.bindSampler(3, sampCmp);
+    gl.activeTexture(gl.TEXTURE4); gl.bindTexture(gl.TEXTURE_2D, smCur.tex); gl.bindSampler(4, sampRaw);
+    gl.activeTexture(gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_2D, grainTex);
+    gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, tx.back); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, tx.front);
+    gl.bindVertexArray(deepVAO); gl.drawElements(gl.TRIANGLES, deepN, gl.UNSIGNED_SHORT, 0);
+    gl.bindVertexArray(null); gl.bindSampler(3, null); gl.bindSampler(4, null); gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.flush();
+  }
+  const has = i => ok && cache.has(i);
+  /* ---------- the book state → a list of sheets with their uniforms ---------- */
+  const thick = () => P.thick * getS().pw;
+  const zR = i => (getS().leaves.length - i) * thick();      // right stack: leaf i lies at this height (top = cur)
+  const zL = i => (i + 1) * thick();                         // left stack
+  const stackF = d => 0.55 + 0.45 * Math.min(1, d / 10);
+  function sheetU(idx, prog, T){
+    // prog 0 = lying on the right, 1 = lying on the left
+    const S = getS(), n = S.leaves.length, pw = S.pw, dR = n - Math.min(idx, n), dL = idx + 1;
+    const turning = T && T.idx === idx;
+    const p = turning ? T.p : prog, dir = turning ? T.dir : 1;
+    const lf = turning ? (dir > 0 ? p : 1 - p) : prog;          // 0 = lying right … 1 = lying left
+    const th = Math.PI * lf;
+    const B = turning ? Math.sin(Math.PI * p) * Math.PI * T.arc : 0;
+    const fold = turning ? T.fold : 0, fs = (pw * 846 / 594) * 0.5 * Math.sin(Math.abs(fold));
+    const amp = P.rest * pw * (lf < 0.5 ? stackF(dR) : stackF(dL)), wr = P.wrinkle * pw;
+    const zb = zR(idx) + (zL(idx) - zR(idx)) * sstep(lf);
+    const fR = turning ? zR(idx + 1) + 0.3 : -1e5, fL = turning ? (idx > 0 ? zL(idx - 1) + 0.3 : 0.3) : -1e5;
+    const sag = turning ? P.sag * Math.sin(Math.PI * p) : 0;
+    const peel = turning ? T.peel * pw : 0;
+    let follow = 0;
+    if (T && !turning && T.p > 0 && T.p < 1 && ((T.dir > 0 && idx === T.idx + 1) || (T.dir < 0 && idx === T.idx - 1)))
+      follow = (T.dir > 0 ? -1 : 1) * P.follow * Math.sin(Math.PI * T.p);
+    return {idx, A: [th, B, fold, fs], Bv: [dir, amp, wr, sstep(lf)], C: [zb, fR, fL, sag], D: [peel, turning ? T.vg : 0.5, follow, 0], turning};
+  }
+  function sheets(T){
+    const S = getS(), n = S.leaves.length, cur = S.cur, out = [], D = P.depth;
+    const idxs = new Set();
+    for (let k = 0; k < n; k++){ if (cur + k < n) idxs.add(cur + k); if (S.spread && cur - 1 - k >= 0) idxs.add(cur - 1 - k); }
+    if (T) idxs.add(T.idx);
+    // the top D sheets of each stack (and the turning leaf) are full-res and textured; deeper ones are low-res blank sheets
+    const near = i => (T && (T.idx === i || Math.abs(i - T.idx) <= 1)) || (i >= cur ? i - cur < D : cur - 1 - i < D);
+    idxs.forEach(i => { const lying = i < cur ? 1 : 0; if (!S.spread && lying && !(T && T.idx === i)) return;
+      const s = sheetU(i, lying, T); s.deep = !near(i); if (s.deep && !P.deepSheets) return;
+      const h = k => { const x = Math.sin((i + 1) * 12.9898 + k * 78.233) * 43758.5453; return x - Math.floor(x) - 0.5; };
+      s.off = s.turning ? [0, 0] : [h(1) * 2 * P.jitter * S.pw / 594, h(2) * 2 * P.jitter * S.pw / 594];
+      out.push(s); });
+    return out;
+  }
+  function statics(T){                                        // the pages that must be ready before the GL book is shown
+    const S = getS(), n = S.leaves.length, cur = S.cur, out = [];
+    if (S.spread && cur - 1 >= 0) out.push({idx: cur - 1}); if (cur < n) out.push({idx: cur});
+    if (T){ if (T.dir > 0 && T.idx + 1 < n) out.push({idx: T.idx + 1}); if (T.dir < 0 && T.idx - 1 >= 0 && S.spread) out.push({idx: T.idx - 1}); }
+    return out;
+  }
+  /* stack edge walls (outer edge, head and foot) of everything below the rendered sheets */
+  function buildBlocks(){
+    const S = getS(), n = S.leaves.length, cur = S.cur, pw = S.pw, H = pw * 846 / 594, W = S.spread ? 2 * pw : pw, sx = S.spread ? pw : 0;
+    const key = [n, cur, pw, S.spread].join("|"); if (key === blockKey) return; blockKey = key;
+    if (!P.walls){ blockN = 0; return; }                       // optional solid stack walls (off by default)
+    const v = [], prof = u => u < 0.12 ? Math.sin(u / 0.12 * Math.PI / 2) : u < 0.55 ? 1 - 0.18 * sstep((u - 0.12) / 0.43) : u < 0.78 ? 0.82 + 0.12 * sstep((u - 0.55) / 0.23) : 0.94 - 0.26 * (1 - Math.cos((u - 0.78) / 0.22 * Math.PI / 2));
+    const quad = (a, b, c, d, nn) => { [a, b, c, b, d, c].forEach(p => v.push(p[0], p[1], p[2], nn[0], nn[1], nn[2])); };
+    const side = (s, top, d) => {                              // s = +1 right stack, −1 left stack
+      if (top <= 0) return; const amp = P.rest * pw * stackF(d), K = 24;
+      const zt = u => top + amp * prof(u) * 0.97 + 0.4 * P.wrinkle * pw;
+      for (let k = 0; k < K; k++){ const u0 = k / K, u1 = (k + 1) / K, x0 = sx - W / 2 + s * u0 * pw, x1 = sx - W / 2 + s * u1 * pw;
+        quad([x0, H / 2, 0], [x1, H / 2, 0], [x0, H / 2, zt(u0)], [x1, H / 2, zt(u1)], [0, 1, 0]);
+        quad([x1, -H / 2, 0], [x0, -H / 2, 0], [x1, -H / 2, zt(u1)], [x0, -H / 2, zt(u0)], [0, -1, 0]); }
+      const xe = sx - W / 2 + s * pw; quad([xe, -H / 2, 0], [xe, H / 2, 0], [xe, -H / 2, zt(1)], [xe, H / 2, zt(1)], [s, 0, 0]);
+    };
+    side(1, n - cur > P.depth ? zR(cur + P.depth) : (n - cur > 0 ? zR(n - 1) - thick() : 0), n - cur);
+    if (S.spread) side(-1, cur > P.depth ? zL(cur - 1 - P.depth) : (cur > 0 ? zL(0) - thick() : 0), cur);
+    const f = new Float32Array(v); blockN = f.length / 6;
+    gl.bindVertexArray(blockVAO); gl.bindBuffer(gl.ARRAY_BUFFER, blockBuf); gl.bufferData(gl.ARRAY_BUFFER, f, gl.STATIC_DRAW);
+    gl.enableVertexAttribArray(1); gl.vertexAttribPointer(1, 3, gl.FLOAT, false, 24, 0); gl.enableVertexAttribArray(2); gl.vertexAttribPointer(2, 3, gl.FLOAT, false, 24, 12);
+    gl.disableVertexAttribArray(0); gl.vertexAttrib2f(0, 0.5, 0.5); gl.bindVertexArray(null);
+  }
+  /* ---------- matrices ---------- */
+  const mul = (a, b) => { const o = new Float32Array(16); for (let c = 0; c < 4; c++) for (let r = 0; r < 4; r++){ let s = 0; for (let k = 0; k < 4; k++) s += a[k * 4 + r] * b[c * 4 + k]; o[c * 4 + r] = s; } return o; };
+  function camera(){
+    const S = getS(), D = P.D * S.pw, f = D / (ch / 2), asp = cw / ch, N = D * 0.25, F = D * 1.6;
+    const proj = new Float32Array([f / asp, 0, 0, 0, 0, f, 0, 0, 0, 0, (F + N) / (N - F), -1, 0, 0, 2 * F * N / (N - F), 0]);
+    const view = new Float32Array([1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, -D, 1]);
+    // light: orthographic, looking down −L, fitted round the canvas footprint
+    const Ln = Math.hypot(...P.light), l = P.light.map(x => x / Ln);
+    let up = [0, 1, 0]; const zx = l, xx = [up[1] * zx[2] - up[2] * zx[1], up[2] * zx[0] - up[0] * zx[2], up[0] * zx[1] - up[1] * zx[0]], xn = Math.hypot(...xx); xx.forEach((v, i) => xx[i] = v / xn);
+    const yy = [zx[1] * xx[2] - zx[2] * xx[1], zx[2] * xx[0] - zx[0] * xx[2], zx[0] * xx[1] - zx[1] * xx[0]];
+    const lv = new Float32Array([xx[0], yy[0], zx[0], 0, xx[1], yy[1], zx[1], 0, xx[2], yy[2], zx[2], 0, 0, 0, 0, 1]);
+    let lo = [1e9, 1e9, 1e9], hi = [-1e9, -1e9, -1e9];
+    for (const X of [-cw / 2, cw / 2]) for (const Y of [-ch / 2, ch / 2]) for (const Z of [0, S.pw * 1.1]){
+      const p = [X * xx[0] + Y * xx[1] + Z * xx[2], X * yy[0] + Y * yy[1] + Z * yy[2], X * zx[0] + Y * zx[1] + Z * zx[2]];
+      for (let k = 0; k < 3; k++){ lo[k] = Math.min(lo[k], p[k]); hi[k] = Math.max(hi[k], p[k]); }
+    }
+    lo[2] -= 10; hi[2] += 10;
+    const lp = new Float32Array([2 / (hi[0] - lo[0]), 0, 0, 0, 0, 2 / (hi[1] - lo[1]), 0, 0, 0, 0, -2 / (hi[2] - lo[2]), 0,
+      -(hi[0] + lo[0]) / (hi[0] - lo[0]), -(hi[1] + lo[1]) / (hi[1] - lo[1]), -(-lo[2] - hi[2]) / (hi[2] - lo[2]) * -1, 1]);
+    // ortho z: view-space z ∈ [lo, hi] (light looks along −zx, so nearer = larger z) → depth 0 near
+    lp[10] = -2 / (hi[2] - lo[2]); lp[14] = (hi[2] + lo[2]) / (hi[2] - lo[2]);
+    return {vp: mul(proj, view), lvp: mul(lp, lv), l, D, texel: Math.max(hi[0] - lo[0], hi[1] - lo[1]) / SM, ldepth: hi[2] - lo[2], halfH: S.pw * 846 / 594 / 2};
+  }
+  /* ---------- drawing ---------- */
+  function setSheet(pr, s){ const u = pr.u; gl.uniform2f(u.uOff, s.off ? s.off[0] : 0, s.off ? s.off[1] : 0); gl.uniform4fv(u.uA, s.A); gl.uniform4fv(u.uB, s.Bv); gl.uniform4fv(u.uC, s.C); gl.uniform4f(u.uD, s.D[0], s.D[1], s.D[2], 0); }
+  function setMesh(pr){ gl.uniform4f(pr.u.uD, 0, 0, 0, 1); }
+  function common(pr, cam){
+    const S = getS(), u = pr.u;
+    gl.uniformMatrix4fv(u.uVP, false, cam.vp); gl.uniformMatrix4fv(u.uLVP, false, cam.lvp);
+    gl.uniform1f(u.uW, S.pw); gl.uniform1f(u.uH, S.pw * 846 / 594); gl.uniform1f(u.uSpineX, (S.spread ? S.pw : 0) - (S.spread ? S.pw : S.pw / 2));
+  }
+  function render(T){
+    if (!ok) return;
+    const t0 = performance.now(), S = getS();
+    const list = sheets(T), cam = camera(); buildBlocks();
+    gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+    // 1 · shadow map (only when something changed)
+    const skey = JSON.stringify(list.map(s => [s.idx, s.A, s.C[0], s.D])) + cw + "|" + blockKey;
+    const moving = !!T; frameNo++;
+    const sm = moving ? smLo : smHi;
+    // a still book always gets an exact full-res map; a moving one refreshes its small map every other frame
+    const due = sm.key !== skey && (!moving || sm.key === "" || smCur !== smLo || frameNo % 2 === 0 || !P.shadowSkip);
+    if (due){
+      sm.key = skey; smCur = sm; SM = sm.size;
+      gl.bindFramebuffer(gl.FRAMEBUFFER, sm.fb); gl.viewport(0, 0, SM, SM); gl.clearDepth(1); gl.clear(gl.DEPTH_BUFFER_BIT);
+      gl.enable(gl.DEPTH_TEST); gl.depthFunc(gl.LESS); gl.disable(gl.BLEND); gl.disable(gl.CULL_FACE);
+      gl.enable(gl.POLYGON_OFFSET_FILL); gl.polygonOffset(1.5, 2.0);
+      gl.useProgram(progD.p); common(progD, {vp: cam.lvp, lvp: cam.lvp});
+      gl.bindVertexArray(gridVAO); list.forEach(s => { if (s.deep) return; setSheet(progD, s); gl.drawElements(gl.TRIANGLES, gridN, gl.UNSIGNED_SHORT, 0); });
+      if (blockN){ setMesh(progD); gl.bindVertexArray(blockVAO); gl.drawArrays(gl.TRIANGLES, 0, blockN); }
+      gl.disable(gl.POLYGON_OFFSET_FILL); gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+    }
+    else if (sm.key === skey){ smCur = sm; SM = sm.size; }
+    // 2 · the scene
+    show(true);
+    gl.viewport(0, 0, cv.width, cv.height); gl.clearColor(0, 0, 0, 0); gl.clearDepth(1); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+    const pr = progS, u = pr.u; gl.useProgram(pr.p); common(pr, cam); gl.uniform1f(u.uNOff, P.nOff * cam.texel); gl.uniform1f(u.uBias, P.shBias); gl.uniform3fv(u.uLdir, cam.l);
+    const flat = P.kh + P.kd * (cam.l[2] + P.wrap) / (1 + P.wrap), Hx = cam.l[0], Hy = cam.l[1], Hz = cam.l[2] + 1, Hn = Math.hypot(Hx, Hy, Hz), nh = Hz / Hn;
+    const a2 = Math.pow(P.rough, 4), dd = nh * nh * (a2 - 1) + 1, Fr = 0.04 + 0.96 * Math.pow(1 - nh, 5);
+    gl.uniform3fv(u.uL, cam.l); gl.uniform3f(u.uEye, 0, 0, cam.D); gl.uniform3fv(u.uGround, P.ground);
+    gl.uniform4f(u.uLight, P.kh, P.kd, P.ks, P.rough); gl.uniform1f(u.uFlat, flat); gl.uniform1f(u.uSpecFlat, P.ks * a2 / (Math.PI * dd * dd) * Fr * cam.l[2]);
+    gl.uniform1f(u.uWrap, P.wrap); gl.uniform1i(u.uTapsB, moving ? P.tapsMove[0] : 8); gl.uniform1i(u.uTapsP, moving ? P.tapsMove[1] : 12); gl.uniform1f(u.uShow, P.show); gl.uniform1f(u.uGrainK, P.grainK); gl.uniform1f(u.uGutter, P.gutter); gl.uniform1f(u.uShStr, P.shadow);
+    gl.uniform1f(u.uSMs, SM); gl.uniform1f(u.uLDepth, cam.ldepth); gl.uniform1f(u.uStripe, Math.PI / (thick() * 1.5));
+    const ph = S.pw * 846 / 594; gl.uniform2f(u.uGrainScale, P.grainTiles, P.grainTiles * ph / S.pw);
+    const nL = S.leaves.length, rc = !S.spread ? [0, S.pw / 2] : S.cur === 0 ? [S.pw / 2, S.pw / 2] : S.cur >= nL ? [-S.pw / 2, S.pw / 2] : [0, S.pw];
+    gl.uniform2f(u.uRect, rc[0], rc[1]); gl.uniform3f(u.uEdge, ph / 2, 0.882, 0);
+    gl.uniform1i(u.uTex, 0); gl.uniform1i(u.uOther, 1); gl.uniform1i(u.uGrain, 2); gl.uniform1i(u.uShadow, 3); gl.uniform1i(u.uRaw, 4);
+    gl.activeTexture(gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_2D, grainTex);
+    gl.activeTexture(gl.TEXTURE3); gl.bindTexture(gl.TEXTURE_2D, smCur.tex); gl.bindSampler(3, sampCmp);
+    gl.activeTexture(gl.TEXTURE4); gl.bindTexture(gl.TEXTURE_2D, smCur.tex); gl.bindSampler(4, sampRaw);
+    gl.activeTexture(gl.TEXTURE0);
+    gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+    // desk shadow first (no depth write), then opaque sheets and stack walls, then a fading leaf (single-page view)
+    gl.disable(gl.DEPTH_TEST); gl.uniform1f(u.uMode, 2); gl.uniform1f(u.uAlpha, 1); setMesh(pr); gl.bindVertexArray(groundVAO); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+    gl.enable(gl.DEPTH_TEST); gl.depthFunc(gl.LEQUAL); gl.depthMask(true);
+    if (blockN){ gl.uniform1f(u.uMode, 1); gl.bindVertexArray(blockVAO); gl.drawArrays(gl.TRIANGLES, 0, blockN); }
+    gl.uniform1f(u.uMode, 0); gl.bindVertexArray(gridVAO);
+    const fadeOf = s => (!S.spread && s.turning) ? (T.dir > 0 ? cl(1 - (T.p - 0.55) / 0.4, 0, 1) : cl((T.p - 0.05) / 0.4, 0, 1)) : 1;
+    const ordered = list.slice().sort((a, b) => fadeOf(b) - fadeOf(a));
+    gl.bindVertexArray(gridVAO);
+    ordered.forEach(s => {
+      const a = fadeOf(s); if (a <= 0 || s.deep) return;
+      const tx = cache.get(s.idx);
+      gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, tx ? tx.back : blankTex); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, tx ? tx.front : blankTex);
+      gl.uniform1f(u.uAlpha, a); gl.depthMask(a >= 1); setSheet(pr, s); gl.drawElements(gl.TRIANGLES, gridN, gl.UNSIGNED_SHORT, 0);
+    });
+    // deep sheets last: the top sheets already fill the depth buffer, so only their peeking edges cost fragments
+    gl.depthMask(true); gl.uniform1f(u.uMode, 3); gl.uniform1f(u.uAlpha, 1);
+    gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, blankTex); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, blankTex);
+    gl.bindVertexArray(deepVAO); list.forEach(s => { if (!s.deep) return; setSheet(pr, s); gl.drawElements(gl.TRIANGLES, deepN, gl.UNSIGNED_SHORT, 0); });
+    gl.bindVertexArray(null); gl.bindSampler(3, null); gl.bindSampler(4, null);
+    frameMs.push(performance.now() - t0); if (frameMs.length > 240) frameMs.shift();
+    if (window.__glCap) window.__glCap(cv);                   // test hook: frame capture in the same task (no-op normally)
+  }
+  function idle(){
+    if (!ok || active || hoverT) return;
+    const st = statics(null);
+    if (suspended || !st.length || !st.every(s => cache.has(s.idx))){ show(false); return; }
+    render(null);
+  }
+  function suspend(on, why = "x"){ if (on) sus.add(why); else sus.delete(why); suspended = sus.size > 0; if (!ok) return; if (suspended && !active && !hoverT) show(false); else if (!suspended) idle(); }
+
+  /* ---------- turning: progress p ∈ [0,1] from the leaf's start side ---------- */
+  function newTurn(lf, idx, dir, vg){
+    const g = cl(vg ?? 0.3, 0, 1), jit = (Math.random() * 2 - 1);
+    const fold = cl(-(0.5 - g) * 2 * rad(P.foldMax) * 0.85 * (dir > 0 ? 1 : 1) + jit * rad(P.foldJitter), -rad(P.foldMax), rad(P.foldMax));
+    return {gl: true, lf, idx, dir, vg: g, p: 0, v: 0, fold, arc: P.arc * (1 - Math.random() * P.arcJitter), peel: 0, lastT: null, theta: dir > 0 ? 0 : 180};
+  }
+  function begin(lf, idx, dir, vg){
+    if (!has(idx)) return null;
+    if (hoverT && hoverT.idx === idx && hoverT.dir === dir){ const T = hoverT; hoverT = null; T.hover = false; T.lastT = null; active = T; return T; }
+    if (hoverT) endHover(true);
+    active = newTurn(lf, idx, dir, vg); return active;
+  }
+  function end(T){ if (active === T) active = null; if (!hoverT) show(false); }
+  const ease = t => 0.5 * (1 - Math.cos(Math.PI * cl(t, 0, 1)));
+  const clickDuration = scale => P.flipTime * scale;
+  function poseClick(T, t, scale = 1){
+    const d = clickDuration(scale), k = cl(t / d, 0, 1), p0 = T.p0 ?? (T.p0 = T.p);
+    T.p = p0 + (1 - p0) * ease(k); T.peel = P.peel * Math.sin(Math.PI * Math.min(1, k / 0.45)) * (1 - k);
+    T.theta = T.dir > 0 ? 180 * T.p : 180 - 180 * T.p; render(T); return t >= d;
+  }
+  function playClick(T, scale = 1){ return new Promise(res => { const t0 = performance.now(); const step = now => { if (poseClick(T, (now - t0) / 1000, scale)) res(); else requestAnimationFrame(step); }; requestAnimationFrame(step); }); }
+  /* drag: progress follows the pointer (smoothed); velocity is tracked for the release */
+  function pose(T, theta, now){
+    now = now ?? performance.now(); const dt = T.lastT == null ? 1 / 60 : cl((now - T.lastT) / 1000, 0.001, 0.05);
+    const tgt = cl(T.dir > 0 ? theta / 180 : 1 - theta / 180, 0, 1), p0 = T.p;
+    T.p += (tgt - T.p) * (1 - Math.exp(-dt / P.dragSmooth)); T.v = 0.6 * (T.v || 0) + 0.4 * (T.p - p0) / dt; T.lastT = now;
+    T.peel += (P.peel * 0.6 * (1 - sstep(T.p / 0.3)) - T.peel) * (1 - Math.exp(-dt / 0.08));
+    T.theta = T.dir > 0 ? 180 * T.p : 180 - 180 * T.p; render(T);
+  }
+  /* release: cubic Hermite from the current progress with the hand's velocity as launch speed; fall time ∝ √distance */
+  function playRelease(T, to){
+    const target = T.dir > 0 ? to / 180 : 1 - to / 180, from = T.p, dist = Math.max(Math.abs(target - from), 0.001);
+    const dur = P.fallTime * Math.pow(dist, 0.5), launch = cl((T.v || 0) * Math.sign(target - from) * dur / dist, 0, 2);
+    return new Promise(res => { const t0 = performance.now();
+      const step = now => { const k = cl((now - t0) / 1000 / dur, 0, 1), k2 = k * k, k3 = k2 * k, h = (k3 - 2 * k2 + k) * launch + (3 * k2 - 2 * k3);
+        T.p = from + (target - from) * h; T.peel *= 0.9; T.theta = T.dir > 0 ? 180 * T.p : 180 - 180 * T.p; render(T);
+        if (k >= 1) res(); else requestAnimationFrame(step); };
+      requestAnimationFrame(step); });
+  }
+  /* video keyframes [[t, angle, …]] → progress; pure function of t */
+  function poseTrack(T, keys, t){
+    let a = keys[keys.length - 1][1];
+    for (let i = 0; i < keys.length - 1; i++) if (t <= keys[i + 1][0]){ const k = (t - keys[i][0]) / Math.max(1e-6, keys[i + 1][0] - keys[i][0]); a = keys[i][1] + (keys[i + 1][1] - keys[i][1]) * cl(k, 0, 1); break; }
+    T.p = cl(a / 180, 0, 1); T.peel = 0; render(T);
+  }
+  /* desktop hover: the corner under the cursor lifts and the sheet rises a little from the spine */
+  let hoverRAF = 0;
+  function hover(lf, idx, dir, amount, vg){
+    if (!ok || active) return;
+    if (hoverT && (hoverT.idx !== idx || hoverT.dir !== dir)) endHover(true);
+    if (!hoverT){ if (amount <= 0 || !has(idx)) return; hoverT = newTurn(lf, idx, dir, vg); hoverT.hover = true; hoverT.arc *= 0.5; lf.style.visibility = "hidden"; }
+    hoverT.amt = cl(amount, 0, 1); hoverT.vg += (cl(vg, 0, 1) - hoverT.vg) * 0.5;
+    if (!hoverRAF){ let last = performance.now(); const step = now => {
+      const T = hoverT; if (!T){ hoverRAF = 0; return; }
+      const dt = cl((now - last) / 1000, 0.001, 0.05), k = 1 - Math.exp(-dt / 0.09); last = now;
+      T.p += (P.hoverP * T.amt - T.p) * k; T.peel += (P.peel * 0.8 * T.amt - T.peel) * k; render(T);
+      if (T.amt === 0 && T.p < 0.002 && T.peel < 0.002){ endHover(true); hoverRAF = 0; return; }
+      hoverRAF = requestAnimationFrame(step); };
+      hoverRAF = requestAnimationFrame(step); }
+  }
+  function endHover(now){
+    const T = hoverT; if (!T) return;
+    if (!now){ T.amt = 0; return; }
+    hoverT = null; T.lf.style.visibility = ""; if (!active){ show(false); idle(); }
+  }
+  return { init, attach, resize, prefetch, has, begin, end, pose, poseClick, playClick, playRelease, poseTrack, clickDuration, hover, endHover, idle, suspend, grain, P,
+           get ok(){ return ok; }, get hovering(){ return !!hoverT; }, get frameMs(){ return frameMs.slice(); } };
+})();
+
+
+
+/* ═══════════════════════ the book ═══════════════════════ */
+const book = $("#book"), stage = $("#stage");
+const S = { spread: true, pw: 594, k: 1, cur: 0, leaves: [], busy: false, queue: 0 };
+let blankBack;
+function nLeaves(){ return S.leaves.length; }
+function pageOfState(){ return S.spread ? (S.cur === 0 ? 1 : 2 * S.cur) : S.cur + 1; }
+function stateOfPage(p){ return S.spread ? Math.floor(p / 2) : p - 1; }
+
+function makeFace(sheet, cls){ const f = el("div", "face " + cls); if (sheet) f.appendChild(sheet); return f; }
+const FIT = 0.9;
+function layout(keepPage){
+  const W = window.innerWidth, H = window.innerHeight - 52;
+  const spread = W >= 820 && W > H * 0.95;
+  const ratio = PW / PH;
+  // on the spread the book fits ~10% smaller than the stage allows, so the desk (and its grid) breathes on every side
+  let pw = spread ? Math.min((W - 72) / 2, (H - 40) * ratio) * FIT : Math.min(W - 20, (H - 20) * ratio);
+  pw = Math.max(160, Math.floor(pw));
+  S.spread = spread; S.pw = pw; S.k = pw / PW;
+  const ph = Math.round(pw / ratio);
+  document.documentElement.style.setProperty("--pw", pw + "px");
+  document.documentElement.style.setProperty("--ph", ph + "px");
+  document.documentElement.style.setProperty("--k", S.k);
+  book.classList.toggle("single", !spread);
+  // detach sheets from old leaves
+  pages.forEach(p => pool.appendChild(p));
+  GLT.endHover(true);
+  book.innerHTML = '<div class="block l"></div><div class="block r"></div><div id="cast"></div>';
+  S.leaves = [];
+  const N = pages.length;
+  if (spread){
+    for (let i = 0; i < N / 2; i++){
+      const lf = el("div","leaf"); lf.style.left = pw + "px";
+      lf.append(makeFace(pages[2*i], "front"), makeFace(pages[2*i+1], "back"));
+      lf._front = pages[2*i]; lf._back = pages[2*i+1];
+      book.appendChild(lf); S.leaves.push(lf);
+    }
+  } else {
+    for (let i = 0; i < N; i++){
+      const lf = el("div","leaf"); lf.style.left = "0px";
+      const bb = blankBack.cloneNode(true);
+      lf.append(makeFace(pages[i], "front"), makeFace(bb, "back"));
+      lf._front = pages[i]; lf._back = bb;
+      book.appendChild(lf); S.leaves.push(lf);
+    }
+  }
+  S.cur = Math.max(0, Math.min(nLeaves(), stateOfPage(keepPage || 1)));
+  if (!spread && S.cur >= nLeaves()) S.cur = nLeaves() - 1;
+  GLT.resize();
+  settle(true);
+}
+function glPrefetch(){ if (GLT.ok){ const c = S.cur; GLT.prefetch(S.spread ? [c, c - 1, c + 1, c - 2, c + 2, c - 3] : [c, c - 1, c + 1, c + 2]); } }
+function settle(instant){
+  const n = nLeaves();
+  S.leaves.forEach((lf, i) => {
+    const flipped = i < S.cur;
+    lf.style.transform = `rotateY(${flipped ? -180 : 0}deg)`;
+    // explicit face culling (do not rely on backface-visibility alone; some WebKit builds ignore it)
+    lf.children[0].style.visibility = flipped ? "hidden" : "";
+    lf.children[1].style.visibility = flipped ? "" : "hidden";
+    lf.style.zIndex = flipped ? i + 1 : n - i + 1;
+    // only keep nearby leaves rendered
+    const near = S.spread ? (i >= S.cur - 2 && i <= S.cur + 1) : (i >= S.cur && i <= S.cur + 1);
+    lf.style.visibility = near ? "visible" : "hidden";
+  });
+  // closed-book centering
+  let tx = 0;
+  if (S.spread){ if (S.cur === 0) tx = -S.pw / 2; else if (S.cur === n) tx = S.pw / 2; }
+  if (instant){ book.style.transition = "none"; book.style.transform = `translateX(${tx}px)`; book.offsetWidth; book.style.transition = ""; }
+  else book.style.transform = `translateX(${tx}px)`;
+  // page blocks (stack under pages)
+  const bl = $(".block.l", book), br = $(".block.r", book);
+  if (S.spread){
+    const left = S.cur, right = n - S.cur;
+    bl.style.display = left ? "" : "none"; br.style.display = right ? "" : "none";
+    bl.style.width = (S.pw + Math.min(5, left * 0.6)) + "px"; br.style.width = (S.pw + Math.min(5, right * 0.6)) + "px";
+  } else { bl.style.display = "none"; br.style.width = S.pw + "px"; }
+  updateUI();
+  glPrefetch();
+  if (GLT.ok) GLT.idle();
+}
+
+/* turner: the turning leaf, cut into hinged strips so it can curl */
+const K = 12;
+function buildTurner(lf){
+  const sw = S.pw / K;
+  const root = el("div","turner");
+  root.style.left = (S.spread ? S.pw : 0) + "px"; root.style.zIndex = 1000;
+  let parent = root; const strips = [];
+  for (let k = 0; k < K; k++){
+    const st = k === 0 ? root : el("div","strip");
+    st.style.width = sw + "px";
+    if (k > 0){ st.style.left = sw + "px"; parent.appendChild(st); }
+    const ff = el("div","sface front"); ff.style.width = (sw + 0.75) + "px";
+    const fc = el("div","clip"); fc.style.left = (-k * sw) + "px"; fc.appendChild(lf._front.cloneNode(true)); ff.appendChild(fc);
+    const fsh = el("div","shade"); ff.appendChild(fsh);
+    const bf = el("div","sface back"); bf.style.width = (sw + 0.75) + "px"; bf.style.left = "-0.75px";
+    const bc = el("div","clip"); bc.style.left = (-(S.pw - (k + 1) * sw)) + "px"; bc.appendChild(lf._back.cloneNode(true)); bf.appendChild(bc);
+    const bsh = el("div","shade"); bf.appendChild(bsh);
+    st.append(ff, bf);
+    strips.push({el: st, fsh, bsh, ff, bf});
+    parent = st;
+  }
+  // spine shading continuity on the front/back near the hinge
+  book.appendChild(root);
+  return { root, strips };
+}
+const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
+function poseTurner(T, theta, dir){
+  if (T.gl){ GLT.pose(T, theta); return; }
+  // theta: 0 (flat right) → 180 (flat left).  dir +1 forward, -1 backward
+  const bend = 30 * Math.sin(Math.PI * theta / 180);
+  let prev = 0; const ang = [];
+  for (let k = 0; k < K; k++){
+    const t = k / (K - 1);
+    const a = clamp(theta + dir * bend * t * t, 0, 180);
+    ang.push(a);
+  }
+  ang.forEach((a, k) => {
+    const rel = a - prev; prev = a;
+    T.strips[k].el.style.transform = `rotateY(${-rel}deg)`;
+    T.strips[k].ff.style.visibility = a < 90 ? "" : "hidden";
+    T.strips[k].bf.style.visibility = a < 90 ? "hidden" : "";
+  });
+  const shadeF = a => 0.30 * (1 - Math.cos(a * Math.PI / 180)) / 2;   // front darkens as it lifts
+  const shadeB = a => 0.24 * (1 + Math.cos(a * Math.PI / 180)) / 2;   // back brightens as it lands
+  ang.forEach((a, k) => {
+    const a0 = (ang[k-1] ?? a + (a - (ang[k+1] ?? a))) , a1 = ang[k+1] ?? a;
+    const s0 = (a0 + a) / 2, s1 = (a + a1) / 2;
+    const spec = Math.max(0, Math.sin((a1 - a0) * Math.PI / 90)) * 0.10;
+    T.strips[k].fsh.style.background = `linear-gradient(90deg, rgba(20,18,12,${shadeF(s0).toFixed(3)}), rgba(20,18,12,${shadeF(s1).toFixed(3)})), linear-gradient(90deg, transparent 40%, rgba(255,255,255,${spec.toFixed(3)}))`;
+    T.strips[k].bsh.style.background = `linear-gradient(270deg, rgba(20,18,12,${shadeB(s0).toFixed(3)}), rgba(20,18,12,${shadeB(s1).toFixed(3)}))`;
+  });
+  // cast shadow on the page underneath
+  const cast = $("#cast", book);
+  const edge = ang.reduce((acc, a) => acc + (S.pw / K) * Math.cos(a * Math.PI / 180), 0); // x of the free edge from the spine
+  const spine = S.spread ? S.pw : 0;
+  const strength = (0.28 * Math.sin(theta * Math.PI / 180)).toFixed(3);
+  cast.style.display = "block";
+  if (edge >= 0){
+    cast.style.left = (spine + edge) + "px"; cast.style.width = Math.max(0, S.pw - edge) + "px";
+    cast.style.background = `linear-gradient(90deg, rgba(20,18,12,${strength}), rgba(20,18,12,0) ${Math.min(90, S.pw*0.18)}px)`;
+  } else if (S.spread){
+    cast.style.left = "0px"; cast.style.width = Math.max(0, S.pw + edge) + "px";
+    cast.style.background = `linear-gradient(270deg, rgba(20,18,12,${strength}), rgba(20,18,12,0) ${Math.min(90, S.pw*0.18)}px)`;
+  } else cast.style.display = "none";
+  if (!S.spread) T.root.style.opacity = theta > 100 ? Math.max(0, 1 - (theta - 100) / 70) : 1;
+}
+const ease = t => t < .5 ? 4*t*t*t : 1 - Math.pow(-2*t + 2, 3) / 2;
+const reduced = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+function beginTurn(dir, vg){
+  if (dir > 0 && S.cur >= (S.spread ? nLeaves() : nLeaves() - 1)) return null;
+  if (dir < 0 && S.cur <= 0) return null;
+  const idx = dir > 0 ? S.cur : S.cur - 1;
+  const lf = S.leaves[idx];
+  // make sure the page underneath is rendered
+  const under = dir > 0 ? S.leaves[idx + 1] : S.leaves[idx - 1];
+  if (under) under.style.visibility = "visible";
+  if (!S.spread && dir < 0) lf.style.visibility = "hidden";
+  let T = reduced ? null : GLT.begin(lf, idx, dir, vg);
+  if (!T){ GLT.suspend(true, "css"); T = buildTurner(lf); T.css = true; }   // fallback: the CSS strip turner (no WebGL, reduced motion, or the page image is not ready)
+  lf.style.visibility = "hidden";
+  T.lf = lf; T.idx = idx; T.dir = dir;
+  // centering shift starts with the turn
+  if (S.spread){
+    const n = nLeaves(), nc = S.cur + dir;
+    book.style.transform = `translateX(${nc === 0 ? -S.pw/2 : nc === n ? S.pw/2 : 0}px)`;
+  }
+  return T;
+}
+function animateTurn(T, from, to, ms){
+  return new Promise(res => {
+    const t0 = performance.now();
+    const step = now => {
+      const t = clamp((now - t0) / ms, 0, 1);
+      const th = from + (to - from) * ease(t);
+      poseTurner(T, th, T.dir);
+      if (t < 1) requestAnimationFrame(step); else res();
+    };
+    requestAnimationFrame(step);
+  });
+}
+function endTurn(T, completed){
+  if (T.gl) GLT.end(T); else { T.root.remove(); $("#cast", book).style.display = "none"; }
+  T.lf.style.visibility = "visible";
+  if (completed) S.cur += T.dir;
+  if (T.css) GLT.suspend(false, "css");
+  settle(false);
+  updateHash();
+}
+async function turn(dir, ms=760, vg){
+  if (S.busy) return false;
+  const T = beginTurn(dir, vg); if (!T) return false;
+  S.busy = true;
+  const from = dir > 0 ? 0 : 180, to = dir > 0 ? 180 : 0;
+  if (T.gl) await GLT.playClick(T, ms / 760 * GLT.P.tScale); else await animateTurn(T, from, to, reduced ? 1 : ms);
+  endTurn(T, true);
+  S.busy = false;
+  return true;
+}
+async function gotoPage(p){
+  p = clamp(p, 1, pages.length);
+  let target = clamp(stateOfPage(p), 0, S.spread ? nLeaves() : nLeaves() - 1);
+  if (target === S.cur || S.busy) return;
+  const dir = target > S.cur ? 1 : -1;
+  if (Math.abs(target - S.cur) > 4){ S.cur = target - dir * 4; settle(true); }
+  while (S.cur !== target){ if (!(await turn(dir, 300))) break; }
+}
+
+/* ---------- desk grain: a 256² tileable alpha noise (soft blotches + fine tooth), generated here, ±~1.5% luminance ---------- */
+function deskGrain(){
+  const N = 256, c = document.createElement("canvas"); c.width = c.height = N; const g = c.getContext("2d"), im = g.createImageData(N, N);
+  let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const lat = (n) => { const a = new Float32Array(n * n); for (let i = 0; i < a.length; i++) a[i] = rnd(); return a; };
+  const oct = [[8, 0.45], [32, 0.3], [128, 0.25]].map(([n, w]) => [n, w, lat(n)]);
+  const smp = (a, n, x, y) => { const xi = Math.floor(x), yi = Math.floor(y), fx = x - xi, fy = y - yi, ux = fx * fx * (3 - 2 * fx), uy = fy * fy * (3 - 2 * fy);
+    const q = (i, j) => a[((j % n + n) % n) * n + ((i % n + n) % n)];
+    return (q(xi, yi) * (1 - ux) + q(xi + 1, yi) * ux) * (1 - uy) + (q(xi, yi + 1) * (1 - ux) + q(xi + 1, yi + 1) * ux) * uy; };
+  for (let y = 0; y < N; y++) for (let x = 0; x < N; x++){
+    let v = 0; for (const [n, w, a] of oct) v += w * smp(a, n, x * n / N, y * n / N);
+    const k = 4 * (y * N + x), t = Math.max(0, Math.min(1, (v - 0.3) / 0.4));
+    im.data[k] = 92; im.data[k + 1] = 78; im.data[k + 2] = 62; im.data[k + 3] = Math.round(3 + 9 * t + 3 * rnd());  // ≤ ~6% alpha
+  }
+  g.putImageData(im, 0, 0); return c.toDataURL();
+}
+/* ---------- desk grid: drafting-mat hairlines, drawn at device resolution so every line is exactly one device pixel ----------
+   minor cell 16 css px, a slightly stronger major line every 5 cells, a tiny + at each major crossing; warm ink, ~4% / ~6.5% below the ground.
+   The tile origin is snapped to whole device pixels and centred on the stage, so it stays crisp on HiDPI with no moiré, and it is fixed. */
+const GA = [0.078, 0.118, 0.17];                                   // minor, major, + mark alpha (warm ink over the ground)
+function deskGrid(){
+  let el = document.getElementById("deskgrid");
+  if (!el){ el = document.createElement("div"); el.id = "deskgrid"; el.setAttribute("aria-hidden", "true"); document.body.prepend(el); }
+  const d = window.devicePixelRatio || 1, cell = 16, M = 5, T = cell * M, N = Math.round(T * d);
+  const c = document.createElement("canvas"); c.width = c.height = N; const g = c.getContext("2d");
+  const ln = (x, y, w, h, a) => { g.fillStyle = `rgba(112,92,70,${a})`; g.fillRect(x, y, w, h); };
+  const lw = Math.max(1, Math.round(d * 0.5));                  // one device pixel (two on ≥3x screens)
+  for (let k = 1; k < M; k++){ const p = Math.round(k * cell * d); ln(p, 0, lw, N, GA[0]); ln(0, p, N, lw, GA[0]); }
+  ln(0, 0, lw, N, GA[1]); ln(0, 0, N, lw, GA[1]);                 // major lines on the tile edge
+  const arm = Math.round(4 * d);                                // + mark at the major crossing (wraps across the tile corner)
+  for (const [x, y] of [[0, 0], [N, 0], [0, N], [N, N]]){ ln(x - arm, y, 2 * arm + lw, lw, GA[2]); ln(x, y - arm, lw, 2 * arm + lw, GA[2]); }
+  const r = el.getBoundingClientRect(), snap = v => Math.round(v * d) / d;
+  const ox = snap(((r.width / 2) % T + T) % T), oy = snap(((r.height / 2) % T + T) % T);
+  el.style.backgroundImage = `url(${c.toDataURL()})`; el.style.backgroundSize = `${N / d}px ${N / d}px`; el.style.backgroundPosition = `${ox}px ${oy}px`;
+}
+/* ---------- input ---------- */
+// presses that arrive mid-turn are queued (up to 2 per direction) instead of dropped, so held/fast keys never stall
+async function step(dir, vg){
+  if (S.busy){ S.queue = Math.sign(S.queue) === -dir ? 0 : Math.max(-2, Math.min(2, S.queue + dir)); return; }
+  await turn(dir, 760, vg);
+  while (S.queue && !S.busy){ const d = Math.sign(S.queue); S.queue -= d; if (!(await turn(d, 520))) { S.queue = 0; break; } }
+}
+function next(vg){ step(1, vg); } function prev(vg){ step(-1, vg); }
+document.addEventListener("keydown", e => {
+  if (e.target.closest && e.target.closest("button") && (e.key === " " || e.key === "Enter")) return;
+  const gt = e.target.closest && e.target.closest("[data-goto]");
+  if (gt && (e.key === "Enter" || e.key === " ")){ e.preventDefault(); gotoPage(+gt.dataset.goto); return; }
+  if (["ArrowRight","PageDown"].includes(e.key) || (e.key === " " && !e.shiftKey)){ e.preventDefault(); next(); }
+  else if (["ArrowLeft","PageUp"].includes(e.key) || (e.key === " " && e.shiftKey)){ e.preventDefault(); prev(); }
+  else if (e.key === "Home"){ e.preventDefault(); gotoPage(1); }
+  else if (e.key === "End"){ e.preventDefault(); gotoPage(pages.length); }
+});
+$("#next").onclick = () => next(); $("#prev").onclick = () => prev();
+$("#track").addEventListener("click", e => {
+  const r = e.currentTarget.getBoundingClientRect();
+  gotoPage(Math.round(1 + (e.clientX - r.left) / r.width * (pages.length - 1)));
+});
+let drag = null;
+stage.addEventListener("pointerdown", e => {
+  if (S.busy || e.button > 0) return;
+  const r = book.getBoundingClientRect();
+  const spineX = r.left + (S.spread ? S.pw : 0);
+  drag = { x0: e.clientX, y0: e.clientY, t0: performance.now(), spineX, T: null, theta: 0, hist: [[performance.now(), e.clientX]],
+           side: S.spread ? (e.clientX >= spineX ? 1 : -1) : 0, target: e.target, vg: clamp((e.clientY - r.top) / r.height, 0, 1), inBook: e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom };
+  stage.setPointerCapture(e.pointerId);
+});
+stage.addEventListener("pointermove", e => {
+  if (!drag) { // cursor hint
+    const r = book.getBoundingClientRect(); const spineX = r.left + (S.spread ? S.pw : 0);
+    const inside = e.clientX > r.left && e.clientX < r.right && e.clientY > r.top && e.clientY < r.bottom;
+    stage.style.cursor = inside ? (S.spread ? (e.clientX >= spineX ? "e-resize" : "w-resize") : (e.clientX - r.left < S.pw * 0.33 ? "w-resize" : "e-resize")) : "default";
+    if (e.pointerType === "mouse" && !S.busy && GLT.ok && !reduced) hoverPeel(e, r);
+    return;
+  }
+  const dx = e.clientX - drag.x0;
+  drag.hist.push([performance.now(), e.clientX]); if (drag.hist.length > 6) drag.hist.shift();
+  if (!drag.T){
+    if (Math.abs(dx) < 8) return;
+    const dir = S.spread ? (drag.side > 0 ? 1 : -1) : (dx < 0 ? 1 : -1);
+    if ((dir > 0 && dx > 0) || (dir < 0 && dx < 0)) return;
+    drag.T = beginTurn(dir, drag.vg); if (!drag.T){ drag = null; return; }
+    S.busy = true;
+  }
+  const d = Math.abs(dx) * (S.spread ? 1 : 2);
+  const th = Math.acos(clamp(1 - d / S.pw, -1, 1)) * 180 / Math.PI;
+  drag.theta = drag.T.dir > 0 ? th : 180 - th;
+  poseTurner(drag.T, drag.theta, drag.T.dir);
+});
+/* desktop: the free corner under the cursor lifts a little, like real paper */
+function hoverPeel(e, r){
+  const zone = S.pw * 0.16, y = clamp((e.clientY - r.top) / r.height, 0, 1);
+  let dir = 0, d = 1e9;
+  const inY = e.clientY > r.top - 10 && e.clientY < r.bottom + 10;
+  if (inY && e.clientX <= r.right + 6 && (S.spread ? S.cur < nLeaves() : S.cur < nLeaves() - 1)){ d = r.right - e.clientX; if (d < zone) dir = 1; }
+  if (!dir && inY && S.spread && S.cur > 0 && e.clientX >= r.left - 6){ d = e.clientX - r.left; if (d < zone) dir = -1; }
+  if (!dir){ if (GLT.hovering) GLT.endHover(false); return; }
+  const idx = dir > 0 ? S.cur : S.cur - 1, amt = Math.pow(1 - clamp(d, 0, zone) / zone, 1.4);
+  GLT.hover(S.leaves[idx], idx, dir, amt, y);
+}
+stage.addEventListener("pointerleave", () => GLT.endHover(false));
+async function release(e){
+  if (!drag) return;
+  const d = drag; drag = null;
+  if (!d.T){
+    // a click
+    if (performance.now() - d.t0 < 600 && Math.abs(e.clientX - d.x0) < 8){
+      const g = d.target.closest && d.target.closest("[data-goto]");
+      if (g){ gotoPage(+g.dataset.goto); return; }
+      if (!d.inBook) return;
+      // on the contents page a tap that misses a row must not turn the page: only the outer edge strip turns it
+      if (d.target.closest?.("a")) return;
+      const sh = d.target.closest && d.target.closest(".sheet");
+      if (sh && sh.querySelector(".toc-row")){
+        const r = book.getBoundingClientRect(), x = e.clientX - r.left, z = S.pw * 0.18;
+        const edge = S.spread ? (x < z || x > r.width - z) : (x < z || x > S.pw - z);
+        if (!edge) return;
+      }
+      if (S.spread) (d.side > 0 ? next : prev)(d.vg);
+      else { const r = book.getBoundingClientRect(); (e.clientX - r.left < S.pw * 0.33 ? prev : next)(d.vg); }
+    }
+    return;
+  }
+  const now = performance.now(); d.hist.push([now, e.clientX]);
+  const h = d.hist.filter(x => now - x[0] < 120), v = h.length > 1 ? (h[h.length-1][1] - h[0][1]) / Math.max(16, h[h.length-1][0] - h[0][0]) : 0;
+  const progress = d.T.dir > 0 ? d.theta / 180 : 1 - d.theta / 180;
+  const flick = d.T.dir > 0 ? v < -0.35 : v > 0.35;
+  const complete = progress > (S.spread ? 0.5 : 0.25) || flick;
+  const to = complete ? (d.T.dir > 0 ? 180 : 0) : (d.T.dir > 0 ? 0 : 180);
+  if (d.T.gl) await GLT.playRelease(d.T, to); else await animateTurn(d.T, d.theta, to, 160 + 420 * Math.abs(to - d.theta) / 180);
+  if (!complete) settleRevertShift();
+  endTurn(d.T, complete);
+  S.busy = false;
+}
+function settleRevertShift(){ /* settle() restores the centering shift */ }
+stage.addEventListener("pointerup", release);
+stage.addEventListener("pointercancel", release);
+
+/* ---------- UI ---------- */
+function updateUI(){
+  const N = pages.length; let a, b;
+  if (S.spread){ a = S.cur === 0 ? 1 : 2 * S.cur; b = S.cur === 0 ? 1 : Math.min(N, 2 * S.cur + 1); if (S.cur === nLeaves()) b = a = N; }
+  else a = b = S.cur + 1;
+  $("#ind").textContent = (a === b ? pad2(a) : pad2(a) + "–" + pad2(b)) + " / " + pad2(N);
+  const pos = $("#track .pos");
+  pos.style.left = ((a - 1) / N * 100) + "%"; pos.style.width = ((b - a + 1) / N * 100) + "%";
+  const tr = $("#track"); tr.setAttribute("aria-valuemax", N); tr.setAttribute("aria-valuenow", a); tr.setAttribute("aria-valuetext", "page " + a + (b !== a ? "–" + b : "") + " of " + N);
+  $("#prev").disabled = S.cur === 0;
+  $("#next").disabled = S.spread ? S.cur >= nLeaves() : S.cur >= nLeaves() - 1;
+}
+function updateHash(){ try { history.replaceState(null, "", "#p" + pageOfState()); } catch(_){} }
+
+async function init(){
+  GLT.init(book, () => S);
+  try { await Promise.all([document.fonts.load('20px "SE"'), document.fonts.load('20px "Cav"'), document.fonts.load('20px "HA"'), document.fonts.load('20px "Anton"'), document.fonts.load('20px "Vibes"'), document.fonts.load('italic 20px "Corm"'), document.fonts.load('600 20px "Corm"')]); await document.fonts.ready; } catch(_){}
+  buildPages();
+  blankBack = el("div","sheet blankback verso"); blankBack.innerHTML = '<div class="grid"></div>';
+  const ticks = $("#track .ticks");
+  for (let i = 1; i < pages.length; i++){ const t = el("i"); t.style.left = (i / pages.length * 100) + "%"; $("#track").appendChild(t); }
+  $("#barTitle").textContent = "Fragments";
+  const m = location.hash.match(/^#p(\d+)/);
+  layout(m ? +m[1] : 1);
+  $("#loading").remove();
+  let rt; window.addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(() => { deskGrid(); if (!S.busy) layout(pageOfState()); }, 120); });
+  document.documentElement.style.setProperty("--grain", `url(${GLT.grain().toDataURL()})`);
+  document.documentElement.style.setProperty("--deskgrain", `url(${deskGrain()})`);
+  deskGrid(); matchMedia(`(resolution: ${window.devicePixelRatio || 1}dppx)`).addEventListener?.("change", deskGrid);
+  pages.forEach(p => p.querySelectorAll("[data-goto]").forEach(g => { g.tabIndex = 0; g.setAttribute("role", "link"); g.setAttribute("aria-label", "Go to page " + g.dataset.goto + (g.querySelector(".tt") ? ": " + g.querySelector(".tt").textContent : "")); }));
+  // keyboard focus inside a page: show the live DOM page (its focus ring) instead of the GL picture of it
+  book.addEventListener("focusin", e => { if (e.target.closest("[data-goto]")) GLT.suspend(true, "focus"); });
+  book.addEventListener("focusout", e => { if (e.target.closest("[data-goto]")) GLT.suspend(false, "focus"); });
+  GLT.suspend(true, "live");
+  window.__zine.ready = true;
+  window.__zineAPI = { gotoPage, turn, state: S, pages, poseTurner, beginTurn, endTurn, GLT, glPrefetch };
+}
+init();
+})();
+</script>
+</body>
+</html>
