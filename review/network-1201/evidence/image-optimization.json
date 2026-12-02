@@ -1,0 +1,350 @@
+[
+  {
+    "original": "assets/china-memo-wall-wide.jpeg.webp",
+    "optimized": "assets/china-memo-wall-wide.jpeg-1201.webp",
+    "before": 350560,
+    "after": 273994,
+    "quality": 82,
+    "resized": true
+  },
+  {
+    "original": "assets/crochet/little-tiger-front.jpg.webp",
+    "optimized": "assets/crochet/little-tiger-front.jpg-1201.webp",
+    "before": 388506,
+    "after": 295670,
+    "quality": 82,
+    "resized": true
+  },
+  {
+    "original": "assets/crochet/little-pig-front.jpg.webp",
+    "optimized": "assets/crochet/little-pig-front.jpg-1201.webp",
+    "before": 338028,
+    "after": 255226,
+    "quality": 82,
+    "resized": true
+  },
+  {
+    "original": "assets/crochet/little-tiger-back.jpg.webp",
+    "optimized": "assets/crochet/little-tiger-back.jpg-1201.webp",
+    "before": 364326,
+    "after": 288012,
+    "quality": 82,
+    "resized": true
+  },
+  {
+    "original": "assets/crochet/hokkaido-bear-side.jpg.webp",
+    "optimized": "assets/crochet/hokkaido-bear-side.jpg-1201.webp",
+    "before": 336232,
+    "after": 256732,
+    "quality": 82,
+    "resized": true
+  },
+  {
+    "original": "assets/world-map-pass-a/ocean-optimized.webp",
+    "optimized": "assets/world-map-pass-a/ocean-optimized-1201.webp",
+    "before": 300750,
+    "after": 292648,
+    "quality": 82,
+    "resized": false
+  },
+  {
+    "original": "assets/world-map-pass-a/ocean.webp",
+    "optimized": "assets/world-map-pass-a/ocean-1201.webp",
+    "before": 435348,
+    "after": 263558,
+    "quality": 80,
+    "resized": false,
+    "note": "Preserve original background resolution and brush detail; do not enlarge a reduced mobile background"
+  },
+  {
+    "original": "assets/brand/mugi-boat-avatar-1201.png",
+    "optimized": "assets/brand/mugi-boat-avatar-1201-1201.webp",
+    "before": 1851207,
+    "after": 136848,
+    "quality": 82,
+    "resized": false
+  },
+  {
+    "original": "assets/launch-20260915/yakumo-clean-alpha.png.webp",
+    "optimized": "assets/launch-20260915/yakumo-clean-alpha.png-1201.webp",
+    "before": 308832,
+    "after": 286860,
+    "quality": 82,
+    "resized": false
+  },
+  {
+    "original": "assets/launch-20260915/shop-clean-alpha.png.webp",
+    "optimized": "assets/launch-20260915/shop-clean-alpha.png-1201.webp",
+    "before": 459986,
+    "after": 291114,
+    "quality": 82,
+    "resized": true
+  },
+  {
+    "original": "assets/launch-20260915/harbor-clean-alpha.png.webp",
+    "optimized": "assets/launch-20260915/harbor-clean-alpha.png-1201.webp",
+    "before": 390948,
+    "after": 255026,
+    "quality": 82,
+    "resized": true
+  },
+  {
+    "original": "assets/universe/harbor-daylight-mobile-1119.webp",
+    "optimized": "assets/universe/harbor-daylight-mobile-1119-1201.webp",
+    "before": 382600,
+    "after": 344298,
+    "quality": 80,
+    "resized": false,
+    "note": "Preserve original background resolution and brush detail; do not enlarge a reduced mobile background"
+  },
+  {
+    "original": "assets/ui-v3-1130/mugi-a.png",
+    "optimized": "assets/ui-v3-1130/mugi-a-1201.webp",
+    "before": 3174129,
+    "after": 277430,
+    "quality": 82,
+    "resized": false
+  },
+  {
+    "original": "assets/ui-v3-1130/mugi-b.png",
+    "optimized": "assets/ui-v3-1130/mugi-b-1201.webp",
+    "before": 3004111,
+    "after": 234736,
+    "quality": 82,
+    "resized": false
+  },
+  {
+    "original": "assets/ui-v3-1130/raku-b.png",
+    "optimized": "assets/ui-v3-1130/raku-b-1201.webp",
+    "before": 3173776,
+    "after": 280884,
+    "quality": 82,
+    "resized": false
+  },
+  {
+    "original": "assets/ui-v3-1130/raku-a.png",
+    "optimized": "assets/ui-v3-1130/raku-a-1201.webp",
+    "before": 3342006,
+    "after": 221792,
+    "quality": 82,
+    "resized": true
+  },
+  {
+    "original": "assets/ui-v3-1130/books-b.png",
+    "optimized": "assets/ui-v3-1130/books-b-1201.webp",
+    "before": 1407512,
+    "after": 200798,
+    "quality": 82,
+    "resized": false
+  },
+  {
+    "original": "assets/ui-v3-1130/map-b.png",
+    "optimized": "assets/ui-v3-1130/map-b-1201.webp",
+    "before": 1881933,
+    "after": 139428,
+    "quality": 82,
+    "resized": false
+  },
+  {
+    "original": "assets/ui-v3-1130/fragments-page-1.jpeg",
+    "optimized": "assets/ui-v3-1130/fragments-page-1-1201.webp",
+    "before": 1333150,
+    "after": 282122,
+    "quality": 82,
+    "resized": true
+  },
+  {
+    "original": "assets/ui-v3-1130/piku-a.png",
+    "optimized": "assets/ui-v3-1130/piku-a-1201.webp",
+    "before": 3320153,
+    "after": 216794,
+    "quality": 82,
+    "resized": true
+  },
+  {
+    "original": "assets/ui-v3-1130/quill-b.png",
+    "optimized": "assets/ui-v3-1130/quill-b-1201.webp",
+    "before": 860040,
+    "after": 141926,
+    "quality": 82,
+    "resized": false
+  },
+  {
+    "original": "assets/ui-v3-1130/piku-b.png",
+    "optimized": "assets/ui-v3-1130/piku-b-1201.webp",
+    "before": 3297144,
+    "after": 219352,
+    "quality": 82,
+    "resized": true
+  },
+  {
+    "original": "assets/ui-v3-1130/mailbox-b.png",
+    "optimized": "assets/ui-v3-1130/mailbox-b-1201.webp",
+    "before": 1063366,
+    "after": 183284,
+    "quality": 82,
+    "resized": false
+  },
+  {
+    "original": "assets/ui-v3-1130/lynn-inward-chanoma.jpg",
+    "optimized": "assets/ui-v3-1130/lynn-inward-chanoma-1201.webp",
+    "before": 329967,
+    "after": 249388,
+    "quality": 82,
+    "resized": false
+  },
+  {
+    "original": "assets/ui-v3-1130/lighthouse-day-2.png",
+    "optimized": "assets/ui-v3-1130/lighthouse-day-2-1201.webp",
+    "before": 2154300,
+    "after": 113962,
+    "quality": 82,
+    "resized": false
+  },
+  {
+    "original": "assets/ui-v3-1130/lighthouse-day-1.png",
+    "optimized": "assets/ui-v3-1130/lighthouse-day-1-1201.webp",
+    "before": 1799570,
+    "after": 90896,
+    "quality": 82,
+    "resized": false
+  },
+  {
+    "original": "assets/universe/mobile-1126/sea-tile.webp",
+    "optimized": "assets/universe/mobile-1126/sea-tile-1201.webp",
+    "before": 522404,
+    "after": 317506,
+    "quality": 80,
+    "resized": false,
+    "note": "Preserve original background resolution and brush detail; do not enlarge a reduced mobile background"
+  },
+  {
+    "original": "assets/universe/objects-1125/stall.webp",
+    "optimized": "assets/universe/objects-1125/stall-1201.webp",
+    "before": 354544,
+    "after": 237888,
+    "quality": 82,
+    "resized": true
+  },
+  {
+    "original": "assets/universe/harbor-selected-1125/harbor-a-desktop.webp",
+    "optimized": "assets/universe/harbor-selected-1125/harbor-a-desktop-1201.webp",
+    "before": 452370,
+    "after": 390010,
+    "quality": 80,
+    "resized": false,
+    "note": "Preserve original background resolution and brush detail; do not enlarge a reduced mobile background"
+  },
+  {
+    "original": "assets/harbor-loop/process-upright-1127/IMG_5169.jpeg.webp",
+    "optimized": "assets/harbor-loop/process-upright-1127/IMG_5169.jpeg-1201.webp",
+    "before": 300924,
+    "after": 182566,
+    "quality": 82,
+    "resized": false
+  },
+  {
+    "original": "assets/harbor-loop/process-upright-1127/IMG_5956.jpeg.webp",
+    "optimized": "assets/harbor-loop/process-upright-1127/IMG_5956.jpeg-1201.webp",
+    "before": 380120,
+    "after": 241938,
+    "quality": 82,
+    "resized": false
+  },
+  {
+    "original": "assets/crochet/upright-1127/little-pig-back.jpg.webp",
+    "optimized": "assets/crochet/upright-1127/little-pig-back.jpg-1201.webp",
+    "before": 427938,
+    "after": 288502,
+    "quality": 82,
+    "resized": false
+  },
+  {
+    "original": "assets/crochet/upright-1127/little-tiger-front.jpg.webp",
+    "optimized": "assets/crochet/upright-1127/little-tiger-front.jpg-1201.webp",
+    "before": 611002,
+    "after": 273218,
+    "quality": 82,
+    "resized": true
+  },
+  {
+    "original": "assets/crochet/upright-1127/little-pig-side-right.jpg.webp",
+    "optimized": "assets/crochet/upright-1127/little-pig-side-right.jpg-1201.webp",
+    "before": 392034,
+    "after": 253790,
+    "quality": 82,
+    "resized": false
+  },
+  {
+    "original": "assets/crochet/upright-1127/little-pig-front.jpg.webp",
+    "optimized": "assets/crochet/upright-1127/little-pig-front.jpg-1201.webp",
+    "before": 545686,
+    "after": 266480,
+    "quality": 82,
+    "resized": true
+  },
+  {
+    "original": "assets/crochet/upright-1127/little-tiger-side-right.jpg.webp",
+    "optimized": "assets/crochet/upright-1127/little-tiger-side-right.jpg-1201.webp",
+    "before": 481758,
+    "after": 240992,
+    "quality": 82,
+    "resized": true
+  },
+  {
+    "original": "assets/crochet/upright-1127/little-pig-side-left.jpg.webp",
+    "optimized": "assets/crochet/upright-1127/little-pig-side-left.jpg-1201.webp",
+    "before": 445450,
+    "after": 283724,
+    "quality": 82,
+    "resized": false
+  },
+  {
+    "original": "assets/crochet/upright-1127/hokkaido-bear-back.jpg.webp",
+    "optimized": "assets/crochet/upright-1127/hokkaido-bear-back.jpg-1201.webp",
+    "before": 479814,
+    "after": 232150,
+    "quality": 82,
+    "resized": true
+  },
+  {
+    "original": "assets/crochet/upright-1127/hokkaido-bear-front.jpg.webp",
+    "optimized": "assets/crochet/upright-1127/hokkaido-bear-front.jpg-1201.webp",
+    "before": 427192,
+    "after": 284972,
+    "quality": 82,
+    "resized": false
+  },
+  {
+    "original": "assets/crochet/upright-1127/little-tiger-back.jpg.webp",
+    "optimized": "assets/crochet/upright-1127/little-tiger-back.jpg-1201.webp",
+    "before": 589934,
+    "after": 296558,
+    "quality": 82,
+    "resized": true
+  },
+  {
+    "original": "assets/crochet/upright-1127/little-tiger-side-left.jpg.webp",
+    "optimized": "assets/crochet/upright-1127/little-tiger-side-left.jpg-1201.webp",
+    "before": 471628,
+    "after": 226552,
+    "quality": 82,
+    "resized": true
+  },
+  {
+    "original": "assets/crochet/upright-1127/hokkaido-bear-side.jpg.webp",
+    "optimized": "assets/crochet/upright-1127/hokkaido-bear-side.jpg-1201.webp",
+    "before": 545402,
+    "after": 269494,
+    "quality": 82,
+    "resized": true
+  },
+  {
+    "original": "assets/crochet/upright-1127/hokkaido-bear-on-bag.jpg.webp",
+    "optimized": "assets/crochet/upright-1127/hokkaido-bear-on-bag.jpg-1201.webp",
+    "before": 332496,
+    "after": 208610,
+    "quality": 82,
+    "resized": false
+  }
+]

@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "desktop": {
+    "ithaca": {
+      "x": 34,
+      "y": 23,
+      "width": 37
+    },
+    "harbor": {
+      "x": 77,
+      "y": 25,
+      "width": 30
+    },
+    "workshop": {
+      "x": 22,
+      "y": 69,
+      "width": 23
+    },
+    "market": {
+      "x": 72,
+      "y": 69,
+      "width": 25
+    }
+  },
+  "mobile": {
+    "ithaca": {
+      "x": 34,
+      "y": 15,
+      "width": 61
+    },
+    "harbor": {
+      "x": 74,
+      "y": 38,
+      "width": 49
+    },
+    "workshop": {
+      "x": 24,
+      "y": 66,
+      "width": 39
+    },
+    "market": {
+      "x": 75,
+      "y": 78,
+      "width": 40
+    }
+  }
+}

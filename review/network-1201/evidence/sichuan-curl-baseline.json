@@ -1,0 +1,134 @@
+[
+  {
+    "url": "https://v1-universe.kita-sora-pages.pages.dev/",
+    "trial": 1,
+    "status": 200,
+    "dns": 0.081757,
+    "connect": 0.092105,
+    "ttfb": 0.151208,
+    "total": 0.151431,
+    "bytes": 31102,
+    "error": ""
+  },
+  {
+    "url": "https://v1-universe.kita-sora-pages.pages.dev/",
+    "trial": 2,
+    "status": 200,
+    "dns": 0.001846,
+    "connect": 0.010736,
+    "ttfb": 0.06708,
+    "total": 0.069166,
+    "bytes": 31102,
+    "error": ""
+  },
+  {
+    "url": "https://v1-universe.kita-sora-pages.pages.dev/",
+    "trial": 3,
+    "status": 200,
+    "dns": 0.002087,
+    "connect": 0.008657,
+    "ttfb": 0.0925,
+    "total": 0.094313,
+    "bytes": 31102,
+    "error": ""
+  },
+  {
+    "url": "https://v1-universe.kita-sora-pages.pages.dev/assets/optimized/island-winter-640.webp",
+    "trial": 1,
+    "status": 200,
+    "dns": 0.001623,
+    "connect": 0.008599,
+    "ttfb": 0.051525,
+    "total": 0.062098,
+    "bytes": 61852,
+    "error": ""
+  },
+  {
+    "url": "https://v1-universe.kita-sora-pages.pages.dev/assets/optimized/island-winter-640.webp",
+    "trial": 2,
+    "status": 200,
+    "dns": 0.001703,
+    "connect": 0.010051,
+    "ttfb": 0.106164,
+    "total": 0.10774,
+    "bytes": 61852,
+    "error": ""
+  },
+  {
+    "url": "https://v1-universe.kita-sora-pages.pages.dev/assets/optimized/island-winter-640.webp",
+    "trial": 3,
+    "status": 200,
+    "dns": 0.002051,
+    "connect": 0.008986,
+    "ttfb": 0.051641,
+    "total": 0.062721,
+    "bytes": 61852,
+    "error": ""
+  },
+  {
+    "url": "https://v1-universe.kita-sora-pages.pages.dev/assets/universe/mobile-1126/sea-tile.webp",
+    "trial": 1,
+    "status": 200,
+    "dns": 0.002517,
+    "connect": 0.009472,
+    "ttfb": 0.059284,
+    "total": 0.233876,
+    "bytes": 522404,
+    "error": ""
+  },
+  {
+    "url": "https://v1-universe.kita-sora-pages.pages.dev/assets/universe/mobile-1126/sea-tile.webp",
+    "trial": 2,
+    "status": 200,
+    "dns": 0.001679,
+    "connect": 0.008035,
+    "ttfb": 0.057764,
+    "total": 0.137445,
+    "bytes": 522404,
+    "error": ""
+  },
+  {
+    "url": "https://v1-universe.kita-sora-pages.pages.dev/assets/universe/mobile-1126/sea-tile.webp",
+    "trial": 3,
+    "status": 200,
+    "dns": 0.001814,
+    "connect": 0.009317,
+    "ttfb": 0.064744,
+    "total": 0.115132,
+    "bytes": 522404,
+    "error": ""
+  },
+  {
+    "url": "https://lynnfromkitasora.substack.com/embed",
+    "trial": 1,
+    "status": 200,
+    "dns": 0.014217,
+    "connect": 0.020213,
+    "ttfb": 0.054596,
+    "total": 0.068722,
+    "bytes": 94969,
+    "error": ""
+  },
+  {
+    "url": "https://lynnfromkitasora.substack.com/embed",
+    "trial": 2,
+    "status": 200,
+    "dns": 0.002097,
+    "connect": 0.01095,
+    "ttfb": 0.04446,
+    "total": 0.056358,
+    "bytes": 94969,
+    "error": ""
+  },
+  {
+    "url": "https://lynnfromkitasora.substack.com/embed",
+    "trial": 3,
+    "status": 200,
+    "dns": 0.002058,
+    "connect": 0.044454,
+    "ttfb": 0.078149,
+    "total": 0.088576,
+    "bytes": 94969,
+    "error": ""
+  }
+]
