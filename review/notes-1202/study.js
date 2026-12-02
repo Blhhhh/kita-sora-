@@ -4,7 +4,7 @@
  const absolute=p=>new URL(p,root).href;
  const [fragments,lighthouse]=await Promise.all(['review/notes-1202/fragments.json','assets/lighthouse/lighthouse.json'].map(p=>fetch(absolute(p)).then(r=>{if(!r.ok)throw Error(p);return r.json()})));
  const published=fragments.pages.filter(p=>p.url&&p.number>0);
- const issues=fragments.issues;
+ const issues=fragments.issues.filter(issue=>issue.id==='01');
  let readerPage=0;const reader=document.querySelector('#reader');
  const drawReader=()=>{
   const two=matchMedia('(min-width:651px)').matches,holder=document.querySelector('#spreads');holder.replaceChildren();
@@ -16,13 +16,13 @@
   document.querySelector('#reader-status').textContent=readerPage>1?'Design preview · Substack publication not yet verified':'';
  };
  const turn=dir=>{if(dir>0){if(readerPage===10)return;readerPage=Math.min(10,readerPage+(readerPage===0||!matchMedia('(min-width:651px)').matches?1:2))}else readerPage=Math.max(0,readerPage-(readerPage===1||!matchMedia('(min-width:651px)').matches?1:2));drawReader()};
- for(const [title,entries]of [['Lately',issues.filter(i=>i.shelf==='Lately')],['From the archive',issues.filter(i=>i.shelf==='From the archive')]]){
+ for(const [title,entries]of [['',issues]]){
   const row=document.createElement('section');row.className='shelf-row';const heading=document.createElement('h2');heading.textContent=title;const books=document.createElement('div');books.className='shelf-books';
   for(const issue of entries){const {place,when,status,color}=issue;const id=issue.id==='01';const entry=document.createElement('article');entry.className='book-entry';const object=document.createElement(id?'button':'div');if(id)object.type='button';const cover=document.createElement('span');cover.className='book-object'+(id?'':' placeholder');cover.style.background=color;
-   if(id){const img=document.createElement('img');img.src=absolute('review/notes-1202/seoul/p00.webp');img.alt='Seoul · Korean edition cover';img.loading='lazy';cover.append(img);object.setAttribute('aria-label','Open Seoul Korean edition');object.onclick=()=>{readerPage=0;drawReader();reader.showModal()}}
+   if(id){const img=document.createElement('img');img.src=absolute('review/notes-1202/seoul/p00.webp');img.alt='Seoul · Korean edition cover';img.loading='lazy';cover.append(img);object.setAttribute('aria-label','Open Seoul Korean edition');object.onclick=()=>{location.href=absolute('review/notes-1202/reader.html')}}
    else{const name=document.createElement('strong');name.textContent=place;const date=document.createElement('small');date.textContent=when;cover.append(name,date)}
-   object.append(cover);const cap=document.createElement('p');cap.className='book-caption';cap.textContent=place+' · '+when;const detail=document.createElement('p');detail.className='book-status';detail.textContent=status;entry.append(object,cap,detail);books.append(entry)
-  }row.append(heading,books);document.querySelector('#bookshelves').append(row)
+   object.append(cover);const cap=document.createElement('p');cap.className='book-caption';cap.textContent=place+' · '+when;const detail=document.createElement('p');detail.className='book-status';detail.textContent=status;entry.append(object);detail.textContent='open & flip through →';entry.append(detail);books.append(entry)
+  }row.append(books);document.querySelector('#bookshelves').append(row)
  }
  document.querySelector('#previous').onclick=()=>turn(-1);document.querySelector('#next').onclick=()=>turn(1);
  reader.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();turn(e.key==='ArrowRight'?1:-1)}});
