@@ -1394,8 +1394,10 @@ const GLT = (() => {
   const quiet = () => new Promise(r => { const t = () => (active || hoverT) ? setTimeout(t, 80) : r(); t(); });
   let rasterChain = Promise.resolve();
   let cssText = null;
+  const embeddedFonts = Promise.all([...document.querySelectorAll('style')].map(style=>style.textContent).join('\n').matchAll(/url\((assets\/fragments\/font-[^)]+)\)/g)).then(async matches=>{const fonts=new Map();await Promise.all(matches.map(async m=>{const blob=await fetch(m[1]).then(r=>{if(!r.ok)throw Error('Font unavailable: '+m[1]);return r.blob()});const data=await new Promise(resolve=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.readAsDataURL(blob)});fonts.set(m[0],`url(${data})`)}));let text=[...document.querySelectorAll('style')].map(s=>s.textContent).join('\n');for(const [url,data] of fonts)text=text.split(url).join(data);cssText=text.replace(/:root\s*\{/g,':root,.fo-root{');});
   function css(){ return cssText || (cssText = [...document.querySelectorAll("style")].map(s => s.textContent).join("\n").replace(/:root\s*\{/g, ":root,.fo-root{")); }
   async function raster(sheet, W, H){
+    await embeddedFonts;
     const c = sheet.cloneNode(true);
     await Promise.all([...c.querySelectorAll('img')].map(async img => {if(img.src && !img.src.startsWith('data:')){const blob=await fetch(img.src).then(r=>r.blob());img.src=await new Promise(resolve=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.readAsDataURL(blob)});}})); c.style.transform = "none"; c.style.left = "0px"; c.style.top = "0px"; c.style.visibility = "visible";
     const html = new XMLSerializer().serializeToString(c), z = W / 594;

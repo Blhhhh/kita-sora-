@@ -79,17 +79,14 @@
   }
   function sail(link,event){
     if(event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
-    saveDock(link.dataset.place);
-    return; // V1: native navigation; boat remains docked in the world.
     if(trip){event.preventDefault();return;}
     const id=link.dataset.place;
     if(reduced()){saveDock(id);return;}
     event.preventDefault();measure();
-    link.classList.add('is-arriving');
     trip={id,from:docked,href:link.href,started:performance.now(),duration:0,opened:false};
     if(id===docked){
       // Retain the existing brief island entry interaction, without inventing a voyage.
-      link.classList.add('is-arriving');map.classList.add('is-departing');
+      /* Keep the map still; only the boat travels. */
       deadline=setTimeout(openDestination,480);return;
     }
     trip.duration=route.duration(bounds,dockPoint(docked),dockPoint(id));

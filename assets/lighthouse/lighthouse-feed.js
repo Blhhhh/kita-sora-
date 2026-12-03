@@ -3,7 +3,7 @@
  fetch(source).then(r=>{if(!r.ok)throw Error();return r.json()}).then(data=>{
   const cups=data.cups.filter(c=>c.url).sort((a,b)=>a.date.localeCompare(b.date)||a.number-b.number),today=cups.at(-1);if(!today)return;
   for(const article of document.querySelectorAll('[data-note-series="Lighthouse Notes"]')){
-   article.querySelector('img').src=new URL(today.image,root);article.querySelector('a').href=today.url;
+   article.querySelector('img').src=new URL(today.image,root);const menuURL=new URL('lighthouse-menu/',root);const link=article.querySelector(':scope > a.v3-link');link.href=menuURL;link.removeAttribute('target');link.removeAttribute('rel');link.textContent='choose a cup from the menu →';const figure=article.querySelector('figure');if(figure&&!figure.closest('a')){const entry=document.createElement('a');entry.href=menuURL;entry.setAttribute('aria-label','Open the Lighthouse Notes menu');figure.before(entry);entry.append(figure);}
    article.querySelector('[data-note-number]').textContent='DAY '+String(today.number).padStart(2,'0');article.querySelector('.v3-excerpt').textContent=today.reminder;
   }
   const board=document.querySelector('[data-cup-board]');if(!board)return;
