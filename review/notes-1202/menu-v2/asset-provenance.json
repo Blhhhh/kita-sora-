@@ -1,0 +1,31 @@
+{
+  "tool": "built-in image_gen",
+  "purpose": "Watercolor menu illustrations, not replacement for original published cup photos.",
+  "assets": [
+    {
+      "file": "matcha.webp",
+      "subject": "a blush pink wide ceramic matcha cup and saucer, vivid green matcha"
+    },
+    {
+      "file": "tea.webp",
+      "subject": "a clear amber tea glass on a small ivory saucer, one loose teabag string"
+    },
+    {
+      "file": "coffee.webp",
+      "subject": "a deep blue speckled ceramic coffee cup and saucer, black coffee"
+    },
+    {
+      "file": "latte.webp",
+      "subject": "a warm cream ribbed cappuccino cup and saucer with uneven milk foam"
+    },
+    {
+      "file": "herbal.webp",
+      "subject": "a pale sage green rounded teacup with golden herbal tea and one tiny chamomile flower beside it"
+    },
+    {
+      "file": "cocoa.webp",
+      "subject": "a muted terracotta cocoa mug with a little cocoa dust, one small biscuit beside it"
+    }
+  ],
+  "prompt": "One standalone watercolor café cup, elevated three-quarter view, whole handle and saucer, uneven indigo pencil contours, loose softly bleeding pigments, muted colors, paper grain inside paint, soft grounded shadow. Transparent background, no lettering, no hands."
+}
