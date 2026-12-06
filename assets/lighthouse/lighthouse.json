@@ -1,1 +1,26 @@
-{"updated":"2026-12-01","cups":[{"number":1,"date":"2026-11-29","image":"assets/ui-v3-1130/lighthouse-day-1-1201.webp","reminder":"you can begin with what you have.","url":"https://substack.com/@lynnfromkitasora/note/c-399327763"},{"number":2,"date":"2026-12-01","image":"assets/ui-v3-1130/lighthouse-day-2-1201.webp","reminder":"not everything needs an answer today.","url":"https://substack.com/@lynnfromkitasora/note/c-400941897"}]}
+{
+  "updated": "2026-12-06",
+  "cups": [
+    {
+      "number": 1,
+      "date": "2026-11-29",
+      "image": "assets/ui-v3-1130/lighthouse-day-1-1201.webp",
+      "reminder": "you can begin with what you have.",
+      "url": "https://substack.com/@lynnfromkitasora/note/c-399327763"
+    },
+    {
+      "number": 2,
+      "date": "2026-12-01",
+      "image": "assets/ui-v3-1130/lighthouse-day-2-1201.webp",
+      "reminder": "not everything needs an answer today.",
+      "url": "https://substack.com/@lynnfromkitasora/note/c-400941897"
+    },
+    {
+      "number": 6,
+      "date": "2026-12-06",
+      "image": "assets/ui-v3-1130/lighthouse-day-6-1206.jpg",
+      "reminder": "i can begin again without starting over",
+      "url": "https://substack.com/@lynnfromkitasora/note/c-403757843"
+    }
+  ]
+}

@@ -2,6 +2,14 @@
 (() => {
  const source=new URL('fragments.json',document.currentScript.src), root=new URL('../../',source);
  const local=p=>new URL(p,root).href;
+ fetch(local('assets/ui-v3-1130/latest-notes.json')).then(r=>{if(!r.ok)throw Error();return r.json()}).then(data=>{
+  const note=data.items?.find(p=>p.series==='Fragments'&&p.url?.startsWith('https://substack.com/'));
+  if(!note)return;
+  for(const article of document.querySelectorAll('[data-note-series="Fragments"]')){
+   const row=document.createElement('p'),link=document.createElement('a');row.className='latest-fragment-note';link.className='v3-link';link.href=note.url;
+   link.textContent='Latest note · Page '+String(note.number).padStart(2,'0')+' →';row.append(link);article.append(row);
+  }
+ }).catch(()=>{});
  fetch(source).then(r=>{if(!r.ok)throw Error('Fragments unavailable');return r.json()}).then(data=>{
   const published=data.pages.filter(p=>p.url), latest=published.filter(p=>p.number>0).at(-1),issue=data.issues.at(-1);
   if(!latest||!issue)return;
