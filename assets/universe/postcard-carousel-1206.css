@@ -1,0 +1,27 @@
+/* Keep the original rotating postcard crate within a scrollable product page. */
+body[data-page=ithaca]{overflow-x:hidden;overflow-y:auto;height:auto}
+body[data-page=ithaca] .postcard-world{position:relative;padding:110px 24px 40px}
+body[data-page=ithaca] .crate-header{position:relative;inset:auto!important;padding:0!important;max-width:1150px;margin:auto;display:flex;justify-content:space-between;gap:24px}
+body[data-page=ithaca] .postcard-world .stage{position:relative;inset:auto;height:clamp(340px,48vw,550px);perspective:1600px;overflow:clip;touch-action:pan-y}
+body[data-page=ithaca] .crate{top:50%;left:50%}
+body[data-page=ithaca] .caption{position:relative;inset:auto;padding:0 16px;min-height:108px}
+body[data-page=ithaca] .caption p{max-width:580px;margin:8px auto;font-size:18px!important}
+body[data-page=ithaca] .dots{position:relative;inset:auto;transform:none;justify-content:center;margin:12px auto}
+body[data-page=ithaca] .hint{position:relative;inset:auto;text-align:center;margin:14px 0}
+body[data-page=ithaca] .close{position:absolute;top:470px;bottom:auto;right:50%;transform:translateX(50%)}
+body[data-page=ithaca] .back .txt p{font-size:15px!important;line-height:1.5!important}
+@media(max-width:700px){
+ body[data-page=ithaca] .postcard-world{padding:104px 0 24px}
+ body[data-page=ithaca] .crate-header{padding:0 20px!important;align-items:center}
+ body[data-page=ithaca] .postcard-world .stage{height:330px}
+ body[data-page=ithaca] .close{top:490px}
+ body[data-page=ithaca] .back .txt{padding:5% 7%}
+ body[data-page=ithaca] .back .txt p{font-size:13px!important;line-height:1.35!important;margin-bottom:8px}
+ body[data-page=ithaca] .back h2{font-size:23px}
+ body[data-page=ithaca] .collection-details{margin-left:22px;margin-right:22px}
+}
+body[data-page=ithaca] .postcard-world .crate-header,body[data-page=ithaca] .postcard-world .caption,body[data-page=ithaca] .postcard-world .dots,body[data-page=ithaca] .postcard-world .hint{position:relative!important;inset:auto!important;width:auto;transform:none!important}
+body[data-page=ithaca] .postcard-world .caption{display:block!important;text-align:center}
+body[data-page=ithaca] .postcard-world .dots{display:flex!important}
+body[data-page=ithaca] .postcard-world{height:auto;min-height:100svh;overflow:visible}
+body[data-page=ithaca] .collection-details{background:#faf7efed;padding:28px 24px}
