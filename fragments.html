@@ -381,12 +381,12 @@ body::before{background:radial-gradient(ellipse 60% 50% at 20% 15%,rgba(150,180,
 .clip{position:absolute;width:24px;height:64px}
 .cut{position:absolute;display:inline-block;padding:2px 7px 4px;box-shadow:0 1px 2px rgba(0,0,0,.2);line-height:1}
 </style>
-<style>.page-links a{color:#a14e3c;text-decoration:none}.page-links a:hover{text-decoration:underline}</style></head>
+<style>.page-links a{color:#a14e3c;text-decoration:none}.page-links a:hover{text-decoration:underline}</style><style>.shelf-back{color:var(--ink);text-decoration:none;white-space:nowrap;padding:12px 0}#bar a:focus-visible{outline:2px solid var(--coral);outline-offset:3px}@media(max-width:720px){#stage{bottom:88px}#bar .ttl{display:none}#bar{flex-wrap:wrap;height:auto;min-height:60px;padding:6px 12px;gap:8px 12px}#bar .sub{margin-left:auto}.shelf-back{font-size:13px}}</style></head>
 <body>
 <div id="loading">opening the zine …</div>
 <div id="stage" role="region" aria-label="Zine pages"><div id="book"></div></div>
 <div id="bar">
-  <span class="ttl" id="barTitle"></span>
+  <a class="shelf-back" href="fragments/" aria-label="Back to the Fragments bookshelf">← bookshelf</a><span class="ttl" id="barTitle"></span>
   <button id="prev" aria-label="Previous page">←</button>
   <span id="ind" aria-live="polite" aria-atomic="true">—</span>
   <button id="next" aria-label="Next page">→</button>

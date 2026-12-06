@@ -73,21 +73,34 @@ body.pulled .close{opacity:1;pointer-events:auto}
 <link rel="stylesheet" href="../assets/ui-v3-1130/paper.css?v=1201-performance">
 <style>
 body{overflow:auto!important;height:auto!important}.postcard-world{padding:180px 30px 60px;min-height:100vh}.postcard-world .stage{position:relative!important;inset:auto!important;perspective:none;overflow:visible!important}.postcard-world .crate{position:relative;left:auto;top:auto;width:100%;height:auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;max-width:1150px;margin:auto}.postcard-world .card{position:relative;left:auto;top:auto;width:100%;aspect-ratio:3/2;filter:none!important;transition:transform .5s;z-index:auto!important}.caption,.dots,.hint{display:none!important}.close{top:auto;bottom:20px}.crate-header{position:relative!important;top:auto!important}.postcard-world .back .txt p{font-size:14px;line-height:1.35}.postcard-world .back .txt h2{font-size:25px}.postcard-world .back .txt .n{font-size:22px}@media(max-width:700px){.postcard-world{padding:120px 18px 40px}.postcard-world .crate{grid-template-columns:1fr;gap:25px}.postcard-world .stage{top:auto!important;bottom:auto!important}.postcard-world .back .txt p{font-size:16px!important}}
-</style><style>body[data-page=ithaca] .crate-header{position:static!important;top:auto!important;inset:auto!important;padding:0 0 28px!important;margin:0 auto!important;max-width:1150px;background:#f7f3e8e6;color:#233f4a}body[data-page=ithaca] .postcard-world{padding-top:120px!important}body[data-page=ithaca] .postcard-world .stage{top:auto!important;bottom:auto!important}.postcard-world .crate-header .k{color:#435c68!important}@media(max-width:700px){body[data-page=ithaca] .postcard-world{padding-top:110px!important}}</style></head>
+</style><style>body[data-page=ithaca] .crate-header{position:static!important;top:auto!important;inset:auto!important;padding:0 0 28px!important;margin:0 auto!important;max-width:1150px;background:#f7f3e8e6;color:#233f4a}body[data-page=ithaca] .postcard-world{padding-top:120px!important}body[data-page=ithaca] .postcard-world .stage{top:auto!important;bottom:auto!important}.postcard-world .crate-header .k{color:#435c68!important}@media(max-width:700px){body[data-page=ithaca] .postcard-world{padding-top:110px!important}}</style><style>
+.collection-details{max-width:700px;margin:50px auto 20px;padding:32px 24px;text-align:left;color:#233f4a;line-height:1.65}
+.collection-details h2{font:italic clamp(28px,5vw,40px)/1.2 Georgia,serif;margin:12px 0 20px}.collection-details p{margin:16px 0}.collection-label{font:12px/1.6 sans-serif;letter-spacing:.12em}.collection-buy,.collection-back{display:inline-block;color:#b95843;text-decoration:none;padding:12px 0}.collection-details details{margin-top:22px;border-top:1px solid #233f4a30;padding-top:18px}.collection-details summary{cursor:pointer}.collection-back{font-size:15px}.crate-header .buy{white-space:normal!important;text-align:right;max-width:260px}@media(max-width:700px){.collection-details{margin-top:24px;padding:20px 0}.crate-header .buy{font-size:14px;max-width:145px}}
+</style></head>
 <body data-page="ithaca">
 <nav class="universe-nav" aria-label="Main navigation"><a class="universe-brand" href="../index.html#map"><img class="brand-wordmark" src="../assets/brand/logo-wordmark.png" alt="Kita-Sora" width="400" height="80"></a><div class="universe-links" id="universe-links"><a href="../index.html#map">Map</a><a href="../ithaca.html" aria-current="page">Ithaca</a><a href="../shop/crochet.html">Harbor Loop</a><a href="../shop.html">Market</a><a href="../work.html">Workshop</a><a href="../about.html">About</a></div><a class="universe-subscribe" href="https://lynnfromkitasora.substack.com/subscribe?utm_source=website&amp;utm_medium=ithaca" target="_blank" rel="noopener noreferrer">Subscribe</a><button class="universe-menu" aria-expanded="false" aria-controls="universe-links" type="button">menu</button></nav>
 <main class="postcard-world">
 
 <header class="crate-header">
   <div><div class="k sans">Voyage Collection · Vol. I</div><h1>To <em>Ithaca</em></h1></div>
-  <a class="buy sans" href="https://ko-fi.com/s/bed45755ef" target="_blank" rel="noopener noreferrer">Postcards · from $6</a>
+  <a class="buy sans" href="https://ko-fi.com/s/bed45755ef" target="_blank" rel="noopener noreferrer">Full set · $30 / single · $6</a>
 </header>
-<main class="stage" aria-label="To Ithaca postcard crate"><div class="crate" id="crate"></div></main>
+<section class="stage" aria-label="To Ithaca postcard crate"><div class="crate" id="crate"></div></section>
 <div class="caption" id="caption" aria-live="polite" aria-atomic="true"><div class="n" id="cn"></div><h3 id="ct"></h3><p id="cp"></p></div>
 <div class="dots sans" id="dots"></div>
 <div class="hint sans">scroll · drag · tap to pull out</div>
 <div class="close" inert><button class="sans" id="closeBtn">← put it back</button></div>
 
+<section class="collection-details" aria-labelledby="collection-title">
+ <p class="collection-label">SIX MOMENTS FROM YAKUMO, HOKKAIDO</p>
+ <h2 id="collection-title">Bring the whole journey home.</h2>
+ <p>Six photographs, six postcards — from leaving things behind to slowly becoming.</p>
+ <p><strong>The full set of six · $30</strong><br>Or choose an individual postcard · $6</p>
+ <p>Each order is packed with a Kita-Sora card, an envelope and a seal sticker.</p>
+ <a class="collection-buy" href="https://ko-fi.com/s/bed45755ef" target="_blank" rel="noopener noreferrer">Choose your postcards on Ko-fi →</a>
+ <details><summary>Shipping &amp; delivery</summary><p>Ships from China within 3–5 business days, by registered or tracked international mail. International delivery typically takes 2–4 weeks, depending on the destination and customs. Check shipping availability and charges on Ko-fi before ordering. Any import duties or taxes are the buyer’s responsibility.</p></details>
+ <a class="collection-back" href="../shop.html">← back to the Market</a>
+</section>
 </main>
 <script>
 const cards=[
