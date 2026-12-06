@@ -19,6 +19,7 @@ for(const [i,c]of cups.entries()){
 }
 let returnFocus;
 document.addEventListener('click',e=>{const button=e.target.closest('[data-cup]');if(!button)return;const c=cups.find(x=>x.id===button.dataset.cup);if(!c)return;returnFocus=button;
+ document.querySelector('#dialog-cup-art').src=`${c.id}.webp`;
  document.querySelector('#dialog-image').src=c.photo;document.querySelector('#dialog-image').alt=`Lighthouse Notes: ${c.note}`;
  document.querySelector('#dialog-kind').textContent=c.drink;document.querySelector('#dialog-title').textContent=c.name;document.querySelector('#dialog-reminder').textContent=c.note||c.hint;
  const link=document.querySelector('#dialog-link');link.hidden=false;link.href=c.url;link.textContent=`${c.platform==='Pinterest'?'see this cup on Pinterest':'read the note on Substack'} ↗`;
