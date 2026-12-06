@@ -114,7 +114,7 @@ const requestedPostcard=Number(new URLSearchParams(location.search).get('postcar
 let active=Number.isInteger(requestedPostcard)&&requestedPostcard>=1&&requestedPostcard<=cards.length?requestedPostcard-1:(innerWidth>700?2:0),pulled=false;
 const els=cards.map((c,i)=>{
  const el=document.createElement('div');el.className='card';el.tabIndex=i===0?0:-1;el.setAttribute('role','button');el.setAttribute('aria-label',c[0]+' '+c[1]);
- el.innerHTML=`<div class="face"><img src="../assets/ithaca-crate/${c[3]}.jpg.webp" alt="Postcard ${c[0]}: ${c[1]}" decoding="async" loading="${i===active?'eager':'lazy'}" fetchpriority="${i===active?'high':'auto'}"></div><div class="face back"><img src="../assets/ithaca-crate/postcard-back.jpg.webp" alt="" decoding="async" loading="lazy"><div class="txt"><div class="n">${c[0]}</div><h2>${c[1]}</h2><p>${c[2]}</p><a class="postcard-buy" href="https://ko-fi.com/s/bed45755ef" target="_blank" rel="noopener noreferrer">carry this one home →</a></div></div>`;
+ el.innerHTML=`<div class="face"><img src="../assets/ithaca-crate/${c[3]}.jpg.webp" alt="Postcard ${c[0]}: ${c[1]}" decoding="async" loading="${i===active?'eager':'lazy'}" fetchpriority="${i===active?'high':'auto'}"></div><div class="face back"><img src="../assets/ithaca-crate/postcard-back.jpg.webp" alt="Original Kita-Sora postcard back: pale blue stationery with illustrated details and address lines" decoding="async" loading="lazy"></div>`;
  el.addEventListener('click',e=>{if(e.target.closest('a'))return; if(i!==active){go(i);}else{togglePull();}});
  crate.appendChild(el);
  const d=document.createElement('button');d.textContent=c[0];d.setAttribute('aria-label','View postcard '+c[0]+': '+c[1]);d.onclick=()=>go(i);dots.appendChild(d);
@@ -126,7 +126,7 @@ function layout(){
  els.forEach((el,i)=>{
   const o=i-active;let t;
   if(pulled&&o===0){
-   t=`translate3d(0,${-innerHeight*.06}px,${innerWidth<700?120:260}px) rotateY(180deg) scale(${innerWidth<700?1.02:1.22})`;
+   t=`translate3d(0,0,140px) rotateY(180deg)`;
    el.style.zIndex=50;el.style.filter='none';
   }else if(o===0){
    t=`translate3d(0,${pulled?60:0}px,140px) rotateY(0deg)`;el.style.zIndex=40;el.style.filter='none';
@@ -144,7 +144,7 @@ function layout(){
  document.querySelector('.close').inert=!pulled;
 }
 function go(i){active=Math.max(0,Math.min(cards.length-1,i));pulled=false;layout()}
-function togglePull(){pulled=!pulled;layout();if(pulled)document.getElementById('closeBtn').focus();else els[active].focus()}
+function togglePull(){pulled=!pulled;layout();if(pulled)document.getElementById('closeBtn').focus({preventScroll:true});else els[active].focus()}
 document.getElementById('closeBtn').onclick=()=>{pulled=false;layout();els[active].focus()};
 let lock=0;
 const stage=document.querySelector('.stage');
@@ -160,9 +160,9 @@ stage.addEventListener('wheel', e => {
  go(active + (distance > 0 ? 1 : -1));
 },{passive:false});
 addEventListener('keydown',e=>{
- if(e.key==='Escape'&&pulled){e.preventDefault();pulled=false;layout();els[active].focus();return;}
+ if(e.key==='Escape'&&pulled){e.preventDefault();pulled=false;layout();els[active].focus({preventScroll:true});return;}
  if(!e.target.closest('.stage,.dots'))return;
- if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();go(active+(e.key==='ArrowRight'?1:-1));els[active].focus();}
+ if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();go(active+(e.key==='ArrowRight'?1:-1));els[active].focus({preventScroll:true});}
  if((e.key==='Enter'||e.key===' ')&&e.target.classList.contains('card')){e.preventDefault();togglePull();}
 });
 let sx=null,dragged=false;

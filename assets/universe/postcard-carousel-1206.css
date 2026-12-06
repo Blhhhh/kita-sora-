@@ -25,3 +25,10 @@ body[data-page=ithaca] .postcard-world .caption{display:block!important;text-ali
 body[data-page=ithaca] .postcard-world .dots{display:flex!important}
 body[data-page=ithaca] .postcard-world{height:auto;min-height:100svh;overflow:visible}
 body[data-page=ithaca] .collection-details{background:#faf7efed;padding:28px 24px}
+
+/* The reverse is Lynn's original printed artwork, shown without overlays. */
+body[data-page=ithaca] .back>img{display:block;opacity:1;object-fit:contain}
+body[data-page=ithaca].pulled .caption{opacity:1}
+body[data-page=ithaca] .postcard-world .close{position:relative;inset:auto;transform:none;text-align:center;display:none;margin:18px auto}
+body[data-page=ithaca].pulled .postcard-world .close{display:block}
+body[data-page=ithaca] .close button{border:0;background:none;padding:10px;color:#b95843;font-size:18px;letter-spacing:0;text-transform:none}
