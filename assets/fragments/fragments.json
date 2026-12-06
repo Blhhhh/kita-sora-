@@ -3,9 +3,11 @@
   "issues": [
     {
       "id": "01",
-      "title": "Issue 01 · Seoul · Winter 2026",
-      "cover": "assets/fragments/issue-01-cover.webp",
-      "capacity": 12
+      "title": "Issue 01 · Seoul · November 2026",
+      "cover": "fragments/seoul/cover.jpg",
+      "capacity": 12,
+      "reader": "fragments/seoul/",
+      "page_count": 12
     }
   ],
   "pages": [
