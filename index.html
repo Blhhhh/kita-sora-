@@ -260,15 +260,6 @@
     border: 1.8px solid var(--ink); margin-bottom: 16px;
   }
 
-  /* Zine Page */
-  .zine-grid {
-    display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px;
-  }
-  .zine-grid img {
-    width: 100%; height: clamp(128px,20vh,205px); object-fit: cover; display: block;
-    border: 1.8px solid var(--ink);
-  }
-
   .invitation {margin-top:12px;font-size:14px}
   .invitation + .btn-row,.services ~ .btn-row {margin-top:10px}
   .letter {line-height:1.3}
@@ -364,6 +355,9 @@
     font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; cursor: pointer;
     font-weight: 500;
   }
+  .p-btn {white-space:nowrap}
+  .p-btn:disabled {cursor:default;opacity:.58}
+  @media(max-width:365px) {.player-btns {gap:3px} .player-body {padding:10px 6px} .p-btn {font-size:10px;padding-inline:2px}}
   .p-btn.play-active { background: var(--lime); font-weight: 700; }
   .p-btn:hover { background: var(--pink); }
 
@@ -447,12 +441,15 @@
   #noteText {font-size:21px;line-height:1.55;max-width:480px}
   .marquee-strip:hover .marquee-track {animation-play-state:paused}
   @media(min-width:861px) and (max-width:1399px) {
-    #main-browser {top:22px;max-width:calc(100vw - 200px);max-height:calc(100vh - 176px)}
+    #main-browser {top:22px;max-width:calc(100vw - 200px);max-height:calc(100vh - 156px)}
     #win-player {bottom:12px;right:20px;width:auto;flex-direction:row;align-items:stretch}
     #win-player .win-head {height:auto;border:0;cursor:default}
     .player-body {padding:6px}
     .p-btn {min-width:76px;height:32px}
-    .lcd {display:none}
+    .player-body {display:flex;align-items:center;gap:6px}
+    .lcd {display:grid;grid-template-columns:1fr auto;align-items:center;padding:1px 7px;margin:0;width:206px;font-size:10px;line-height:1.35}
+    .lcd small {grid-column:1/-1;font-size:9px}
+    .eq {margin:0}
   }
   @media(max-height:740px) {
     .win-content {padding:18px 24px}
@@ -469,7 +466,6 @@
     .specs dt {margin:0;letter-spacing:0;font-size:10px}
     .specs dd {font-size:13px}
     #view-zine .btn-row {margin-top:12px}
-    .zine-grid {margin-bottom:10px}
   }
   @media(max-width:1000px) {.task-right {display:none}}
   @media(max-width:860px),(max-height:590px) {
@@ -517,8 +513,6 @@
     .price {grid-column:2;text-align:left;margin-top:4px}
     .product-meta {gap:4px}
     .shop-row::after {grid-column:3;grid-row:1/3}
-    .zine-grid {gap:8px}
-    .zine-grid img {height:110px}
     .tray-pill {font-size:10px;padding:4px}
     #noteText {font-size:18px}
   }
@@ -534,6 +528,126 @@
     *,*::before,*::after {transition:none!important;animation:none!important}
     .desk-icon:hover,.retro-btn:hover {transform:none}
   }
+  /* Yakumo film archive and Harbor Loop */
+  .port-layout {display:grid;grid-template-columns:1.45fr 1fr;gap:24px;align-items:center}
+  #hands {scroll-margin-top:16px}
+  .port-intro {grid-area:1/2}
+  .gallery {grid-area:1/1;min-width:0}
+  .gallery img {width:100%;display:block}
+  .gallery button:not(.nav-mini) {border:0;background:none;cursor:pointer;display:block}
+  #frame {width:100%}
+  #landscape {aspect-ratio:4/3;object-fit:contain;background:#201e22}
+  .frame-tools {display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .frame-tools {margin:9px 0;font:500 12px 'IBM Plex Mono',monospace}
+  .frame-tools button {min-width:38px;min-height:30px}
+  #filmstrip {display:flex;gap:5px;overflow-x:auto;position:relative}
+  #filmstrip button {flex:1 0 30px;min-width:0;padding-bottom:4px;border-bottom:3px solid transparent}
+  #filmstrip button[aria-pressed=true] {border-color:#6c2bd9}
+  #filmstrip button:focus-visible {outline-offset:-3px}
+  #filmstrip img {aspect-ratio:4/3;object-fit:cover}
+  .port-intro p+p,#view-harbor p+p {margin-top:10px}
+  .port-intro button,#view-harbor .story-link,#view-home .btn-row .story-link {font:500 13px 'DM Sans',sans-serif}
+  .port-intro button,#view-harbor a.story-link {margin-top:14px}
+  .seam {margin:24px 0 18px;border-top:1px dashed #998777}
+  #view-home .btn-row {align-items:center}
+  .start-menu {max-height:85vh;overflow:auto}
+  .loop-head {display:flex;align-items:center;gap:11px;color:#63372b}
+  .loop-head h2 {font-size:29px;letter-spacing:-1px;margin:0}
+  .loop-head small {font:500 12px 'IBM Plex Mono',monospace}
+  .loop-intro,.worktable {display:grid;grid-template-columns:minmax(0,1fr) 26%;gap:26px;align-items:center}
+  .loop-head {margin-bottom:14px}
+  .loop-head small {display:block;margin-top:4px}
+  #view-harbor h3:not(#toy-title) {border-top:1px dashed #ae9076;padding-top:16px;margin:22px 0 8px;color:#713c2d;font-size:20px}
+  #view-harbor h3#crew {clear:both;margin-top:12px;padding-top:10px;margin-bottom:4px}
+  .loop-intro .window-shot {max-width:150px;justify-self:center}
+  .loop-intro {grid-template-columns:minmax(0,1fr) 21%;gap:16px}
+  #view-harbor .parcel {background:#f7efdf;padding:18px;margin-top:22px}
+  #view-harbor .parcel h3:not(#toy-title) {margin-top:0;border:0;padding:0}
+  .parcel small {display:block;margin-top:16px;color:#63372b;font:500 12px/1.6 'IBM Plex Mono',monospace}
+  #view-harbor .parcel a {white-space:normal;line-height:1.5;max-width:100%}
+  .loop-mark {flex:none;width:60px;height:60px;position:relative}
+  .loop-mark img {display:block;width:100%;height:100%;object-fit:contain}
+  .loop-mark:has(img[src$="harbor-loop-mark-crop.png.webp"]) {overflow:hidden;border-radius:50%;background:#fff1cd}
+  .loop-mark img[src$="harbor-loop-mark-crop.png.webp"] {transform:translate(-2%,-5%) scale(1.45)}
+  .loop-mark:has(img[src$="harbor-loop-mark-crop.png.webp"])::after {content:"HL";position:absolute;bottom:4%;inset-inline:0;text-align:center;font:600 10px 'IBM Plex Mono',monospace;letter-spacing:2px}
+  .friends {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:15px 0}
+  .tag-toy {
+    --ink:#3B2316;
+    position:relative;cursor:pointer;color:var(--ink);border:1px solid var(--ink);
+    padding:22px 0 13px;border-radius:26px 26px 14px 14px;
+    background:#fff9ed var(--paper) center/114px 114px repeat;
+    box-shadow:0 2px #dbc6ad,1px 4px 5px #5c39231c;
+  }
+  .tag-toy:before {
+    content:"";position:absolute;top:12px;left:50%;transform:translateX(-50%);
+    width:10px;height:10px;border-radius:50%;background:#fffcf4;border:1px solid #845d39;
+    box-shadow:inset 0 2px 2px #63351d55,0 0 0 2px #ecd5a4,0 0 0 3px #a77a4d;
+  }
+  .tag-toy:after {content:"";position:absolute;inset:5px;border:1px dashed #69412c91;border-radius:21px 21px 10px 10px;pointer-events:none}
+  .tag-toy img {display:block;width:100%;height:clamp(155px,23vh,235px);object-fit:contain;filter:url(#cream-edge) drop-shadow(1px 4px 3px #57311942);transform:scale(1.1)}
+  @media(hover:hover) {.tag-toy:hover img {transform:scale(1.12) translateY(-2px)}}
+  .tag-toy span {display:inline-block;font:600 13px/1.4 'IBM Plex Mono',monospace;letter-spacing:.05em;background:#fffbea;border:1px solid;border-radius:4px;padding:2px 10px;box-shadow:0 1px #75462288}
+  .tag-toy[aria-pressed=true] span {background:var(--ink);color:#fffbea;border-color:var(--ink)}
+  .tag-toy small {display:block;font:11px 'IBM Plex Mono',monospace;margin-top:4px}
+  .hands {display:grid;gap:16px;margin:10px 6px} .worktable .hands {width:min(100%,150px);justify-self:center}
+  @media(min-width:681px) {.small-window {display:none}}
+  .hands figure {position:relative;transform:rotate(-2deg);box-shadow:1px 3px 6px #4c2f1e33}
+  .hands figure:nth-child(2) {transform:rotate(1.6deg) translateY(4px)}
+  .hands figure:only-child {transform:rotate(-1deg)}
+  .hands figure:after {
+    content:"";position:absolute;top:-5px;left:5%;width:36%;height:8%;transform:rotate(-12deg);
+    background:repeating-linear-gradient(90deg,#fff5dc44 0 2px,transparent 2px 5px),#e8cc8ecc;
+    box-shadow:0 1px 2px #49361d26;
+  }
+  .hands figure:nth-child(2):after {left:33%;transform:rotate(-4deg);background-color:#e4ad9dcc}
+  .hands figure:only-child:after {left:59%;transform:rotate(14deg);background-color:#afc9bccc}
+  .hands img {display:block;width:100%;aspect-ratio:3/4;object-fit:cover}
+  #toy-title {margin:0 0 5px;color:#743827}
+  #toy-detail {scroll-margin:12px}
+  #angles:not([hidden]) {display:flex;align-items:center;justify-content:center;gap:12px;margin-top:12px;background:#f4eee5}
+  #angles img {width:55%;max-width:225px;aspect-ratio:3/4;object-fit:cover}
+  #angles button {min-height:42px;min-width:40px}
+  #view-harbor .retro-btn {font-size:12px;margin-top:12px}
+  @media(min-width:861px) and (max-height:770px) {
+    .friends {margin:9px 0}
+    .loop-intro .window-shot {max-width:119px;margin:0}
+    .loop-intro .body-copy {font-size:14px;line-height:1.45}
+    .loop-head {margin-bottom:6px}
+    #view-harbor .loop-intro p+p {margin-top:5px}
+    #view-harbor h3#crew {margin-top:8px;padding-top:6px}
+    .tag-toy img {height:116px}
+    .tag-toy {padding-bottom:9px}
+    .loop-mark {width:52px;height:52px;font-size:9px}
+    #view-harbor .retro-btn {margin-top:7px}
+  }
+  @media(max-width:680px) {
+    .port-layout {display:flex;flex-direction:column;align-items:stretch;gap:14px}
+    .port-intro button {margin-top:9px}
+    .frame-tools button {min-height:38px;min-width:44px}
+    .friends {gap:6px}
+    .loop-intro,.worktable {display:block}
+    .loop-intro .hands {display:none}
+    .loop-head {margin-bottom:8px}
+    #view-harbor .loop-intro .body-copy {line-height:1.42}
+    .friends {margin:10px 0}
+    .worktable .hands {width:auto;grid-template-columns:repeat(3,1fr);margin:20px 5px;gap:8px}
+    #view-harbor .parcel {padding:12px}
+    #view-harbor h3:not(#toy-title) {font-size:18px}
+    .tag-toy {background-size:94px 94px}
+    .tag-toy {padding:19px 0 9px;border-radius:15px 15px 9px 9px}
+    .tag-toy:before {width:7px;height:7px;top:9px}
+    .tag-toy:after {inset:3px;border-radius:12px 12px 6px 6px}
+    .tag-toy img {height:min(29vw,160px)}
+    .tag-toy span {font-size:clamp(8px,2.6vw,12px);letter-spacing:0;padding:2px 3px}
+    .hands figure:after {top:-2px}
+    .tag-toy small {font-size:10px}
+    .loop-head {gap:7px;position:relative}
+    .loop-head h2 {font-size:22px}
+    .loop-head small {font:11px 'DM Sans',sans-serif}
+    .loop-mark {width:43px;height:43px;font-size:8px;padding-bottom:1px}
+    #view-harbor .retro-btn {font:700 13px "DM Sans",sans-serif;text-align:center;text-wrap:balance;padding-inline:6px}
+  }
+  @media(max-width:365px) {.loop-head {flex-wrap:wrap}.loop-head div {flex:1}}
 </style>
 </head>
 <body>
@@ -546,8 +660,9 @@
       <span>Kita-Sora OS</span>
     </button>
     <button class="menu-btn" data-nav="letters" onclick="goPage('letters')">Letters</button>
-    <button class="menu-btn" data-nav="zine" onclick="goPage('zine')">Zine</button>
+    <button class="menu-btn" data-nav="zine" onclick="goPage('zine')">Yakumo</button>
     <button class="menu-btn" data-nav="shop" onclick="goPage('shop')">Shop</button>
+    <button class="menu-btn" data-nav="harbor" onclick="goPage('harbor')">Harbor</button>
     <button class="menu-btn" data-nav="about" onclick="goPage('about')">About</button>
   </div>
   <div class="menu-right">
@@ -569,9 +684,9 @@
     </button>
     <button class="desk-icon" data-nav="zine" onclick="goPage('zine')">
       <div class="sticker-wrap">
-        <img class="diecut" src="assets/os2000/icon-yakumo-bear.webp" alt="Yakumo Zine" />
+        <img class="diecut" src="assets/os2000/icon-yakumo-bear.webp" alt="Yakumo Port" />
       </div>
-      <span class="long">Yakumo_40P.zine</span><span class="short">Zine</span>
+      <span class="long">Yakumo_Port.zine</span><span class="short">Yakumo</span>
     </button>
     <button class="desk-icon" data-nav="shop" onclick="goPage('shop')">
       <div class="sticker-wrap">
@@ -579,17 +694,17 @@
       </div>
       <span class="long">Paper_Shop.app</span><span class="short">Shop</span>
     </button>
+    <button class="desk-icon" data-nav="harbor" onclick="goPage('harbor')">
+      <div class="sticker-wrap">
+        <img class="diecut" src="assets/os2000/icon-yarn.webp" alt="Harbor Loop" />
+      </div>
+      <span class="long">Harbor_Loop.yarn</span><span class="short">Harbor</span>
+    </button>
     <button class="desk-icon" data-nav="about" onclick="goPage('about')">
       <div class="sticker-wrap">
         <img class="round-stamp" src="assets/os2000/studio-badge-round.webp" alt="About Lynn" />
       </div>
       <span class="long">About_Lynn.txt</span><span class="short">About</span>
-    </button>
-    <button class="desk-icon" data-nav="note" onclick="goPage('note')">
-      <div class="sticker-wrap">
-        <img class="diecut" src="assets/os2000/icon-yarn.webp" alt="Random Note" />
-      </div>
-      <span class="long">Random_Note.exe</span><span class="short">Note</span>
     </button>
   </div>
 
@@ -617,7 +732,8 @@
             <p class="body-copy">Kita-Sora (北空) means "northern sky" in Japanese. It began during my work-exchange days in Yakumo, a small town in Hokkaido, where I started shooting 35mm film, sewing books by hand and writing Sunday letters. <a class="story-link" href="?page=about" data-route="about">The story of Kita-Sora →</a></p>
             <div class="btn-row">
               <button class="retro-btn accent" onclick="goPage('letters')">Read Sunday Letters →</button>
-              <button class="retro-btn pink" onclick="goPage('zine')">Yakumo Zine</button>
+              <button class="retro-btn pink" onclick="goPage('zine')">Yakumo Port</button>
+              <a href="?page=note" class="story-link" data-route="note">✦ Random_Note.exe</a>
             </div>
           </div>
         </div>
@@ -652,10 +768,25 @@
       </section>
 
       <section class="page-view" id="view-zine">
-        <div class="zine-grid">
-          <img data-src="assets/os2000/yakumo-night.webp" alt="Red house on a winter night in Yakumo" />
-          <img data-src="assets/os2000/yakumo-coast.webp" alt="The coast of Yakumo, Hokkaido" />
+        <div class="port-layout">
+          <div class="port-intro">
+            <span class="label">35mm landscape archive</span>
+            <h2>Yakumo · North Sky</h2>
+            <p class="body-copy">Before Kita-Sora had a name, there was the sky over Yakumo. I photographed it above the station clock, over the winter roofs and down by the sea.</p>
+            <p class="body-copy">These are the frames I come back to when I think of the North Sky.</p>
+            <button class="work-jump story-link" data-jump="book">Open the hand-sewn zine ↓</button>
+          </div>
+          <figure class="gallery" aria-label="Yakumo landscape photographs">
+            <button id="frame" aria-label="Next photograph"><img id="landscape" alt=""></button>
+            <figcaption class="frame-tools">
+              <button class="nav-mini" id="previous" aria-label="Previous photograph">←</button>
+              <span id="caption" aria-live="polite"></span>
+              <button class="nav-mini" id="next" aria-label="Next photograph">→</button>
+            </figcaption>
+            <div id="filmstrip"></div>
+          </figure>
         </div>
+        <div class="seam" id="book" tabindex="-1"></div>
         <span class="label">Private Hand-Sewn Edition</span>
         <h2>Yakumo: Home Sweet Home · 40P Hand-Sewn Photo Zine</h2>
         <p class="body-copy">We spent a whole day building a snow hut just to eat hot pot inside it that night. When I needed a safety net, this little town caught me. I stitched these photographs together so I could hold a piece of it in my hands.</p>
@@ -686,6 +817,69 @@
         <div class="btn-row"><a class="retro-btn accent" href="https://ko-fi.com/lynnfromkitasora/shop" target="_blank" rel="noopener noreferrer">Visit the Ko-fi Shop ↗</a></div>
       </section>
 
+      <section class="page-view" id="view-harbor">
+        <div class="loop-intro">
+          <div>
+            <header class="loop-head">
+              <!-- Harbor Loop logo: replace just the image path. -->
+              <span class="loop-mark"><img data-src="assets/harbor-loop/harbor-loop-mark-crop.png.webp" alt=""></span>
+              <div><h2>Harbor Loop</h2><small>A little harbor you can carry · Handmade by my mom</small></div>
+            </header>
+          <p class="body-copy">My mom's love has always been quiet, woven into ordinary days. When I travel far from home, I bring one of her crocheted creatures along, clipped to my bag to see the world with me.</p>
+          <p class="body-copy">Every piece here is made by her hands: a little uneven, unmistakably warm, and stitched with the quiet reminder that you are never truly alone.</p>
+          </div>
+          <div class="hands window-shot"><figure><img loading="lazy" data-src="assets/crochet/work-window-companions.jpg.webp" alt="A quiet moment by a snowy window in Hokkaido"></figure></div>
+        </div>
+        <h3 id="crew">Series 01 · Pocket Crew</h3>
+          <p class="body-copy">Clip one to your tote, backpack or camera strap, and bring a little harbor along on your journey.</p>
+        <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+          <defs>
+            <filter id="cream-edge" x="-15%" y="-15%" width="130%" height="130%">
+              <feMorphology in="SourceAlpha" operator="dilate" radius="2.5" result="edge"/>
+              <feFlood flood-color="#fffbed"/>
+              <feComposite in2="edge" operator="in"/>
+              <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+            </filter>
+          </defs>
+        </svg>
+        <div class="friends">
+          <button class="tag-toy" style="--paper:url('assets/os2000/harbor/texture-polka-butter-cream.webp')" aria-pressed="true" aria-controls="toy-detail"><img data-src="assets/crochet/hokkaido-bear-cutout.png.webp" alt="Bear holding a salmon"><span>NO.01 · MUGI</span><small>Photos +</small></button>
+          <button class="tag-toy" style="--paper:url('assets/os2000/harbor/texture-polka-blush-cream.webp')" aria-pressed="false" aria-controls="toy-detail"><img data-src="assets/crochet/little-pig-cutout.png.webp" alt="Pig in a hood"><span>NO.02 · PIKU</span><small>Photos +</small></button>
+          <button class="tag-toy" style="--paper:url('assets/os2000/harbor/texture-polka-iceblue-cream.webp')" aria-pressed="false" aria-controls="toy-detail"><img data-src="assets/crochet/little-tiger-cutout.png.webp" alt="Striped tiger"><span>NO.03 · RAKU</span><small>Photos +</small></button>
+        </div>
+        <div id="toy-detail" aria-live="polite">
+          <h3 id="toy-title"></h3>
+          <p class="body-copy" id="toy-story"></p>
+          <div id="angles" hidden>
+            <button class="nav-mini" aria-label="Previous angle">←</button>
+            <img alt="">
+            <button class="nav-mini" aria-label="Next angle">→</button>
+          </div>
+        </div>
+        <h3>The harbor I come back to</h3>
+          <p class="body-copy">Sailing toward Ithaca can feel a lot like the Ship of Theseus. Plank by plank, city by city, we keep changing and growing into someone new.</p>
+          <p class="body-copy">When I'm away from home, I don't always think of my mom directly. Instead, she shows up in small details: a street corner she would love, a warm dish I wish she could try. When I went to Korea, I packed a funny little crocheted fish she made, just to bring a piece of her along and make the road feel a little less lonely.</p>
+          <p class="body-copy">That is what Harbor Loop means. One loop of yarn over my mom's crochet hook, and the quiet harbor I can always call back to. Wherever she is, I am home.</p>
+        <h3 id="hands">Behind the stitches: Mom's little studio</h3>
+        <div class="worktable">
+          <div>
+          <p class="body-copy">My mom is a person of fierce, joyful focus. She scrolls short videos, spots something irresistibly cute, and immediately teaches herself how to crochet it. Over the past year, she has made Miffy rabbits, Anpanman, little cats, The Little Prince, tiny hair clips, brooches, and even a knitted dress for a Barbie doll.</p>
+          <p class="body-copy">Most evenings, she sits on the bed crocheting while watching TV, with our grey-and-white cat curled up at her feet (and occasionally batting at the stray yarn balls). When her hands need a break halfway through a row, she puts the hook down to play Sudoku, her other great obsession.</p>
+          <p class="body-copy">Slowly, our family study turned into her own little studio, stacked with baskets of yarn and tools. In late 2025, I made her a bold promise: one day, I would share her handmade creatures with people around the world. She thought I was joking. Now, here we are.</p>
+          </div>
+          <div class="hands"><figure><img loading="lazy" data-src="assets/crochet/work-still-in-progress.jpg.webp" alt="Mom crocheting in a striped shirt"></figure><figure><img loading="lazy" data-src="assets/harbor-loop/process/IMG_5956.jpeg.webp" alt="A basket of Mom's crocheted companions"></figure><figure class="small-window"><img loading="lazy" data-src="assets/crochet/work-window-companions.jpg.webp" alt="A quiet moment by a snowy window in Hokkaido"></figure></div>
+        </div>
+        <h3 id="everyday">Series 02 · Everyday Little Things</h3>
+          <p class="body-copy">Soft handmade hair clips, tiny brooches, crochet cherries, daisies and drink sleeves: little companions for study desks, coffee runs and ordinary Tuesdays.</p>
+        <div class="parcel">
+          <h3>When you open the parcel</h3>
+          <p class="body-copy">You will notice right away that it wasn't made by a machine. A stitch might be slightly uneven, a curve a little raw, carrying the quiet warmth of someone sitting by a lamp with a ball of yarn and a sleeping cat nearby.</p>
+          <p class="body-copy">More than anything, I hope it reminds you that somewhere in the world, there are warm things and people quietly rooting for you. Someone is always ready to catch you. You are not alone.</p>
+          <small>Handmade in small batches by my mom · First drop coming soon</small>
+          <a class="retro-btn accent" href="https://lynnfromkitasora.substack.com/subscribe" target="_blank" rel="noopener noreferrer">Get first-drop updates via Sunday Letters ↗</a>
+        </div>
+      </section>
+
       <section class="page-view" id="view-about">
         <div class="about-top">
           <div>
@@ -700,8 +894,9 @@
           </div>
         </div>
         <div class="origin">
-          <p class="body-copy">The studio is also inspired by Ithaca, from Greek myth and C. P. Cavafy's poem Ithaka: a destination that exists to keep you on the journey. Life feels much the same, an ongoing voyage of exploring outward while settling inward, and learning how to make home anywhere.</p>
-          <p class="body-copy">Every postcard, film bookmark and hand-sewn zine here comes from 35mm photographs I took with my own hands during those days in Hokkaido.</p>
+          <p class="body-copy">In C. P. Cavafy's poem Ithaka, the island of Ithaca gives you a reason to set sail. I often imagine making that journey on the Ship of Theseus, replacing one plank at a time. If every plank changes, what makes it the same ship? I wonder the same thing about myself.</p>
+          <p class="body-copy">I find little answers in the things I keep doing. Looking up at the sky. Calling Mom. Sewing a book together by hand. Somewhere in that rhythm of exploring outward and settling inward, I'm learning how to make home anywhere.</p>
+          <p class="body-copy">My postcards, film bookmarks and hand-sewn zine began with <a class="story-link" href="?page=zine" data-route="zine">35mm photographs of Yakumo</a>. The little animals of <a class="story-link" href="?page=harbor" data-route="harbor">Harbor Loop</a> began in Mom's hands.</p>
         </div>
         <h3 id="work" tabindex="-1">Work with me</h3>
         <ul class="services">
@@ -743,14 +938,15 @@
       <div class="win-title">♪ KitaSora_Amp.exe</div>
     </div>
     <div class="player-body">
-      <audio id="bgAudio" loop preload="none" src="assets/audio/kita-sora/hokkaido-tide-2026-web.mp3"></audio>
-      <div class="lcd">
-        <small id="ampStatus">READY · CLICK ▶ TO LISTEN</small>
-        <span>01. hokkaido_tide_2026.mp3</span>
+      <audio id="bgAudio" loop preload="none"></audio>
+      <div class="lcd" role="status" aria-atomic="true">
+        <small id="ampStatus">READY · HOKKAIDO TIDE</small>
+        <span id="ampFile">01. hokkaido_tide_2026.mp3</span>
         <span class="eq" id="ampEq"><i></i><i></i><i></i></span>
       </div>
       <div class="player-btns">
         <button class="p-btn play-active" id="playBtn" onclick="toggleAudio()">▶ Play</button>
+        <button class="p-btn" id="ampNext" aria-label="Next sound postcard">Next ›</button>
         <button class="p-btn" onclick="goPage('note')">✦ Note</button>
         <button class="p-btn" onclick="toggleWall()">❄ Sky</button>
       </div>
@@ -764,8 +960,10 @@
   <div class="sm-head">KITA-SORA OS · 2027 EDITION</div>
   <button class="sm-item" onclick="goPage('home')"><span>✦ Welcome Home</span><span>→</span></button>
   <button class="sm-item" onclick="goPage('letters')"><span>📮 Sunday Letters</span><span>→</span></button>
-  <button class="sm-item" onclick="goPage('zine')"><span>🐻 Yakumo 40P Zine</span><span>→</span></button>
+  <button class="sm-item" onclick="goPage('zine')"><span>🐻 Yakumo Port &amp; Zine</span><span>→</span></button>
   <button class="sm-item" onclick="goPage('shop')"><span>📎 Paper Shop</span><span>→</span></button>
+  <button class="sm-item" onclick="goPage('harbor')"><span>🧶 Harbor Loop</span><span>→</span></button>
+  <button class="sm-item" onclick="goPage('note')"><span>✦ Random_Note.exe</span><span>→</span></button>
   <button class="sm-item" onclick="goPage('about')"><span>🏠 About &amp; All Links</span><span>→</span></button>
   <a class="sm-item" href="https://lynnfromkitasora.substack.com/subscribe" target="_blank" rel="noopener noreferrer"><span>💌 Subscribe Free</span><span>↗</span></a>
 </div>
@@ -778,6 +976,7 @@
     <button class="task-tab" data-nav="letters" onclick="goPage('letters')">Letters.mail</button>
     <button class="task-tab" data-nav="zine" onclick="goPage('zine')">Yakumo.zine</button>
     <button class="task-tab" data-nav="shop" onclick="goPage('shop')">Shop.app</button>
+    <button class="task-tab" data-nav="harbor" onclick="goPage('harbor')">Harbor.yarn</button>
     <button class="task-tab" data-nav="about" onclick="goPage('about')">About.txt</button>
   </div>
   <div class="task-right">
@@ -829,9 +1028,98 @@
     });
   });
 
+  // Add one [image path, caption, alt text] row per frame and a thumb- copy in os2000/port.
+  const yakumoFrames = [
+    ['yakumo/red-roof.jpg.webp', 'Red roof', 'Snow falling on a red roof beneath wooded hills'],
+    ['os2000/yakumo-clock.webp', 'Snowfall', 'A clock above the snow in Yakumo'],
+    ['yakumo/canonical/yakumo-house-winter-IMG_1173.jpeg.webp', 'Winter house', 'A solitary house in a field of snow'],
+    ['os2000/yakumo-coast.webp', 'At the shore', 'Late sun along the wintry shore'],
+    ['yakumo/station-clock.jpg.webp', 'Station clock', 'A snow-covered car below the clock'],
+    ['yakumo/blue-hour.jpg.webp', 'Blue hour', 'A pool of warm light on the snow'],
+    ['os2000/yakumo-night.webp', 'Nightfall', 'A snowstorm beneath a streetlight']
+  ];
+  const strip=document.getElementById('filmstrip');
+  let currentFrame=0;
+  function showFrame(index){
+    const count=yakumoFrames.length;
+    currentFrame=(index+count)%count;
+    const [path,title,alt]=yakumoFrames[currentFrame];
+    const img=document.getElementById('landscape');
+    img.alt=alt;
+    img.src='assets/'+path;
+    document.getElementById('caption').textContent=String(currentFrame+1).padStart(2,'0')+' / '+String(count).padStart(2,'0')+' · '+title;
+    Array.from(strip.children).forEach((button,i)=>button.setAttribute('aria-pressed',String(i===currentFrame)));
+    const selected=strip.children[currentFrame];
+    strip.scrollLeft=selected.offsetLeft+(selected.offsetWidth-strip.clientWidth)/2;
+  }
+  function openGallery(){
+    if(strip.children.length)return;
+    yakumoFrames.forEach(([path,title],i)=>{
+      const button=document.createElement('button'), thumb=new Image();
+      button.setAttribute('aria-label',title);
+      thumb.alt='';
+      thumb.onerror=()=>{thumb.onerror=null;thumb.src='assets/'+path};
+      thumb.src='assets/os2000/port/thumb-'+path.split('/').pop();
+      button.append(thumb);
+      button.onclick=()=>showFrame(i);
+      strip.append(button);
+    });
+    document.getElementById('frame').onclick=document.getElementById('next').onclick=()=>showFrame(currentFrame+1);
+    document.getElementById('previous').onclick=()=>showFrame(currentFrame-1);
+    document.querySelector('.gallery').onkeydown=e=>{
+      if(!['ArrowLeft','ArrowRight'].includes(e.key))return;
+      e.preventDefault();
+      showFrame(currentFrame+(e.key==='ArrowLeft'?-1:1));
+      if(strip.contains(e.target))strip.children[currentFrame].focus({preventScroll:true});
+    };
+    showFrame(0);
+  }
+  document.querySelectorAll('[data-jump]').forEach(button=>button.onclick=()=>{
+    const target=document.getElementById(button.dataset.jump);
+    target.focus({preventScroll:true});
+    target.scrollIntoView({block:'start'});
+  });
+
+  const companions = [
+    {title:'Mugi · The Keeper of Little Routines', file:'hokkaido-bear', angles:['on-bag','side','back'],
+     story:"A brown Hokkaido bear holding his favorite salmon. Mugi likes his days to have a gentle rhythm, and believes ordinary things become special when you return to them often enough."},
+    {title:'Piku · The Little Collector', file:'little-pig', angles:['side-left','side-right','back'],
+     story:"A pink pig in a warm hood with a talent for spotting treasures nobody else notices: buttons, ribbons, tiny flowers, and a very good pebble."},
+    {title:'Raku · The Little Pathfinder', file:'little-tiger', angles:['side-left','side-right','back'],
+     story:"A bright little tiger with sharp senses who notices a shift in the wind before anyone else. Brave, curious, and always ready for a small adventure close to home."}
+  ];
+  const tags = [...document.querySelectorAll('.tag-toy')];
+  const angles = document.getElementById('angles');
+  let selectedToy = 0, angle = 0;
+  function showAngle(step) {
+    const toy = companions[selectedToy];
+    angle = (angle + step + toy.angles.length) % toy.angles.length;
+    const view = toy.angles[angle], photo = angles.querySelector('img');
+    photo.alt = toy.title.split(' · ')[0] + ', ' + view.replaceAll('-', ' ');
+    photo.src = 'assets/crochet/upright-1127/' + toy.file + '-' + view + '.jpg-1201.webp';
+  }
+  function meetToy(index, open) {
+    selectedToy = index;
+    tags.forEach((tag,i)=>{
+      tag.setAttribute('aria-pressed', i===index);
+      tag.querySelector('small').textContent = open && i===index ? 'Close ×' : 'Photos +';
+    });
+    document.getElementById('toy-title').textContent = companions[index].title;
+    document.getElementById('toy-story').textContent = companions[index].story;
+    angles.hidden = !open;
+    if(open) {
+      angle = 0;
+      showAngle(0);
+      document.getElementById('toy-detail').scrollIntoView({block:'nearest'});
+    }
+  }
+  tags.forEach((tag,i)=>tag.onclick=()=>meetToy(i,angles.hidden || i!==selectedToy));
+  angles.querySelectorAll('button').forEach((btn,i)=>btn.onclick=()=>showAngle(i ? 1 : -1));
+  meetToy(0,false);
+
   const titles = {
     home:'✦ Welcome_to_Kita-Sora.html', letters:'Sunday_Letters.mail',
-    zine:'Yakumo_40P.zine', shop:'Paper_Shop.app', about:'About_Lynn.txt', note:'Random_Note.exe'
+    zine:'Yakumo_Port.zine', shop:'Paper_Shop.app', harbor:'Harbor_Loop.yarn', about:'About_Lynn.txt', note:'Random_Note.exe'
   };
   const notes = [
     "I know I'm settling in when I stop taking pictures of the walk home.",
@@ -930,6 +1218,7 @@
       if(active) el.setAttribute('aria-current','page');
       else el.removeAttribute('aria-current');
     });
+    if(name==='zine') openGallery();
     if(name==='note') nextNote();
     content.scrollTop=0;
     if(!initial) {content.focus({preventScroll:true});window.scrollTo(0,0);}
@@ -940,28 +1229,55 @@
   }
   window.addEventListener('popstate',()=>readRoute());
   if('scrollRestoration' in history) history.scrollRestoration='manual';
+  const postcards = [
+    {name:'Hokkaido Tide', file:'hokkaido_tide_2026.mp3', source:'hokkaido-tide-2026-web.mp3'},
+    {name:'Yakumo Snow Steps', file:'walking_in_snow.mp3'},
+    {name:'Takoyaki Night', file:'takoyaki_night.mp3'},
+    {name:"Hachi's Music Box", file:'hachi_music_box.mp3'}
+  ];
+  const sound = document.getElementById('bgAudio');
+  const playKey = document.getElementById('playBtn');
+  let currentSound = 0, playRequest = 0;
+  function showSound(state) {
+    const song = postcards[currentSound];
+    document.getElementById('ampFile').textContent = String(currentSound+1).padStart(2,'0')+'. '+song.file;
+    document.getElementById('ampStatus').textContent = state+' · '+song.name.toUpperCase();
+    document.getElementById('ampEq').classList.toggle('playing',state==='PLAYING');
+    playKey.textContent = sound.paused ? '▶ Play' : 'Ⅱ Pause';
+  }
+  function startSound() {
+    const song = postcards[currentSound];
+    const id = ++playRequest;
+    if (!sound.hasAttribute('src') || sound.error) sound.src='assets/audio/kita-sora/'+(song.source || song.file);
+    sound.volume=0.55;
+    sound.play().catch(()=>{
+      if(id===playRequest) showSound('RETRY');
+    });
+    showSound('LOADING');
+  }
   function toggleAudio() {
-    const audio = document.getElementById('bgAudio');
-    const btn = document.getElementById('playBtn');
-    const status = document.getElementById('ampStatus');
-    const eq = document.getElementById('ampEq');
-    if (!audio) return;
-    if (audio.paused) {
-      audio.volume = 0.55;
-      audio.play().then(() => {
-        btn.textContent = '⏸ Pause';
-        status.textContent = 'NOW PLAYING · HOKKAIDO TIDE';
-        eq.classList.add('playing');
-      }).catch(() => {
-        status.textContent = 'TAP AGAIN TO PLAY';
-      });
-    } else {
-      audio.pause();
-      btn.textContent = '▶ Play';
-      status.textContent = 'PAUSED · HOKKAIDO TIDE';
-      eq.classList.remove('playing');
+    if(sound.paused) startSound();
+    else {
+      ++playRequest;
+      sound.pause();
+      showSound('PAUSED');
     }
   }
+  sound.onplaying=()=>{if(!sound.paused) showSound('PLAYING')};
+  sound.onwaiting=()=>{if(!sound.paused) showSound('LOADING')};
+  sound.onpause=()=>{if(sound.paused && sound.currentSrc && sound.hasAttribute('src') && !sound.error) showSound('PAUSED')};
+  sound.onerror=()=>{if(sound.error && sound.hasAttribute('src')) showSound('RETRY')};
+  document.getElementById('ampNext').onclick=()=>{
+    const resume = !sound.paused;
+    ++playRequest;
+    sound.pause();
+    sound.removeAttribute('src');
+    sound.load();
+    currentSound = (currentSound + 1) % postcards.length;
+    if(resume) startSound();
+    else showSound('READY');
+  };
+  showSound('READY');
 
   function toggleWall() {
     desktop.classList.toggle('coast');
