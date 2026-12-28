@@ -286,6 +286,11 @@
   .note-link {display:block;width:fit-content;margin:16px auto 0;padding:7px 0;font-size:14px;text-align:center;color:#633392;text-underline-offset:4px}
   .note-link:hover {color:var(--ink)}
 
+  .story-link {display:inline-block;color:#633392;text-underline-offset:3px;font-weight:500}
+  .work-jump {border:0;background:none;font:inherit;text-decoration:underline;cursor:pointer;padding:0}
+  .story-link:hover {color:var(--ink)}
+  .origin {margin:14px 0 18px;padding-bottom:16px;border-bottom:1px dashed #998777}
+  .origin p + p {margin-top:12px}
   /* About Page */
   .about-top {
     display: grid; grid-template-columns: 185px 1fr; gap: 24px; align-items: start;
@@ -609,7 +614,7 @@
           <div>
             <h1>Hi, I'm Lynn.</h1>
             <div class="hand-sub">make home anywhere</div>
-            <p class="body-copy">I started Kita-Sora to keep a little of Hokkaido with me. I take pictures on film, sew them into books and write Sunday letters about finding my feet in unfamiliar places.</p>
+            <p class="body-copy">Kita-Sora (北空) means "northern sky" in Japanese. It began during my work-exchange days in Yakumo, a small town in Hokkaido, where I started shooting 35mm film, sewing books by hand and writing Sunday letters. <a class="story-link" href="?page=about" data-route="about">The story of Kita-Sora →</a></p>
             <div class="btn-row">
               <button class="retro-btn accent" onclick="goPage('letters')">Read Sunday Letters →</button>
               <button class="retro-btn pink" onclick="goPage('zine')">Yakumo Zine</button>
@@ -665,7 +670,7 @@
 
       <section class="page-view" id="view-shop">
         <h2>Paper Shop</h2>
-        <p class="body-copy" id="shipping">Printed in small batches · ships worldwide in a stamped envelope.</p>
+        <p class="body-copy" id="shipping">Photographed on 35mm film during my work-exchange days in Yakumo, Hokkaido · printed in small batches and shipped worldwide in a stamped envelope.</p>
         <div id="shelf"></div>
         <template id="product">
           <a class="shop-row" target="_blank" rel="noopener noreferrer">
@@ -689,18 +694,24 @@
           </div>
           <div>
             <h2>A little about me</h2>
-            <p class="body-copy">I'm Lynn, the photographer, illustrator and letter writer behind Kita-Sora. Between Sichuan, Seoul and Hokkaido, I've kept coming back to one question. What makes a place start to feel like home?</p>
-            <h3>Work with me</h3>
-            <ul class="services">
-              <li>Editorial Illustration</li><li>35mm Photography</li>
-              <li>Visual Identity &amp; Zines</li><li>Brand Collaborations</li>
-            </ul>
-            <p class="body-copy">Tell me a little about your project and timing.</p>
-            <div class="btn-row">
-              <a class="retro-btn accent" id="email" href="mailto:kitasorastudio@gmail.com">kitasorastudio@gmail.com ↗</a>
-              <button class="retro-btn" aria-live="polite" onclick="copyFrom('email',this)">Copy email</button>
-            </div>
+            <p class="body-copy">I'm Lynn, the photographer, illustrator and letter writer behind Kita-Sora. <button class="story-link work-jump" onclick="document.getElementById('work').focus({preventScroll:true});document.getElementById('work').scrollIntoView({block:'start'})">Work with me ↓</button></p>
+            <h3>Why "Kita-Sora" · 北空</h3>
+            <p class="body-copy">Kita-Sora comes from the Japanese words for "North Sky." It grew out of a work-exchange season in Yakumo, a quiet coastal town in Hokkaido. That northern sky is both a real place I keep returning to and an inner anchor, reminding me that I always have somewhere to set out for.</p>
           </div>
+        </div>
+        <div class="origin">
+          <p class="body-copy">The studio is also inspired by Ithaca, from Greek myth and C. P. Cavafy's poem Ithaka: a destination that exists to keep you on the journey. Life feels much the same, an ongoing voyage of exploring outward while settling inward, and learning how to make home anywhere.</p>
+          <p class="body-copy">Every postcard, film bookmark and hand-sewn zine here comes from 35mm photographs I took with my own hands during those days in Hokkaido.</p>
+        </div>
+        <h3 id="work" tabindex="-1">Work with me</h3>
+        <ul class="services">
+          <li>Editorial Illustration</li><li>35mm Photography</li>
+          <li>Visual Identity &amp; Zines</li><li>Brand Collaborations</li>
+        </ul>
+        <p class="body-copy">Tell me a little about your project and timing.</p>
+        <div class="btn-row">
+          <a class="retro-btn accent" id="email" href="mailto:kitasorastudio@gmail.com">kitasorastudio@gmail.com ↗</a>
+          <button class="retro-btn" aria-live="polite" onclick="copyFrom('email',this)">Copy email</button>
         </div>
         <h3>Let's keep in touch</h3>
         <div class="link-grid">
