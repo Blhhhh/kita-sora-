@@ -269,14 +269,22 @@
     border: 1.8px solid var(--ink);
   }
 
-  /* Shop Page */
-  .shop-row {
-    display: flex; justify-content: space-between; align-items: center;
-    padding: 13px 0; border-bottom: 1px dashed rgba(36,20,14,0.28);
-    font-size: 14.5px;
-  }
-  .shop-row strong { font-weight: 500; }
-  .shop-row span { font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: var(--muted); }
+  .invitation {margin-top:12px;font-size:14px}
+  .invitation + .btn-row,.services ~ .btn-row {margin-top:10px}
+  .letter {line-height:1.3}
+  .services,.product-meta {display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+  .services {list-style:none;margin:9px 0}
+  .services li,.stock {font:500 11px/1.4 'IBM Plex Mono',monospace;border:1px solid #877066;border-radius:16px;padding:3px 9px;background:#f3eee5}
+  .services li:nth-child(2),.services li:nth-child(3) {background:#dfedf3}
+  .stock {font-size:10px;background:#e3f4c9;padding:1px 7px;color:#31451f;border-color:#667848}
+  .shop-row {font-size:15px}
+  .product-info {flex:1;min-width:0}
+  .product-meta {margin-bottom:5px;gap:8px}
+  .product-meta small,.price {font:500 12px 'IBM Plex Mono',monospace}
+  .product-meta small {letter-spacing:1px;color:var(--muted);font-size:10px}
+  .detail {font-size:13px;color:var(--muted);margin-top:3px}
+  .note-link {display:block;width:fit-content;margin:16px auto 0;padding:7px 0;font-size:14px;text-align:center;color:#633392;text-underline-offset:4px}
+  .note-link:hover {color:var(--ink)}
 
   /* About Page */
   .about-top {
@@ -427,9 +435,9 @@
   .letter {justify-content:space-between;font-weight:500;font-size:15px}
   .letter::after,.shop-row::after {content:"↗";font-size:18px}
   .letter:hover,.shop-row:hover {background:#f9f3fb}
-  .shop-row strong {flex:1;font-weight:700}
+  .shop-row strong {font-weight:700}
   .shop-row img {width:106px;height:74px;object-fit:cover;border:1px solid}
-  .shop-row span {font-weight:500;text-align:right}
+  .price {text-align:right}
   .note-box {min-height:152px;display:grid;place-items:center}
   #noteText {font-size:21px;line-height:1.55;max-width:480px}
   .marquee-strip:hover .marquee-track {animation-play-state:paused}
@@ -448,6 +456,9 @@
   }
   @media(min-width:861px) and (max-height:740px) {
     .win-content {padding-block:14px}
+    .letter {padding-block:9px}
+    .invitation {margin-top:8px}
+    #view-about h3,.link-grid {margin-top:10px}
     .specs {gap:7px 15px;padding:10px 13px;margin-top:10px}
     .specs div {display:flex;align-items:baseline;gap:7px;flex-wrap:wrap}
     .specs dt {margin:0;letter-spacing:0;font-size:10px}
@@ -498,7 +509,8 @@
     .about-photo {width:100%;height:230px}
     .shop-row {display:grid;grid-template-columns:75px 1fr auto;gap:4px 10px}
     .shop-row img {width:75px;height:64px;grid-row:1/3}
-    .shop-row span {grid-column:2;text-align:left}
+    .price {grid-column:2;text-align:left;margin-top:4px}
+    .product-meta {gap:4px}
     .shop-row::after {grid-column:3;grid-row:1/3}
     .zine-grid {gap:8px}
     .zine-grid img {height:110px}
@@ -618,7 +630,7 @@
           <div>
             <img class="essay-thumb" data-src="assets/os2000/yakumo-coast.webp" width="1600" height="1061" alt="Winter light over the snow-covered coast of Yakumo, Hokkaido." />
             <h2>Sunday Letters</h2>
-            <p class="body-copy">A little mail from my desk, with film photographs, stories of starting over and notes on making things by hand.</p>
+            <p class="body-copy">Stories of starting over and making things by hand.</p>
           </div>
           <div>
             <a class="letter" href="https://lynnfromkitasora.substack.com/p/kita-sora-about-the-northern-sky" target="_blank" rel="noopener noreferrer"><span><small>Start Here</small>Kita-Sora · About the Northern Sky</span></a>
@@ -627,6 +639,7 @@
             <a class="letter" href="https://lynnfromkitasora.substack.com/p/how-i-turn-a-vague-want-into-something" target="_blank" rel="noopener noreferrer"><span><small>Creative Practice</small>How I Turn a Vague Want Into Something Real</span></a>
           </div>
         </div>
+        <p class="body-copy invitation">A Sunday letter in your inbox, with 35mm film frames and notes on making home anywhere.</p>
         <div class="btn-row">
           <a class="retro-btn accent" href="https://lynnfromkitasora.substack.com/subscribe" target="_blank" rel="noopener noreferrer">Subscribe on Substack ↗</a>
           <a class="retro-btn" href="https://lynnfromkitasora.substack.com/archive" target="_blank" rel="noopener noreferrer">Full Archive ↗</a>
@@ -645,15 +658,26 @@
           <div><dt>Format</dt><dd>B6</dd></div><div><dt>Pages</dt><dd>40</dd></div><div><dt>Binding</dt><dd>Hand-sewn</dd></div>
           <div><dt>Photography</dt><dd>35mm film</dd></div><div><dt>Languages</dt><dd>EN / JP</dd></div><div><dt>Location</dt><dd>Yakumo, Hokkaido</dd></div>
         </dl>
-        <div class="btn-row"><a class="retro-btn pink" href="https://lynnfromkitasora.substack.com/p/yakumo-from-utopia-to-an-anchor" target="_blank" rel="noopener noreferrer">Read the Yakumo letter ↗</a></div>
+        <div class="btn-row"><a class="retro-btn pink" href="https://lynnfromkitasora.substack.com/p/yakumo-from-utopia-to-an-anchor" target="_blank" rel="noopener noreferrer">Read the Yakumo letter ↗</a>
+          <a class="retro-btn" href="?page=shop" data-route="shop">Browse postcards &amp; bookmarks →</a>
+        </div>
       </section>
 
       <section class="page-view" id="view-shop">
         <h2>Paper Shop</h2>
-        <p class="body-copy">A little of the north for your mailbox, your book or your screen.</p>
-        <a class="shop-row" href="https://ko-fi.com/s/bed45755ef" target="_blank" rel="noopener noreferrer"><img data-src="assets/os2000/unboxing-postcard.webp" alt=""><strong>to Ithaca · Art Postcard</strong><span>$6 each / $30 set</span></a>
-        <a class="shop-row" href="https://ko-fi.com/s/f57e0dce88" target="_blank" rel="noopener noreferrer"><img data-src="assets/os2000/bookmark-under-the-north-sky.webp" alt=""><strong>Under the North Sky · Bookmark</strong><span>$8</span></a>
-        <a class="shop-row" href="https://ko-fi.com/s/57fede5bf1" target="_blank" rel="noopener noreferrer"><img data-src="assets/os2000/hokkaido.webp" alt="Hokkaido coast on film"><strong>Two Seasons in Hokkaido · 6 High-Res Wallpapers</strong><span>$3</span></a>
+        <p class="body-copy" id="shipping">Printed in small batches · ships worldwide in a stamped envelope.</p>
+        <div id="shelf"></div>
+        <template id="product">
+          <a class="shop-row" target="_blank" rel="noopener noreferrer">
+            <img alt="">
+            <div class="product-info">
+              <div class="product-meta"><small></small><span class="stock"></span></div>
+              <strong></strong>
+              <div class="detail"></div>
+            </div>
+            <span class="price"></span>
+          </a>
+        </template>
         <div class="btn-row"><a class="retro-btn accent" href="https://ko-fi.com/lynnfromkitasora/shop" target="_blank" rel="noopener noreferrer">Visit the Ko-fi Shop ↗</a></div>
       </section>
 
@@ -667,7 +691,11 @@
             <h2>A little about me</h2>
             <p class="body-copy">I'm Lynn, the photographer, illustrator and letter writer behind Kita-Sora. Between Sichuan, Seoul and Hokkaido, I've kept coming back to one question. What makes a place start to feel like home?</p>
             <h3>Work with me</h3>
-            <p class="body-copy">For editorial photography, illustration, creative direction or a print collaboration, send me a little about your project and timing.</p>
+            <ul class="services">
+              <li>Editorial Illustration</li><li>35mm Photography</li>
+              <li>Visual Identity &amp; Zines</li><li>Brand Collaborations</li>
+            </ul>
+            <p class="body-copy">Tell me a little about your project and timing.</p>
             <div class="btn-row">
               <a class="retro-btn accent" id="email" href="mailto:kitasorastudio@gmail.com">kitasorastudio@gmail.com ↗</a>
               <button class="retro-btn" aria-live="polite" onclick="copyFrom('email',this)">Copy email</button>
@@ -690,6 +718,7 @@
           <button class="retro-btn accent" onclick="nextNote()">✦ Pull another note</button>
           <button class="retro-btn" aria-live="polite" onclick="copyFrom('noteText',this)">Copy note</button>
         </div>
+        <a class="note-link" href="?page=letters" data-route="letters">Liked this note? Read my Sunday letters →</a>
       </section>
     </div>
     <div class="marquee-strip" aria-hidden="true">
@@ -747,6 +776,48 @@
 </div>
 
 <script>
+  // Toggle hidden to publish a product. Status can also be NEW or LIMITED.
+  const products = [
+    {
+      title: 'to Ithaca · Art Postcard', price: '$6 each / $30 set',
+      category: 'PHYSICAL', status: 'IN STOCK', hidden: false,
+      detail: 'Choose one design or the full set of six.',
+      image: 'unboxing-postcard.webp', url: 'https://ko-fi.com/s/bed45755ef'
+    },
+    {
+      title: 'Under the North Sky · Bookmark', price: '$8',
+      category: 'PHYSICAL', status: 'IN STOCK', hidden: false,
+      detail: 'A paper bookmark with a little northern light.',
+      image: 'bookmark-under-the-north-sky.webp', url: 'https://ko-fi.com/s/f57e0dce88'
+    },
+    {
+      title: 'Two Seasons in Hokkaido · 6 High-Res Wallpapers', price: '$3',
+      category: 'DIGITAL', status: 'NEW', hidden: true,
+      detail: 'Digital download · no shipping required.',
+      image: 'hokkaido.webp', url: 'https://ko-fi.com/s/57fede5bf1'
+    }
+  ];
+  const visibleProducts = products.filter(item => !item.hidden);
+  document.getElementById('shipping').hidden = !visibleProducts.some(item => item.category === 'PHYSICAL');
+  for (const item of visibleProducts) {
+    const row = document.getElementById('product').content.firstElementChild.cloneNode(true);
+    row.href = item.url;
+    row.querySelector('img').dataset.src = 'assets/os2000/' + item.image;
+    row.querySelector('strong').textContent = item.title;
+    row.querySelector('small').textContent = item.category;
+    row.querySelector('.stock').textContent = item.status;
+    row.querySelector('.detail').textContent = item.detail;
+    row.querySelector('.price').textContent = item.price;
+    document.getElementById('shelf').append(row);
+  }
+  document.querySelectorAll('[data-route]').forEach(link => {
+    link.addEventListener('click', event => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      goPage(link.dataset.route);
+    });
+  });
+
   const titles = {
     home:'✦ Welcome_to_Kita-Sora.html', letters:'Sunday_Letters.mail',
     zine:'Yakumo_40P.zine', shop:'Paper_Shop.app', about:'About_Lynn.txt', note:'Random_Note.exe'
