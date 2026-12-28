@@ -529,25 +529,98 @@
     .desk-icon:hover,.retro-btn:hover {transform:none}
   }
   /* Yakumo film archive and Harbor Loop */
-  .port-layout {display:grid;grid-template-columns:1.45fr 1fr;gap:24px;align-items:center}
+  .win-content.screening {padding:0;background:#f4f0e6}
+  .screening + .marquee-strip {display:none}
+  #view-zine {
+    background-color:#F4F0E6;color:#293337;font:400 15px/1.95 'DM Sans',sans-serif;
+    transition:background-color 0.8s ease, color 0.8s ease;
+    animation:none;
+  }
+  #view-zine[data-sky="summer"] {background-color:#DCE8EE}
+  #view-zine[data-sky="night"] {background-color:#16202C;color:#F5F0E6}
+  .reel figure {overflow:hidden;position:relative}
+  .reel img {width:100%;display:block;height:auto;object-fit:cover}
+  .arrival .station img {aspect-ratio:2.28;object-position:50% 33%}
+  .reel .vista img {aspect-ratio:1.92}
+  .reel .shore img {object-position:50% 44%}
+  .reel .field img {object-position:50% 66%}
+  .reel .snowfall img {aspect-ratio:1.64}
+  .reel .voice {max-width:52ch;margin:0 auto;text-align:center;text-wrap:pretty}
+  .reel .pause {padding:62px 0}
+  .voice p+p {margin-top:1.15em}
+  .voice h3,.colophon small,#book .label,.colophon button {
+    font:500 10.5px/1.6 'IBM Plex Mono',monospace;letter-spacing:.1em;text-transform:uppercase;
+  }
+  .voice h3 {margin:0 0 19px;text-wrap:balance;opacity:.82}
+  .voice h3 span:first-child {margin-right:12px}
+  .colophon,.arrival-spread {display:grid;grid-template-columns:36% 1fr;gap:8%;align-items:center;padding:40px 8%}
+  .colophon h2 {font-size:23px;letter-spacing:.33em;font-weight:500;margin:0 0 7px}
+  .colophon button {display:block;font-size:10px;cursor:pointer;background:none;border:none;color:inherit;letter-spacing:.04em;padding:8px 0}
+  .colophon small {opacity:.8}
+  .reel :is(.arrival-spread,.colophon) .voice {text-align:left}
+  .arrival-spread {padding:16px 8% 70px 0;grid-template-columns:46% 1fr}
+  .arrival-spread .voice p:last-child {font-weight:500}
+  .reel .pair {display:grid;grid-template-columns:36% 1fr;gap:6%;align-items:start}
+  .pair figure:last-child {margin-top:18%}
+  @media(min-width:641px) {
+    .festival {display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+    .festival .voice {grid-area:2/1/3/3;padding-block:42px}
+  }
+  .reel .dusk {grid-template-columns:56% 1fr}
+  .dusk figure:first-child {margin-top:24%}
+  .dusk figure:last-child {margin:0}
+  .reel .final-line {margin-top:2.2em;font-weight:500}
+  #book {margin:auto;max-width:680px;padding:42px 6% 60px;border-top:1px solid #a7b2bf70}
+  #book :is(dt,.label,.body-copy) {color:inherit}
+  #book .specs {background:transparent;padding:12px 0;line-height:1.4}
+  #book h2 {text-wrap:balance;margin:14px 0;font:500 21px/1.45 'DM Sans',sans-serif}
+  #book .retro-btn:focus-visible,.colophon button:focus-visible {outline:2px solid currentColor;outline-offset:4px}
+  @media(min-width:861px) and (max-height:760px) {
+    .arrival .station img {aspect-ratio:2.52}
+    .colophon {padding-block:27px}
+  }
+  @media(max-width:640px) {
+    #view-zine {font-size:14px;line-height:1.9}
+    .arrival .station img,.reel .vista img,.reel .snowfall img {aspect-ratio:1.5}
+    .colophon {display:block;padding:32px 8% 36px}
+    .colophon header {position:relative;margin-bottom:19px}
+    .colophon h2 {font-size:19px}
+    .colophon button {position:absolute;right:0;top:0;min-height:40px}
+    .arrival-spread {display:block;padding:0}
+    .arrival-spread figure {width:69%}
+    .arrival-spread .voice {padding:35px 8% 45px 17%}
+    .reel .pause {padding:42px 8%}
+    .pair figure:last-child {margin-top:42%}
+    .dusk figure:first-child {margin-top:38%}
+    .dusk figure:last-child {margin:0}
+    #book .specs {gap:12px 6px}
+  }
+  @media(prefers-reduced-motion:no-preference) {
+    .reel .pending {opacity:0}
+    .reel .pending:focus-within {opacity:1}
+    .reel .develop img {animation:develop .85s ease-out both}
+    .reel .narrate {animation:narrate .85s ease-out .18s both}
+    @keyframes develop {from{opacity:0;transform:scale(1.035)}to{opacity:1;transform:scale(1)}}
+    @keyframes narrate {from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+    .snowfall::before,.snowfall::after {
+      content:"";position:absolute;z-index:1;pointer-events:none;top:0;left:0;
+      width:1.5px;height:1.5px;border-radius:50%;color:#fff9de;
+      box-shadow:6cqw 4cqw,22cqw 16cqw,36cqw 6cqw,53cqw 34cqw,64cqw 13cqw,77cqw 27cqw,91cqw 9cqw;
+      animation:snow-drift 17s linear infinite paused;
+    }
+    .snowfall {container-type:inline-size}
+    .snowfall::after {animation-duration:23s;animation-delay:-11s;left:5%;filter:blur(.5px)}
+    .snowfall.in-sight::before,.snowfall.in-sight::after {animation-play-state:running}
+    @keyframes snow-drift {
+      0% {opacity:0;transform:translate(0,-7cqw)}
+      25%,70% {opacity:.38}
+      100% {opacity:0;transform:translate(-4cqw,27cqw)}
+    }
+  }
   #hands {scroll-margin-top:16px}
-  .port-intro {grid-area:1/2}
-  .gallery {grid-area:1/1;min-width:0}
-  .gallery img {width:100%;display:block}
-  .gallery button:not(.nav-mini) {border:0;background:none;cursor:pointer;display:block}
-  #frame {width:100%}
-  #landscape {aspect-ratio:4/3;object-fit:contain;background:#201e22}
-  .frame-tools {display:flex;align-items:center;justify-content:space-between;gap:10px}
-  .frame-tools {margin:9px 0;font:500 12px 'IBM Plex Mono',monospace}
-  .frame-tools button {min-width:38px;min-height:30px}
-  #filmstrip {display:flex;gap:5px;overflow-x:auto;position:relative}
-  #filmstrip button {flex:1 0 30px;min-width:0;padding-bottom:4px;border-bottom:3px solid transparent}
-  #filmstrip button[aria-pressed=true] {border-color:#6c2bd9}
-  #filmstrip button:focus-visible {outline-offset:-3px}
-  #filmstrip img {aspect-ratio:4/3;object-fit:cover}
-  .port-intro p+p,#view-harbor p+p {margin-top:10px}
-  .port-intro button,#view-harbor .story-link,#view-home .btn-row .story-link {font:500 13px 'DM Sans',sans-serif}
-  .port-intro button,#view-harbor a.story-link {margin-top:14px}
+  #view-harbor p+p {margin-top:10px}
+  #view-harbor .story-link,#view-home .btn-row .story-link {font:500 13px 'DM Sans',sans-serif}
+  #view-harbor a.story-link {margin-top:14px}
   .seam {margin:24px 0 18px;border-top:1px dashed #998777}
   #view-home .btn-row {align-items:center}
   .start-menu {max-height:85vh;overflow:auto}
@@ -572,6 +645,7 @@
   .loop-mark:has(img[src$="harbor-loop-mark-crop.png.webp"])::after {content:"HL";position:absolute;bottom:4%;inset-inline:0;text-align:center;font:600 10px 'IBM Plex Mono',monospace;letter-spacing:2px}
   .friends {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:15px 0}
   .tag-toy {
+    overflow:clip;
     --ink:#3B2316;
     position:relative;cursor:pointer;color:var(--ink);border:1px solid var(--ink);
     padding:22px 0 13px;border-radius:26px 26px 14px 14px;
@@ -621,9 +695,6 @@
     #view-harbor .retro-btn {margin-top:7px}
   }
   @media(max-width:680px) {
-    .port-layout {display:flex;flex-direction:column;align-items:stretch;gap:14px}
-    .port-intro button {margin-top:9px}
-    .frame-tools button {min-height:38px;min-width:44px}
     .friends {gap:6px}
     .loop-intro,.worktable {display:block}
     .loop-intro .hands {display:none}
@@ -648,6 +719,46 @@
     #view-harbor .retro-btn {font:700 13px "DM Sans",sans-serif;text-align:center;text-wrap:balance;padding-inline:6px}
   }
   @media(max-width:365px) {.loop-head {flex-wrap:wrap}.loop-head div {flex:1}}
+  .menubar,.menu-right,.language {white-space:nowrap}
+  .language {display:flex;align-items:center;border:1px solid #ac9a88;border-radius:4px;background:#fffaf1;color:var(--ink);font:500 11px 'IBM Plex Mono',sans-serif}
+  .language button {background:none;border:0;color:inherit;cursor:pointer;font:inherit;line-height:1.25;padding:3px 7px;min-height:24px}
+  .language button[aria-pressed=true] {background:var(--ink);color:#fffaf1;border-radius:3px}
+  .language .compact {display:none}
+  :root {--jp:'Hiragino Kaku Gothic ProN','Hiragino Sans','Yu Gothic','Noto Sans JP',sans-serif}
+  html[lang=ja] body :where(*:not(.hand-sub)),html[lang=ja] #view-zine {font-family:'DM Sans',var(--jp)}
+  html[lang=ja] :is(.menu-right,.language,.win-head,.desk-icon span,.task-tab,.voice h3,.voice h3 span,.lcd,.lcd *,.addr-box,.marquee-track span,.label,dt,.retro-btn,.p-btn) {font-family:'IBM Plex Mono',var(--jp)}
+  html[lang=ja] .body-copy {line-height:1.85;line-break:strict}
+  html[lang=ja] .voice {max-width:32em;text-align:left;line-break:strict}
+  html[lang=ja] .pause h3,html[lang=ja] .final-line {text-align:center}
+  html[lang=ja] .voice h3,html[lang=ja] .label,html[lang=ja] dt {font-size:12px}
+  html[lang=ja] .colophon h2 {letter-spacing:.24em}
+  html[lang=ja] #noteText {font-size:18px;line-height:1.9;text-wrap:pretty}
+  html[lang=ja] .retro-btn {white-space:nowrap;max-width:100%}
+  html[lang=ja] .english-only {display:none}
+  html[lang=ja] .voice h3 span {font-family:var(--jp)}
+  html[lang=ja] .letter {line-height:1.6}
+  html[lang=ja] .loop-head small {line-height:1.6}
+  @media(max-width:1020px) {.menu-left {gap:5px}.menu-right {gap:7px}}
+  @media(max-width:620px) {
+    html[lang=en] #view-harbor .parcel .retro-btn {font-size:10px;padding-inline:6px}
+    .language .compact {display:inline}
+    .language .full {display:none}
+    .language button {padding:2px 6px;min-height:26px}
+    .menu-right {gap:5px}
+    #season {display:none}
+    html[lang=ja] h1 {font-size:clamp(15px,4.8vw,21px);letter-spacing:0}
+    html[lang=ja] .currently div {grid-template-columns:104px 1fr}
+    html[lang=ja] .currently dt {letter-spacing:0;font-size:11px}
+    html[lang=ja] .desk-icon span.short {padding:3px 4px}
+    html[lang=ja] .retro-btn {letter-spacing:0;padding-inline:8px}
+    html[lang=ja] .addr-box {font-size:9px;padding-inline:3px}
+    html[lang=ja] #noteText {font-size:16px}
+    html[lang=ja] .colophon .voice {max-width:none}
+  }
+  @media(max-width:380px) {
+    .menu-right>span:first-child {display:none}
+    html[lang=ja] .parcel .retro-btn {white-space:normal}
+  }
 </style>
 </head>
 <body>
@@ -659,15 +770,20 @@
       <img src="assets/os2000/studio-badge-round.webp" alt="Kita-Sora" />
       <span>Kita-Sora OS</span>
     </button>
-    <button class="menu-btn" data-nav="letters" onclick="goPage('letters')">Letters</button>
-    <button class="menu-btn" data-nav="zine" onclick="goPage('zine')">Yakumo</button>
-    <button class="menu-btn" data-nav="shop" onclick="goPage('shop')">Shop</button>
-    <button class="menu-btn" data-nav="harbor" onclick="goPage('harbor')">Harbor</button>
-    <button class="menu-btn" data-nav="about" onclick="goPage('about')">About</button>
+    <button class="menu-btn" data-nav="letters" onclick="goPage('letters')" data-ja="手紙">Letters</button>
+    <button class="menu-btn" data-nav="zine" onclick="goPage('zine')" data-ja="八雲">Yakumo</button>
+    <button class="menu-btn" data-nav="shop" onclick="goPage('shop')" data-ja="紙もの">Shop</button>
+    <button class="menu-btn" data-nav="harbor" onclick="goPage('harbor')" data-ja="編みもの">Harbor</button>
+    <button class="menu-btn" data-nav="about" onclick="goPage('about')" data-ja="自己紹介">About</button>
   </div>
   <div class="menu-right">
-    <span>YAKUMO · HOKKAIDO</span><span id="season"></span>
+    <span data-ja="北海道 · 八雲">YAKUMO · HOKKAIDO</span><span id="season"></span>
     <span id="clock">JST</span>
+    <div class="language" role="group" aria-label="Language" data-ja-aria-label="言語">
+      <button data-lang="en" lang="en" aria-label="English">EN</button>
+      <span aria-hidden="true"><span class="full">|</span><span class="compact">/</span></span>
+      <button data-lang="ja" lang="ja" aria-label="日本語"><span class="full">日本語</span><span class="compact">JP</span></button>
+    </div>
   </div>
 </div>
 
@@ -678,33 +794,33 @@
   <div class="icon-dock">
     <button class="desk-icon" data-nav="letters" onclick="goPage('letters')">
       <div class="sticker-wrap">
-        <img class="diecut" src="assets/os2000/icon-ks-envelope.webp" alt="Sunday Letters" />
+        <img class="diecut" src="assets/os2000/icon-ks-envelope.webp" alt="Sunday Letters" data-ja-alt="日曜日の手紙" />
       </div>
-      <span class="long">Sunday_Letters.mail</span><span class="short">Letters</span>
+      <span class="long" data-ja="日曜日の手紙.mail">Sunday_Letters.mail</span><span class="short" data-ja="手紙">Letters</span>
     </button>
     <button class="desk-icon" data-nav="zine" onclick="goPage('zine')">
       <div class="sticker-wrap">
-        <img class="diecut" src="assets/os2000/icon-yakumo-bear.webp" alt="Yakumo Port" />
+        <img class="diecut" src="assets/os2000/icon-yakumo-bear.webp" alt="Yakumo Port" data-ja-alt="八雲の港" />
       </div>
-      <span class="long">Yakumo_Port.zine</span><span class="short">Yakumo</span>
+      <span class="long" data-ja="八雲の港.zine">Yakumo_Port.zine</span><span class="short" data-ja="八雲">Yakumo</span>
     </button>
     <button class="desk-icon" data-nav="shop" onclick="goPage('shop')">
       <div class="sticker-wrap">
-        <img class="diecut" src="assets/os2000/icon-penco-color.webp" alt="Paper Shop" />
+        <img class="diecut" src="assets/os2000/icon-penco-color.webp" alt="Paper Shop" data-ja-alt="紙もののお店" />
       </div>
-      <span class="long">Paper_Shop.app</span><span class="short">Shop</span>
+      <span class="long" data-ja="紙もののお店.app">Paper_Shop.app</span><span class="short" data-ja="紙もの">Shop</span>
     </button>
     <button class="desk-icon" data-nav="harbor" onclick="goPage('harbor')">
       <div class="sticker-wrap">
         <img class="diecut" src="assets/os2000/icon-yarn.webp" alt="Harbor Loop" />
       </div>
-      <span class="long">Harbor_Loop.yarn</span><span class="short">Harbor</span>
+      <span class="long" data-ja="Harbor Loop.yarn">Harbor_Loop.yarn</span><span class="short" data-ja="編みもの">Harbor</span>
     </button>
     <button class="desk-icon" data-nav="about" onclick="goPage('about')">
       <div class="sticker-wrap">
-        <img class="round-stamp" src="assets/os2000/studio-badge-round.webp" alt="About Lynn" />
+        <img class="round-stamp" src="assets/os2000/studio-badge-round.webp" alt="About Lynn" data-ja-alt="Lynn について" />
       </div>
-      <span class="long">About_Lynn.txt</span><span class="short">About</span>
+      <span class="long" data-ja="Lynnのこと.txt">About_Lynn.txt</span><span class="short" data-ja="自己紹介">About</span>
     </button>
   </div>
 
@@ -713,11 +829,11 @@
     <div class="win-head" data-drag="main-browser">
       <div class="win-title" id="browserTitle">✦ Welcome_to_Kita-Sora.html</div>
       <div class="win-controls">
-        <button aria-label="Back to Home" class="win-ctrl" onclick="goPage('home')" title="Back to Home">⌂</button>
+        <button aria-label="Back to Home" data-ja-aria-label="ホームに戻る" class="win-ctrl" onclick="goPage('home')" title="Back to Home" data-ja-title="ホームに戻る">⌂</button>
       </div>
     </div>
     <div class="win-subbar">
-      <button class="nav-mini" onclick="goPage('home')">← Home</button>
+      <button class="nav-mini" onclick="goPage('home')" data-ja="← ホーム">← Home</button>
       <div class="addr-box" id="browserAddr">https://kita-sora.com/</div>
     </div>
 
@@ -727,81 +843,112 @@
         <div class="welcome-grid">
           <img class="lynn-pfp" data-src="assets/os2000/lynn-candid.webp" alt="Lynn" />
           <div>
-            <h1>Hi, I'm Lynn.</h1>
-            <div class="hand-sub">make home anywhere</div>
-            <p class="body-copy">Kita-Sora (北空) means "northern sky" in Japanese. It began during my work-exchange days in Yakumo, a small town in Hokkaido, where I started shooting 35mm film, sewing books by hand and writing Sunday letters. <a class="story-link" href="?page=about" data-route="about">The story of Kita-Sora →</a></p>
+            <h1 data-ja="こんにちは、Lynnです。">Hi, I'm Lynn.</h1>
+            <div class="hand-sub" lang="en">make home anywhere</div>
+            <p class="body-copy"><span data-ja="Kita-Sora（北空）は、北海道の小さな町、八雲で住み込みのお手伝いをしていた頃に生まれました。35mmフィルムで写真を撮り、本を手で綴じ、日曜日に手紙を書く。どれも、あの町で始めたことです。">Kita-Sora (北空) means "northern sky" in Japanese. It began during my work-exchange days in Yakumo, a small town in Hokkaido, where I started shooting 35mm film, sewing books by hand and writing Sunday letters. </span><a class="story-link" href="?page=about" data-route="about" data-ja="北空が生まれるまで →">The story of Kita-Sora →</a></p>
             <div class="btn-row">
-              <button class="retro-btn accent" onclick="goPage('letters')">Read Sunday Letters →</button>
-              <button class="retro-btn pink" onclick="goPage('zine')">Yakumo Port</button>
-              <a href="?page=note" class="story-link" data-route="note">✦ Random_Note.exe</a>
+              <button class="retro-btn accent" onclick="goPage('letters')" data-ja="日曜日の手紙を読む →">Read Sunday Letters →</button>
+              <button class="retro-btn pink" onclick="goPage('zine')" data-ja="八雲の港">Yakumo Port</button>
+              <a href="?page=note" class="story-link" data-route="note" data-ja="✦ 引き出しのメモ.exe">✦ Random_Note.exe</a>
             </div>
           </div>
         </div>
         <!-- Manually curated public copy only -->
-        <h3>Currently</h3>
+        <h3 data-ja="最近のこと">Currently</h3>
         <dl class="currently">
-          <div><dt>Reading</dt><dd>Old notes from Yakumo</dd></div>
-          <div><dt>Making</dt><dd>A hand-sewn photo zine</dd></div>
-          <div><dt>Writing</dt><dd>Sunday letters for drifters</dd></div>
+          <div><dt data-ja="読んでいるもの">Reading</dt><dd data-ja="八雲で書いた昔のメモ">Old notes from Yakumo</dd></div>
+          <div><dt data-ja="作っているもの">Making</dt><dd data-ja="手綴じの写真集">A hand-sewn photo zine</dd></div>
+          <div><dt data-ja="書いているもの">Writing</dt><dd data-ja="旅する人へ、日曜日の手紙">Sunday letters for drifters</dd></div>
         </dl>
       </section>
 
       <section class="page-view" id="view-letters">
         <div class="issue">
           <div>
-            <img class="essay-thumb" data-src="assets/os2000/yakumo-coast.webp" width="1600" height="1061" alt="Winter light over the snow-covered coast of Yakumo, Hokkaido." />
-            <h2>Sunday Letters</h2>
-            <p class="body-copy">Stories of starting over and making things by hand.</p>
+            <img class="essay-thumb" data-src="assets/os2000/yakumo-coast.webp" width="1600" height="1061" alt="Winter light over the snow-covered coast of Yakumo, Hokkaido." data-ja-alt="北海道・八雲の雪の海岸に差す冬の光" />
+            <h2 data-ja="日曜日の手紙">Sunday Letters</h2>
+            <p class="body-copy" data-ja="何度でも始めること。自分の手で、何かを作ること。">Stories of starting over and making things by hand.</p>
           </div>
           <div>
-            <a class="letter" href="https://lynnfromkitasora.substack.com/p/kita-sora-about-the-northern-sky" target="_blank" rel="noopener noreferrer"><span><small>Start Here</small>Kita-Sora · About the Northern Sky</span></a>
-            <a class="letter" href="https://lynnfromkitasora.substack.com/p/yakumo-from-utopia-to-an-anchor" target="_blank" rel="noopener noreferrer"><span><small>Featured Letter</small>Yakumo, from Utopia to an Anchor</span></a>
-            <a class="letter" href="https://lynnfromkitasora.substack.com/p/i-finally-learned-to-carry-my-own" target="_blank" rel="noopener noreferrer"><span><small>Personal Essay</small>I Finally Learned to Carry My Own Universe</span></a>
-            <a class="letter" href="https://lynnfromkitasora.substack.com/p/how-i-turn-a-vague-want-into-something" target="_blank" rel="noopener noreferrer"><span><small>Creative Practice</small>How I Turn a Vague Want Into Something Real</span></a>
+            <a class="letter" href="https://lynnfromkitasora.substack.com/p/kita-sora-about-the-northern-sky" target="_blank" rel="noopener noreferrer"><span><small data-ja="はじめの一通">Start Here</small><span data-ja="Kita-Sora、北の空のこと">Kita-Sora · About the Northern Sky</span></span></a>
+            <a class="letter" href="https://lynnfromkitasora.substack.com/p/yakumo-from-utopia-to-an-anchor" target="_blank" rel="noopener noreferrer"><span><small data-ja="おすすめの手紙">Featured Letter</small><span data-ja="八雲、憧れの町が心のよりどころになるまで">Yakumo, from Utopia to an Anchor</span></span></a>
+            <a class="letter" href="https://lynnfromkitasora.substack.com/p/i-finally-learned-to-carry-my-own" target="_blank" rel="noopener noreferrer"><span><small data-ja="エッセイ">Personal Essay</small><span data-ja="ようやく、自分の宇宙を持ち歩けるようになった">I Finally Learned to Carry My Own Universe</span></span></a>
+            <a class="letter" href="https://lynnfromkitasora.substack.com/p/how-i-turn-a-vague-want-into-something" target="_blank" rel="noopener noreferrer"><span><small data-ja="ものづくりの話">Creative Practice</small><span data-ja="ぼんやりとした「やってみたい」を形にするまで">How I Turn a Vague Want Into Something Real</span></span></a>
           </div>
         </div>
-        <p class="body-copy invitation">A Sunday letter in your inbox, with 35mm film frames and notes on making home anywhere.</p>
+        <p class="body-copy invitation" data-ja="日曜日、35mmの写真を添えて、行く先々で自分の居場所をつくる日々を綴ります。手紙は英語でお届けします。">A Sunday letter in your inbox, with 35mm film frames and notes on making home anywhere.</p>
         <div class="btn-row">
-          <a class="retro-btn accent" href="https://lynnfromkitasora.substack.com/subscribe" target="_blank" rel="noopener noreferrer">Subscribe on Substack ↗</a>
-          <a class="retro-btn" href="https://lynnfromkitasora.substack.com/archive" target="_blank" rel="noopener noreferrer">Full Archive ↗</a>
+          <a class="retro-btn accent" href="https://lynnfromkitasora.substack.com/subscribe" target="_blank" rel="noopener noreferrer" data-ja="Substackで受け取る ↗">Subscribe on Substack ↗</a>
+          <a class="retro-btn" href="https://lynnfromkitasora.substack.com/archive" target="_blank" rel="noopener noreferrer" data-ja="これまでの手紙 ↗">Full Archive ↗</a>
         </div>
       </section>
 
       <section class="page-view" id="view-zine">
-        <div class="port-layout">
-          <div class="port-intro">
-            <span class="label">35mm landscape archive</span>
-            <h2>Yakumo · North Sky</h2>
-            <p class="body-copy">Before Kita-Sora had a name, there was the sky over Yakumo. I photographed it above the station clock, over the winter roofs and down by the sea.</p>
-            <p class="body-copy">These are the frames I come back to when I think of the North Sky.</p>
-            <button class="work-jump story-link" data-jump="book">Open the hand-sewn zine ↓</button>
-          </div>
-          <figure class="gallery" aria-label="Yakumo landscape photographs">
-            <button id="frame" aria-label="Next photograph"><img id="landscape" alt=""></button>
-            <figcaption class="frame-tools">
-              <button class="nav-mini" id="previous" aria-label="Previous photograph">←</button>
-              <span id="caption" aria-live="polite"></span>
-              <button class="nav-mini" id="next" aria-label="Next photograph">→</button>
-            </figcaption>
-            <div id="filmstrip"></div>
-          </figure>
+        <div class="reel">
+          <section class="arrival" aria-label="Arriving" data-ja-aria-label="到着">
+            <figure class="station"><img data-src="assets/os2000/yakumo-clock.webp" loading="lazy" decoding="async" alt="Snow drifting past the station clock in Yakumo" data-ja-alt="八雲の駅前の時計に降る雪"></figure>
+            <div class="colophon">
+              <header>
+                <h2 data-ja="八雲">YAKUMO</h2>
+                <small data-ja="北海道 · 35mm">Hokkaido · 35mm</small>
+                <button data-jump="book" data-ja="写真集へ ↓">Photo zine ↓</button>
+              </header>
+              <div class="voice"><h3><span data-ja="第一幕">Scene 01</span><span data-ja="到着">Arriving</span></h3><p data-ja="北海道に降り立った瞬間、空気がすっと肌に馴染む。町に着く前から、帰ってきたような感覚が静かに満ちていく。">The moment I step into Hokkaido, the air already feels right. A quiet sense of belonging rises before I even reach the town.</p></div>
+            </div>
+            <div class="arrival-spread">
+              <figure><img data-src="assets/os2000/yakumo-roll/road.webp" loading="lazy" decoding="async" alt="The snowy road into town through the windshield" data-ja-alt="フロントガラス越しに見る、町へ続く雪道"></figure>
+              <div class="voice"><p data-ja="八雲へ向かう途中は、いつも少しだけ心細い。「よそ者の私が、こんなに何度も戻ってきていいのかな」と。けれど扉が開いて、大きなハグと、あの玄関の匂いに包まれた瞬間、思う。ああ、この匂いが恋しかったんだ。">On the way into Yakumo, I still feel a little hesitant, wondering if an outsider can come back too many times. Then the door opens. A big hug, and that familiar scent in the entryway.</p><p class="english-only">Yes. This is the smell I missed.</p></div>
+            </div>
+          </section>
+          <section class="rug">
+            <figure><img data-src="assets/os2000/yakumo-roll/window.webp" loading="lazy" decoding="async" alt="A wooden window framing a little house across the snow" data-ja-alt="木の窓枠の向こう、雪原にぽつんと立つ家"></figure>
+            <div class="voice pause"><h3><span data-ja="第二幕">Scene 02</span><span data-ja="リビングのラグ">The Living Room Rug</span></h3><p data-ja="見慣れたリビングのラグに座ると、久しぶりの友人とのハグやハイタッチがあって、はじめましての自己紹介がある。">Back on the living room rug, there are always old friends to hug and high-five, and new faces to say hello to.</p><p data-ja="内向的な私にとって、ここは本当にめずらしい場所。余計な気力を使わなくても、そのままの姿でいられる空気がここには流れている。">As an introvert, this is the rarest kind of place: a room I can walk into without spending a single drop of extra energy just to belong.</p></div>
+          </section>
+          <section class="summer">
+            <div class="pair">
+              <figure><img data-src="assets/os2000/yakumo-roll/leaves.webp" loading="lazy" decoding="async" alt="Green leaves rushing past the train window" data-ja-alt="車窓を流れる夏の緑"></figure>
+              <figure><img data-src="assets/os2000/yakumo-roll/meadow.webp" loading="lazy" decoding="async" alt="The red roof at the foot of the green hills" data-ja-alt="緑の丘のふもとに見える赤い屋根"></figure>
+            </div>
+            <div class="voice pause"><h3><span data-ja="第三幕">Scene 03</span><span data-ja="夏、蝉の声と北の空">Summer: Cicadas &amp; The North Sky</span></h3><p data-ja="八雲の夏は、丘いっぱいに響く蝉や虫の声で満たされている。毎年、山のキャンプ場の近くに熊が出るという話を聞く。まだ一度も出会ったことはないけれど、その気配さえも、この町の静かな野生の一部。">Summer in Yakumo sounds like endless cicadas and insects humming through the hills. Every year there are stories of bears wandering near the mountain camp. I have never met one in person, yet they stay part of the town's wild quiet.</p></div>
+            <figure class="vista shore"><img data-src="assets/os2000/yakumo-roll/sea.webp" loading="lazy" decoding="async" alt="Summer sky and the sea beyond the tracks" data-ja-alt="線路の向こうに広がる夏の空と海"></figure>
+            <div class="voice pause"><p data-ja="そして北海道の広い空を見上げるたび、いつも思う。ああ、これが「北の空」。Kita-Sora が生まれた場所だ。">And every time I look up at that wide Hokkaido sky, I think: there it is. That is the North Sky. That is where Kita-Sora began.</p></div>
+            <div class="festival">
+              <figure><img data-src="assets/os2000/yakumo-roll/festival-dusk.webp" width="1440" height="1440" loading="lazy" decoding="async" alt="Streetlights leading to the summer festival at dusk in Yakumo" data-ja-alt="夕暮れの八雲、夏祭りの通りに連なる街灯"></figure>
+              <div class="voice pause"><p data-ja="夏祭りの夜、提灯の灯りと太鼓の音が町じゅうに響き渡って、まるで映画の中に入り込んだみたいだった。">On summer festival nights, glowing lanterns and drums fill the whole town, and for a moment it feels like stepping straight into a Japanese film.</p></div>
+              <figure><img data-src="assets/os2000/yakumo-roll/festival-lantern.webp" width="1440" height="1440" loading="lazy" decoding="async" alt="An outstretched silhouette against a glowing globe of painted flags" data-ja-alt="国旗を描いた丸いあんどんの前で、両腕を広げる人のシルエット"></figure>
+            </div>
+          </section>
+          <section class="winter">
+            <figure class="vista field"><img data-src="assets/yakumo/canonical/yakumo-house-winter-IMG_1173.jpeg.webp" loading="lazy" decoding="async" alt="A blue sky above the house in a wide snowfield" data-ja-alt="雪原の家と青い空"></figure>
+            <div class="voice pause"><h3><span data-ja="第四幕">Scene 04</span><span data-ja="冬、やわらかな雪と温かい食卓">Winter: Soft Snow &amp; Warm Dinner</span></h3><p data-ja="冬の空気は澄んでいて、乾いていて、気持ちがいい。ふかふかの雪を踏みしめると、まるで物語の中に迷い込んだみたい。寒いけれど、不思議と辛くはない。">Winter air here is crisp, dry and clear. Stepping into the thick, pillowy snow feels almost unreal, like walking straight into a fairytale. Cold, yes, yet somehow never too cold.</p></div>
+            <div class="pair dusk">
+              <figure><img data-src="assets/os2000/yakumo-roll/roof.webp" loading="lazy" decoding="async" alt="Fresh snow piled against a red roof" data-ja-alt="赤い屋根の家に降り積もる雪"></figure>
+              <figure><img data-src="assets/os2000/yakumo-night.webp" loading="lazy" decoding="async" alt="A streetlight glowing through falling snow" data-ja-alt="降りしきる雪の中に灯る街灯"></figure>
+            </div>
+            <div class="voice pause"><p data-ja="雪の中から扉を開けて、みんなが食卓を囲む温かい部屋に入った瞬間、胸の奥にすっと落ちてくる。ただいま。待っていてくれる人がいる。">Then you push open the door from the snow into a warm room where everyone is gathered around dinner, and it hits you quietly: I am home. Someone was waiting for me.</p></div>
+          </section>
+          <section class="closing">
+            <figure class="snowfall"><img data-src="assets/os2000/yakumo-roll/lamplight.webp" loading="lazy" decoding="async" alt="A warm pool of lamplight outside the house at blue hour" data-ja-alt="日暮れの家の前、雪を照らす温かな灯り"></figure>
+            <div class="voice pause"><h3><span data-ja="第五幕">Scene 05</span><span data-ja="おしまいに">Closing Narration</span></h3><p data-ja="静かな雪の夜、自分の居場所のように思える小さな木の家へ向かって歩いていく。扉を開けて、大切な人たちとごはんを食べて、語り合う。">On a quiet, snow-covered night, you walk toward a little wooden house that feels like yours, step inside out of the dark, and sit down to eat and talk with the people you treasure.</p><p class="final-line" data-ja="なんだかそれだけで、世界じゅうの幸せが足りている気がする。">Somehow, that is all the happiness in the world.</p></div>
+          </section>
         </div>
-        <div class="seam" id="book" tabindex="-1"></div>
-        <span class="label">Private Hand-Sewn Edition</span>
-        <h2>Yakumo: Home Sweet Home · 40P Hand-Sewn Photo Zine</h2>
-        <p class="body-copy">We spent a whole day building a snow hut just to eat hot pot inside it that night. When I needed a safety net, this little town caught me. I stitched these photographs together so I could hold a piece of it in my hands.</p>
+        <footer id="book" tabindex="-1">
+        <span class="label" data-ja="手綴じの私家版">Private Hand-Sewn Edition</span>
+        <h2 data-ja="Yakumo: Home Sweet Home · 全40ページの手綴じ写真集">Yakumo: Home Sweet Home · 40P Hand-Sewn Photo Zine</h2>
+        <p class="body-copy" data-ja="あの夜、みんなで鍋を囲むためだけに、丸一日かけてかまくらを作った。受け止めてくれる場所がほしかったとき、私をそっと受け止めてくれた小さな町。ほんの少しでも手のひらに残しておきたくて、写真を一枚ずつ糸で綴じた。">We spent a whole day building a snow hut just to eat hot pot inside it that night. When I needed a safety net, this little town caught me. I stitched these photographs together so I could hold a piece of it in my hands.</p>
         <dl class="specs">
-          <div><dt>Format</dt><dd>B6</dd></div><div><dt>Pages</dt><dd>40</dd></div><div><dt>Binding</dt><dd>Hand-sewn</dd></div>
-          <div><dt>Photography</dt><dd>35mm film</dd></div><div><dt>Languages</dt><dd>EN / JP</dd></div><div><dt>Location</dt><dd>Yakumo, Hokkaido</dd></div>
+          <div><dt data-ja="判型">Format</dt><dd>B6</dd></div><div><dt data-ja="ページ数">Pages</dt><dd data-ja="40ページ">40</dd></div><div><dt data-ja="製本">Binding</dt><dd data-ja="手綴じ">Hand-sewn</dd></div>
+          <div><dt data-ja="撮影">Photography</dt><dd data-ja="35mmフィルム">35mm film</dd></div><div><dt data-ja="言語">Languages</dt><dd data-ja="英語・日本語">EN / JP</dd></div><div><dt data-ja="撮影地">Location</dt><dd data-ja="北海道八雲町">Yakumo, Hokkaido</dd></div>
         </dl>
-        <div class="btn-row"><a class="retro-btn pink" href="https://lynnfromkitasora.substack.com/p/yakumo-from-utopia-to-an-anchor" target="_blank" rel="noopener noreferrer">Read the Yakumo letter ↗</a>
-          <a class="retro-btn" href="?page=shop" data-route="shop">Browse postcards &amp; bookmarks →</a>
+        <div class="btn-row"><a class="retro-btn pink" href="https://lynnfromkitasora.substack.com/p/yakumo-from-utopia-to-an-anchor" target="_blank" rel="noopener noreferrer" data-ja="八雲の手紙を読む（英語）↗">Read the Yakumo letter ↗</a>
+          <a class="retro-btn" href="?page=shop" data-route="shop" data-ja="ポストカードとしおりを見る →">Browse postcards &amp; bookmarks →</a>
         </div>
+        </footer>
       </section>
 
       <section class="page-view" id="view-shop">
-        <h2>Paper Shop</h2>
-        <p class="body-copy" id="shipping">Photographed on 35mm film during my work-exchange days in Yakumo, Hokkaido · printed in small batches and shipped worldwide in a stamped envelope.</p>
+        <h2 data-ja="紙もののお店">Paper Shop</h2>
+        <p class="body-copy" id="shipping" data-ja="北海道の八雲で住み込みのお手伝いをしていた頃、35mmフィルムで撮った風景です。少しずつ印刷して、切手を貼った封筒で世界中へお届けします。">Photographed on 35mm film during my work-exchange days in Yakumo, Hokkaido · printed in small batches and shipped worldwide in a stamped envelope.</p>
         <div id="shelf"></div>
         <template id="product">
           <a class="shop-row" target="_blank" rel="noopener noreferrer">
@@ -814,7 +961,7 @@
             <span class="price"></span>
           </a>
         </template>
-        <div class="btn-row"><a class="retro-btn accent" href="https://ko-fi.com/lynnfromkitasora/shop" target="_blank" rel="noopener noreferrer">Visit the Ko-fi Shop ↗</a></div>
+        <div class="btn-row"><a class="retro-btn accent" href="https://ko-fi.com/lynnfromkitasora/shop" target="_blank" rel="noopener noreferrer" data-ja="Ko-fiのお店へ ↗">Visit the Ko-fi Shop ↗</a></div>
       </section>
 
       <section class="page-view" id="view-harbor">
@@ -823,15 +970,15 @@
             <header class="loop-head">
               <!-- Harbor Loop logo: replace just the image path. -->
               <span class="loop-mark"><img data-src="assets/harbor-loop/harbor-loop-mark-crop.png.webp" alt=""></span>
-              <div><h2>Harbor Loop</h2><small>A little harbor you can carry · Handmade by my mom</small></div>
+              <div><h2>Harbor Loop</h2><small data-ja="持ち歩ける小さな港 · 母の手編み">A little harbor you can carry · Handmade by my mom</small></div>
             </header>
-          <p class="body-copy">My mom's love has always been quiet, woven into ordinary days. When I travel far from home, I bring one of her crocheted creatures along, clipped to my bag to see the world with me.</p>
-          <p class="body-copy">Every piece here is made by her hands: a little uneven, unmistakably warm, and stitched with the quiet reminder that you are never truly alone.</p>
+          <p class="body-copy" data-ja="母の愛情はいつも静かで、なんでもない日々に編み込まれている。遠くへ旅するときは、母の編んだ小さな動物を一匹、バッグにつけていく。一緒に世界を見られるように。">My mom's love has always been quiet, woven into ordinary days. When I travel far from home, I bring one of her crocheted creatures along, clipped to my bag to see the world with me.</p>
+          <p class="body-copy" data-ja="ここに並ぶのは、ひとつひとつ母の手から生まれたもの。編み目が少し揃っていないところまで、ちゃんとあたたかい。「ひとりじゃないよ」と、そっと言ってくれるような気がする。">Every piece here is made by her hands: a little uneven, unmistakably warm, and stitched with the quiet reminder that you are never truly alone.</p>
           </div>
-          <div class="hands window-shot"><figure><img loading="lazy" data-src="assets/crochet/work-window-companions.jpg.webp" alt="A quiet moment by a snowy window in Hokkaido"></figure></div>
+          <div class="hands window-shot"><figure><img loading="lazy" data-src="assets/crochet/work-window-companions.jpg.webp" alt="A quiet moment by a snowy window in Hokkaido" data-ja-alt="北海道の雪景色を眺める窓辺の仲間たち"></figure></div>
         </div>
-        <h3 id="crew">Series 01 · Pocket Crew</h3>
-          <p class="body-copy">Clip one to your tote, backpack or camera strap, and bring a little harbor along on your journey.</p>
+        <h3 id="crew" data-ja="シリーズ 01 · ポケットの仲間たち">Series 01 · Pocket Crew</h3>
+          <p class="body-copy" data-ja="トートやリュック、カメラのストラップにひとつ。小さな港を連れて、旅に出よう。">Clip one to your tote, backpack or camera strap, and bring a little harbor along on your journey.</p>
         <svg width="0" height="0" style="position:absolute" aria-hidden="true">
           <defs>
             <filter id="cream-edge" x="-15%" y="-15%" width="130%" height="130%">
@@ -843,92 +990,92 @@
           </defs>
         </svg>
         <div class="friends">
-          <button class="tag-toy" style="--paper:url('assets/os2000/harbor/texture-polka-butter-cream.webp')" aria-pressed="true" aria-controls="toy-detail"><img data-src="assets/crochet/hokkaido-bear-cutout.png.webp" alt="Bear holding a salmon"><span>NO.01 · MUGI</span><small>Photos +</small></button>
-          <button class="tag-toy" style="--paper:url('assets/os2000/harbor/texture-polka-blush-cream.webp')" aria-pressed="false" aria-controls="toy-detail"><img data-src="assets/crochet/little-pig-cutout.png.webp" alt="Pig in a hood"><span>NO.02 · PIKU</span><small>Photos +</small></button>
-          <button class="tag-toy" style="--paper:url('assets/os2000/harbor/texture-polka-iceblue-cream.webp')" aria-pressed="false" aria-controls="toy-detail"><img data-src="assets/crochet/little-tiger-cutout.png.webp" alt="Striped tiger"><span>NO.03 · RAKU</span><small>Photos +</small></button>
+          <button class="tag-toy" style="--paper:url('assets/os2000/harbor/texture-polka-butter-cream.webp')" aria-pressed="true" aria-controls="toy-detail"><img data-src="assets/crochet/hokkaido-bear-cutout.png.webp" alt="Bear holding a salmon" data-ja-alt="鮭を抱えたクマ"><span>NO.01 · MUGI</span><small>Photos +</small></button>
+          <button class="tag-toy" style="--paper:url('assets/os2000/harbor/texture-polka-blush-cream.webp')" aria-pressed="false" aria-controls="toy-detail"><img data-src="assets/crochet/little-pig-cutout.png.webp" alt="Pig in a hood" data-ja-alt="フードをかぶった子ブタ"><span>NO.02 · PIKU</span><small>Photos +</small></button>
+          <button class="tag-toy" style="--paper:url('assets/os2000/harbor/texture-polka-iceblue-cream.webp')" aria-pressed="false" aria-controls="toy-detail"><img data-src="assets/crochet/little-tiger-cutout.png.webp" alt="Striped tiger" data-ja-alt="しましまの子トラ"><span>NO.03 · RAKU</span><small>Photos +</small></button>
         </div>
         <div id="toy-detail" aria-live="polite">
           <h3 id="toy-title"></h3>
           <p class="body-copy" id="toy-story"></p>
           <div id="angles" hidden>
-            <button class="nav-mini" aria-label="Previous angle">←</button>
+            <button class="nav-mini" aria-label="Previous angle" data-ja-aria-label="前の写真">←</button>
             <img alt="">
-            <button class="nav-mini" aria-label="Next angle">→</button>
+            <button class="nav-mini" aria-label="Next angle" data-ja-aria-label="次の写真">→</button>
           </div>
         </div>
-        <h3>The harbor I come back to</h3>
-          <p class="body-copy">Sailing toward Ithaca can feel a lot like the Ship of Theseus. Plank by plank, city by city, we keep changing and growing into someone new.</p>
-          <p class="body-copy">When I'm away from home, I don't always think of my mom directly. Instead, she shows up in small details: a street corner she would love, a warm dish I wish she could try. When I went to Korea, I packed a funny little crocheted fish she made, just to bring a piece of her along and make the road feel a little less lonely.</p>
-          <p class="body-copy">That is what Harbor Loop means. One loop of yarn over my mom's crochet hook, and the quiet harbor I can always call back to. Wherever she is, I am home.</p>
-        <h3 id="hands">Behind the stitches: Mom's little studio</h3>
+        <h3 data-ja="私が帰ってくる港">The harbor I come back to</h3>
+          <p class="body-copy" data-ja="イタカ島を目指す旅は、どこかテセウスの船に似ている。板を一枚ずつ取り替えるように、町をひとつ訪れるたび、私たちも少しずつ新しい自分になっていく。">Sailing toward Ithaca can feel a lot like the Ship of Theseus. Plank by plank, city by city, we keep changing and growing into someone new.</p>
+          <p class="body-copy" data-ja="旅先で、ずっと母のことを考えているわけじゃない。けれど、ふとした瞬間に母がいる。きっと好きだろうなと思う街角。食べさせてあげたい、あたたかい一皿。韓国へ行ったときは、母が編んだちょっとおかしなクマノミを連れていった。母の気配が少しそばにあるだけで、ひとりの道も心細くなかった。">When I'm away from home, I don't always think of my mom directly. Instead, she shows up in small details: a street corner she would love, a warm dish I wish she could try. When I went to Korea, I packed a funny little crocheted fish she made, just to bring a piece of her along and make the road feel a little less lonely.</p>
+          <p class="body-copy" data-ja="母のかぎ針にかかる、ひとつの輪。いつでも帰れる静かな港。それが Harbor Loop。母のいるところが、私の家だ。">That is what Harbor Loop means. One loop of yarn over my mom's crochet hook, and the quiet harbor I can always call back to. Wherever she is, I am home.</p>
+        <h3 id="hands" data-ja="編み目の向こう、母の小さなアトリエ">Behind the stitches: Mom's little studio</h3>
         <div class="worktable">
           <div>
-          <p class="body-copy">My mom is a person of fierce, joyful focus. She scrolls short videos, spots something irresistibly cute, and immediately teaches herself how to crochet it. Over the past year, she has made Miffy rabbits, Anpanman, little cats, The Little Prince, tiny hair clips, brooches, and even a knitted dress for a Barbie doll.</p>
-          <p class="body-copy">Most evenings, she sits on the bed crocheting while watching TV, with our grey-and-white cat curled up at her feet (and occasionally batting at the stray yarn balls). When her hands need a break halfway through a row, she puts the hook down to play Sudoku, her other great obsession.</p>
-          <p class="body-copy">Slowly, our family study turned into her own little studio, stacked with baskets of yarn and tools. In late 2025, I made her a bold promise: one day, I would share her handmade creatures with people around the world. She thought I was joking. Now, here we are.</p>
+          <p class="body-copy" data-ja="母は、夢中になるのがとても上手な人だ。短い動画でたまらなくかわいいものを見つけると、すぐに自分で編み方を覚えてしまう。この一年で、ミッフィーやアンパンマン、子猫、星の王子さま、小さな髪留めにブローチ、バービーのニットワンピースまで作った。">My mom is a person of fierce, joyful focus. She scrolls short videos, spots something irresistibly cute, and immediately teaches herself how to crochet it. Over the past year, she has made Miffy rabbits, Anpanman, little cats, The Little Prince, tiny hair clips, brooches, and even a knitted dress for a Barbie doll.</p>
+          <p class="body-copy" data-ja="夜になると、母はたいていベッドに腰かけ、テレビを見ながらかぎ針を動かしている。足もとには灰色と白の猫が丸くなって、ときどき転がった毛糸玉にちょっかいを出す。編んでいる途中で手を休めたくなると、かぎ針を置いて、もうひとつの楽しみの数独を始める。">Most evenings, she sits on the bed crocheting while watching TV, with our grey-and-white cat curled up at her feet (and occasionally batting at the stray yarn balls). When her hands need a break halfway through a row, she puts the hook down to play Sudoku, her other great obsession.</p>
+          <p class="body-copy" data-ja="いつしか家族の書斎は、毛糸や道具のかごが積み上がる母のアトリエになった。2025年の後半、私は思いきって母に約束した。「いつか、お母さんの編んだ子たちを、世界中の人に見てもらうからね」。母は冗談だと思っていた。それが今、こうしてここに並んでいる。">Slowly, our family study turned into her own little studio, stacked with baskets of yarn and tools. In late 2025, I made her a bold promise: one day, I would share her handmade creatures with people around the world. She thought I was joking. Now, here we are.</p>
           </div>
-          <div class="hands"><figure><img loading="lazy" data-src="assets/crochet/work-still-in-progress.jpg.webp" alt="Mom crocheting in a striped shirt"></figure><figure><img loading="lazy" data-src="assets/harbor-loop/process/IMG_5956.jpeg.webp" alt="A basket of Mom's crocheted companions"></figure><figure class="small-window"><img loading="lazy" data-src="assets/crochet/work-window-companions.jpg.webp" alt="A quiet moment by a snowy window in Hokkaido"></figure></div>
+          <div class="hands"><figure><img loading="lazy" data-src="assets/crochet/work-still-in-progress.jpg.webp" alt="Mom crocheting in a striped shirt" data-ja-alt="ボーダーの服を着て、かぎ針を動かす母の手"></figure><figure><img loading="lazy" data-src="assets/harbor-loop/process/IMG_5956.jpeg.webp" alt="A basket of Mom's crocheted companions" data-ja-alt="母の編んだ動物たちが集まるかご"></figure><figure class="small-window"><img loading="lazy" data-src="assets/crochet/work-window-companions.jpg.webp" alt="A quiet moment by a snowy window in Hokkaido" data-ja-alt="北海道の雪景色を眺める窓辺の仲間たち"></figure></div>
         </div>
-        <h3 id="everyday">Series 02 · Everyday Little Things</h3>
-          <p class="body-copy">Soft handmade hair clips, tiny brooches, crochet cherries, daisies and drink sleeves: little companions for study desks, coffee runs and ordinary Tuesdays.</p>
+        <h3 id="everyday" data-ja="シリーズ 02 · 暮らしの小物">Series 02 · Everyday Little Things</h3>
+          <p class="body-copy" data-ja="やわらかな髪留め、小さなブローチ、かぎ針編みのさくらんぼやデイジー、カップスリーブ。勉強机のそばに、コーヒーを買いに行くときに、なんでもない火曜日のおともに。">Soft handmade hair clips, tiny brooches, crochet cherries, daisies and drink sleeves: little companions for study desks, coffee runs and ordinary Tuesdays.</p>
         <div class="parcel">
-          <h3>When you open the parcel</h3>
-          <p class="body-copy">You will notice right away that it wasn't made by a machine. A stitch might be slightly uneven, a curve a little raw, carrying the quiet warmth of someone sitting by a lamp with a ball of yarn and a sleeping cat nearby.</p>
-          <p class="body-copy">More than anything, I hope it reminds you that somewhere in the world, there are warm things and people quietly rooting for you. Someone is always ready to catch you. You are not alone.</p>
-          <small>Handmade in small batches by my mom · First drop coming soon</small>
-          <a class="retro-btn accent" href="https://lynnfromkitasora.substack.com/subscribe" target="_blank" rel="noopener noreferrer">Get first-drop updates via Sunday Letters ↗</a>
+          <h3 data-ja="包みを開けたら">When you open the parcel</h3>
+          <p class="body-copy" data-ja="きっとすぐに、人の手で作ったとわかると思う。少し不揃いな編み目、いびつな丸み。ランプの下、そばで猫が眠るなか、毛糸玉を手に座る人のぬくもりが残っている。">You will notice right away that it wasn't made by a machine. A stitch might be slightly uneven, a curve a little raw, carrying the quiet warmth of someone sitting by a lamp with a ball of yarn and a sleeping cat nearby.</p>
+          <p class="body-copy" data-ja="世界のどこかに、あたたかいものがあって、あなたをそっと応援している人がいる。そんなことを思い出してもらえたらうれしい。ちゃんと受け止めてくれる人がいるよ。ひとりじゃないよ。">More than anything, I hope it reminds you that somewhere in the world, there are warm things and people quietly rooting for you. Someone is always ready to catch you. You are not alone.</p>
+          <small data-ja="母の手で少しずつ制作中 · まもなく初めてのお披露目">Handmade in small batches by my mom · First drop coming soon</small>
+          <a class="retro-btn accent" href="https://lynnfromkitasora.substack.com/subscribe" target="_blank" rel="noopener noreferrer" data-ja="発売のお知らせを受け取る ↗">Get first-drop updates via Sunday Letters ↗</a>
         </div>
       </section>
 
       <section class="page-view" id="view-about">
         <div class="about-top">
           <div>
-            <img class="about-photo" data-src="assets/os2000/lynn-outward-field.webp" alt="Lynn in a yellow raincoat in Yakumo" />
-            <div class="about-caption">yakumo, hokkaido · 35mm</div>
+            <img class="about-photo" data-src="assets/os2000/lynn-outward-field.webp" alt="Lynn in a yellow raincoat in Yakumo" data-ja-alt="八雲で黄色いレインコートを着たLynn" />
+            <div class="about-caption" data-ja="北海道・八雲 · 35mm">yakumo, hokkaido · 35mm</div>
           </div>
           <div>
-            <h2>A little about me</h2>
-            <p class="body-copy">I'm Lynn, the photographer, illustrator and letter writer behind Kita-Sora. <button class="story-link work-jump" onclick="document.getElementById('work').focus({preventScroll:true});document.getElementById('work').scrollIntoView({block:'start'})">Work with me ↓</button></p>
-            <h3>Why "Kita-Sora" · 北空</h3>
-            <p class="body-copy">Kita-Sora comes from the Japanese words for "North Sky." It grew out of a work-exchange season in Yakumo, a quiet coastal town in Hokkaido. That northern sky is both a real place I keep returning to and an inner anchor, reminding me that I always have somewhere to set out for.</p>
+            <h2 data-ja="私のこと">A little about me</h2>
+            <p class="body-copy"><span data-ja="こんにちは、Lynnです。Kita-Soraで写真を撮り、絵を描き、手紙を書いています。">I'm Lynn, the photographer, illustrator and letter writer behind Kita-Sora. </span><button class="story-link work-jump" onclick="document.getElementById('work').focus({preventScroll:true});document.getElementById('work').scrollIntoView({block:'start'})" data-ja="お仕事のご相談 ↓">Work with me ↓</button></p>
+            <h3 data-ja="「北空」という名前のこと">Why "Kita-Sora" · 北空</h3>
+            <p class="body-copy" data-ja="Kita-Soraは「北の空」という意味です。北海道の静かな海辺の町、八雲で住み込みのお手伝いをしていた季節に生まれました。あの北の空は、何度も帰っていく場所であり、心の錨でもあります。いつだって、またそこへ向かって出発できる。そう思わせてくれる空です。">Kita-Sora comes from the Japanese words for "North Sky." It grew out of a work-exchange season in Yakumo, a quiet coastal town in Hokkaido. That northern sky is both a real place I keep returning to and an inner anchor, reminding me that I always have somewhere to set out for.</p>
           </div>
         </div>
         <div class="origin">
-          <p class="body-copy">In C. P. Cavafy's poem Ithaka, the island of Ithaca gives you a reason to set sail. I often imagine making that journey on the Ship of Theseus, replacing one plank at a time. If every plank changes, what makes it the same ship? I wonder the same thing about myself.</p>
-          <p class="body-copy">I find little answers in the things I keep doing. Looking up at the sky. Calling Mom. Sewing a book together by hand. Somewhere in that rhythm of exploring outward and settling inward, I'm learning how to make home anywhere.</p>
-          <p class="body-copy">My postcards, film bookmarks and hand-sewn zine began with <a class="story-link" href="?page=zine" data-route="zine">35mm photographs of Yakumo</a>. The little animals of <a class="story-link" href="?page=harbor" data-route="harbor">Harbor Loop</a> began in Mom's hands.</p>
+          <p class="body-copy" data-ja="カヴァフィスの詩『イタケー』の島は、旅に出る理由をくれます。私はよく、テセウスの船でその島へ向かう自分を想像します。板を一枚ずつ取り替えて、いつか全部が入れ替わっても、同じ船と呼べるのだろうか。自分のことも、そんなふうに考えます。">In C. P. Cavafy's poem Ithaka, the island of Ithaca gives you a reason to set sail. I often imagine making that journey on the Ship of Theseus, replacing one plank at a time. If every plank changes, what makes it the same ship? I wonder the same thing about myself.</p>
+          <p class="body-copy" data-ja="小さな答えは、繰り返すことの中にあります。空を見上げる。母に電話をかける。一冊の本を手で綴じる。外の世界を歩き、心の内に落ち着ける場所を見つける。その繰り返しの中で、どこにいても、帰る場所をつくることを覚えているところです。">I find little answers in the things I keep doing. Looking up at the sky. Calling Mom. Sewing a book together by hand. Somewhere in that rhythm of exploring outward and settling inward, I'm learning how to make home anywhere.</p>
+          <p class="body-copy"><span data-ja="ポストカードもしおりも、手綴じの写真集も、">My postcards, film bookmarks and hand-sewn zine began with </span><a class="story-link" href="?page=zine" data-route="zine" data-ja="八雲で撮った35mmの写真">35mm photographs of Yakumo</a><span data-ja="から生まれました。">. The little animals of </span><a class="story-link" href="?page=harbor" data-route="harbor">Harbor Loop</a><span data-ja="の小さな動物たちは、母の手から生まれました。"> began in Mom's hands.</span></p>
         </div>
-        <h3 id="work" tabindex="-1">Work with me</h3>
+        <h3 id="work" tabindex="-1" data-ja="お仕事のご相談">Work with me</h3>
         <ul class="services">
-          <li>Editorial Illustration</li><li>35mm Photography</li>
-          <li>Visual Identity &amp; Zines</li><li>Brand Collaborations</li>
+          <li data-ja="本や雑誌の挿絵">Editorial Illustration</li><li data-ja="35mmフィルム撮影">35mm Photography</li>
+          <li data-ja="ビジュアルデザイン・ZINE制作">Visual Identity &amp; Zines</li><li data-ja="ブランドとの共同制作">Brand Collaborations</li>
         </ul>
-        <p class="body-copy">Tell me a little about your project and timing.</p>
+        <p class="body-copy" data-ja="企画のことやご希望の時期を、少しだけ教えてください。">Tell me a little about your project and timing.</p>
         <div class="btn-row">
           <a class="retro-btn accent" id="email" href="mailto:kitasorastudio@gmail.com">kitasorastudio@gmail.com ↗</a>
-          <button class="retro-btn" aria-live="polite" onclick="copyFrom('email',this)">Copy email</button>
+          <button class="retro-btn" aria-live="polite" onclick="copyFrom('email',this)" data-ja="メールアドレスをコピー">Copy email</button>
         </div>
-        <h3>Let's keep in touch</h3>
+        <h3 data-ja="また、どこかで">Let's keep in touch</h3>
         <div class="link-grid">
           <a class="retro-btn" href="https://lynnfromkitasora.substack.com" target="_blank" rel="noopener noreferrer">Substack ↗</a>
-          <a class="retro-btn" href="https://www.instagram.com/kitasora_studio/" target="_blank" rel="noopener noreferrer">Studio IG · @kitasora_studio ↗</a>
-          <a class="retro-btn" href="https://www.instagram.com/lynnurfavgurl/" target="_blank" rel="noopener noreferrer">Lynn's IG · @lynnurfavgurl ↗</a>
+          <a class="retro-btn" href="https://www.instagram.com/kitasora_studio/" target="_blank" rel="noopener noreferrer" data-ja="スタジオ · @kitasora_studio ↗">Studio IG · @kitasora_studio ↗</a>
+          <a class="retro-btn" href="https://www.instagram.com/lynnurfavgurl/" target="_blank" rel="noopener noreferrer" data-ja="個人 · @lynnurfavgurl ↗">Lynn's IG · @lynnurfavgurl ↗</a>
           <a class="retro-btn" href="https://www.pinterest.com/kitasorastudio/" target="_blank" rel="noopener noreferrer">Pinterest ↗</a>
         </div>
       </section>
 
       <section class="page-view" id="view-note">
-        <h2 style="text-align:center">A little note from the drawer</h2>
+        <h2 style="text-align:center" data-ja="引き出しの中の小さなメモ">A little note from the drawer</h2>
         <div class="note-box"><p id="noteText" aria-live="polite"></p></div>
         <div class="btn-row" style="justify-content:center">
-          <button class="retro-btn accent" onclick="nextNote()">✦ Pull another note</button>
-          <button class="retro-btn" aria-live="polite" onclick="copyFrom('noteText',this)">Copy note</button>
+          <button class="retro-btn accent" onclick="nextNote()" data-ja="✦ もう一枚引く">✦ Pull another note</button>
+          <button class="retro-btn" aria-live="polite" onclick="copyFrom('noteText',this)" data-ja="メモをコピー">Copy note</button>
         </div>
-        <a class="note-link" href="?page=letters" data-route="letters">Liked this note? Read my Sunday letters →</a>
+        <a class="note-link" href="?page=letters" data-route="letters" data-ja="この続きは、日曜日の手紙で →">Liked this note? Read my Sunday letters →</a>
       </section>
     </div>
     <div class="marquee-strip" aria-hidden="true">
-      <div class="marquee-track"><span>✦ make home anywhere &nbsp; ✦ SUNDAY LETTERS FOR DRIFTERS &nbsp; ✦ YAKUMO 40P PHOTO ZINE &nbsp; ✦ PAPER SHOP &nbsp; ✦ KITA-SORA STUDIO &nbsp; </span></div>
+      <div class="marquee-track"><span data-ja="✦ make home anywhere　 ✦ 旅する人へ、日曜日の手紙　 ✦ 八雲の写真集・全40ページ　 ✦ 紙もののお店　 ✦ KITA-SORA STUDIO　">✦ make home anywhere &nbsp; ✦ SUNDAY LETTERS FOR DRIFTERS &nbsp; ✦ YAKUMO 40P PHOTO ZINE &nbsp; ✦ PAPER SHOP &nbsp; ✦ KITA-SORA STUDIO &nbsp; </span></div>
     </div>
   </div>
 
@@ -946,9 +1093,9 @@
       </div>
       <div class="player-btns">
         <button class="p-btn play-active" id="playBtn" onclick="toggleAudio()">▶ Play</button>
-        <button class="p-btn" id="ampNext" aria-label="Next sound postcard">Next ›</button>
-        <button class="p-btn" onclick="goPage('note')">✦ Note</button>
-        <button class="p-btn" onclick="toggleWall()">❄ Sky</button>
+        <button class="p-btn" id="ampNext" aria-label="Next sound postcard" data-ja-aria-label="次の音の絵はがき" data-ja="次へ ›">Next ›</button>
+        <button class="p-btn" onclick="goPage('note')" data-ja="✦ メモ">✦ Note</button>
+        <button class="p-btn" onclick="toggleWall()" data-ja="❄ 空">❄ Sky</button>
       </div>
     </div>
   </div>
@@ -957,27 +1104,27 @@
 
 <!-- Classic 2000s Start Menu -->
 <div class="start-menu" id="startMenu">
-  <div class="sm-head">KITA-SORA OS · 2027 EDITION</div>
-  <button class="sm-item" onclick="goPage('home')"><span>✦ Welcome Home</span><span>→</span></button>
-  <button class="sm-item" onclick="goPage('letters')"><span>📮 Sunday Letters</span><span>→</span></button>
-  <button class="sm-item" onclick="goPage('zine')"><span>🐻 Yakumo Port &amp; Zine</span><span>→</span></button>
-  <button class="sm-item" onclick="goPage('shop')"><span>📎 Paper Shop</span><span>→</span></button>
-  <button class="sm-item" onclick="goPage('harbor')"><span>🧶 Harbor Loop</span><span>→</span></button>
-  <button class="sm-item" onclick="goPage('note')"><span>✦ Random_Note.exe</span><span>→</span></button>
-  <button class="sm-item" onclick="goPage('about')"><span>🏠 About &amp; All Links</span><span>→</span></button>
-  <a class="sm-item" href="https://lynnfromkitasora.substack.com/subscribe" target="_blank" rel="noopener noreferrer"><span>💌 Subscribe Free</span><span>↗</span></a>
+  <div class="sm-head" data-ja="KITA-SORA OS · 2027年版">KITA-SORA OS · 2027 EDITION</div>
+  <button class="sm-item" onclick="goPage('home')"><span data-ja="✦ ホームへ">✦ Welcome Home</span><span>→</span></button>
+  <button class="sm-item" onclick="goPage('letters')"><span data-ja="📮 日曜日の手紙">📮 Sunday Letters</span><span>→</span></button>
+  <button class="sm-item" onclick="goPage('zine')"><span data-ja="🐻 八雲の港と写真集">🐻 Yakumo Port &amp; Zine</span><span>→</span></button>
+  <button class="sm-item" onclick="goPage('shop')"><span data-ja="📎 紙もののお店">📎 Paper Shop</span><span>→</span></button>
+  <button class="sm-item" onclick="goPage('harbor')"><span data-ja="🧶 Harbor Loop · 母の手編み">🧶 Harbor Loop</span><span>→</span></button>
+  <button class="sm-item" onclick="goPage('note')"><span data-ja="✦ 引き出しのメモ.exe">✦ Random_Note.exe</span><span>→</span></button>
+  <button class="sm-item" onclick="goPage('about')"><span data-ja="🏠 私のこと・リンク集">🏠 About &amp; All Links</span><span>→</span></button>
+  <a class="sm-item" href="https://lynnfromkitasora.substack.com/subscribe" target="_blank" rel="noopener noreferrer"><span data-ja="💌 手紙を受け取る（無料）">💌 Subscribe Free</span><span>↗</span></a>
 </div>
 
 <!-- Classic Bottom Taskbar -->
 <div class="taskbar">
   <div class="task-left">
-    <button class="start-btn" aria-expanded="false" aria-controls="startMenu" onclick="toggleStart()">✦ Start</button>
-    <button class="task-tab active" data-nav="home" onclick="goPage('home')">Welcome.html</button>
-    <button class="task-tab" data-nav="letters" onclick="goPage('letters')">Letters.mail</button>
-    <button class="task-tab" data-nav="zine" onclick="goPage('zine')">Yakumo.zine</button>
-    <button class="task-tab" data-nav="shop" onclick="goPage('shop')">Shop.app</button>
-    <button class="task-tab" data-nav="harbor" onclick="goPage('harbor')">Harbor.yarn</button>
-    <button class="task-tab" data-nav="about" onclick="goPage('about')">About.txt</button>
+    <button class="start-btn" aria-expanded="false" aria-controls="startMenu" onclick="toggleStart()" data-ja="✦ スタート">✦ Start</button>
+    <button class="task-tab active" data-nav="home" onclick="goPage('home')" data-ja="ホーム.html">Welcome.html</button>
+    <button class="task-tab" data-nav="letters" onclick="goPage('letters')" data-ja="手紙.mail">Letters.mail</button>
+    <button class="task-tab" data-nav="zine" onclick="goPage('zine')" data-ja="八雲.zine">Yakumo.zine</button>
+    <button class="task-tab" data-nav="shop" onclick="goPage('shop')" data-ja="紙もの.app">Shop.app</button>
+    <button class="task-tab" data-nav="harbor" onclick="goPage('harbor')" data-ja="編みもの.yarn">Harbor.yarn</button>
+    <button class="task-tab" data-nav="about" onclick="goPage('about')" data-ja="私のこと.txt">About.txt</button>
   </div>
   <div class="task-right">
     <a class="tray-pill" href="https://www.instagram.com/kitasora_studio/" target="_blank" rel="noopener noreferrer">@kitasora_studio</a>
@@ -986,24 +1133,30 @@
 </div>
 
 <script>
+  let jp=false;
+  const tr=(en,ja)=>jp?ja:en;
+  const shopLabels={PHYSICAL:'紙もの',DIGITAL:'デジタル','IN STOCK':'在庫あり',NEW:'新作',LIMITED:'数量限定'};
   // Toggle hidden to publish a product. Status can also be NEW or LIMITED.
   const products = [
     {
       title: 'to Ithaca · Art Postcard', price: '$6 each / $30 set',
       category: 'PHYSICAL', status: 'IN STOCK', hidden: false,
       detail: 'Choose one design or the full set of six.',
+      ja: {title:'to Ithaca · ポストカード',price:'1枚 $6 / 6枚組 $30',detail:'お好きな一枚を、または全6種類をセットで。'},
       image: 'unboxing-postcard.webp', url: 'https://ko-fi.com/s/bed45755ef'
     },
     {
       title: 'Under the North Sky · Bookmark', price: '$8',
       category: 'PHYSICAL', status: 'IN STOCK', hidden: false,
       detail: 'A paper bookmark with a little northern light.',
+      ja: {title:'Under the North Sky · しおり',detail:'北の光をひとさじ、紙のしおりに。'},
       image: 'bookmark-under-the-north-sky.webp', url: 'https://ko-fi.com/s/f57e0dce88'
     },
     {
       title: 'Two Seasons in Hokkaido · 6 High-Res Wallpapers', price: '$3',
       category: 'DIGITAL', status: 'NEW', hidden: true,
       detail: 'Digital download · no shipping required.',
+      ja: {title:'北海道のふたつの季節 · 高画質壁紙6枚',detail:'ダウンロード商品です。配送はありません。'},
       image: 'hokkaido.webp', url: 'https://ko-fi.com/s/57fede5bf1'
     }
   ];
@@ -1013,12 +1166,18 @@
     const row = document.getElementById('product').content.firstElementChild.cloneNode(true);
     row.href = item.url;
     row.querySelector('img').dataset.src = 'assets/os2000/' + item.image;
-    row.querySelector('strong').textContent = item.title;
-    row.querySelector('small').textContent = item.category;
-    row.querySelector('.stock').textContent = item.status;
-    row.querySelector('.detail').textContent = item.detail;
-    row.querySelector('.price').textContent = item.price;
     document.getElementById('shelf').append(row);
+  }
+  function renderProducts(){
+    visibleProducts.forEach((item,i)=>{
+      const row=document.getElementById('shelf').children[i];
+      const data=jp && item.ja?item.ja:item;
+      row.querySelector('strong').textContent=data.title;
+      row.querySelector('small').textContent=tr(item.category,shopLabels[item.category]||item.category);
+      row.querySelector('.stock').textContent=tr(item.status,shopLabels[item.status]||item.status);
+      row.querySelector('.detail').textContent=data.detail;
+      row.querySelector('.price').textContent=data.price||item.price;
+    });
   }
   document.querySelectorAll('[data-route]').forEach(link => {
     link.addEventListener('click', event => {
@@ -1028,52 +1187,6 @@
     });
   });
 
-  // Add one [image path, caption, alt text] row per frame and a thumb- copy in os2000/port.
-  const yakumoFrames = [
-    ['yakumo/red-roof.jpg.webp', 'Red roof', 'Snow falling on a red roof beneath wooded hills'],
-    ['os2000/yakumo-clock.webp', 'Snowfall', 'A clock above the snow in Yakumo'],
-    ['yakumo/canonical/yakumo-house-winter-IMG_1173.jpeg.webp', 'Winter house', 'A solitary house in a field of snow'],
-    ['os2000/yakumo-coast.webp', 'At the shore', 'Late sun along the wintry shore'],
-    ['yakumo/station-clock.jpg.webp', 'Station clock', 'A snow-covered car below the clock'],
-    ['yakumo/blue-hour.jpg.webp', 'Blue hour', 'A pool of warm light on the snow'],
-    ['os2000/yakumo-night.webp', 'Nightfall', 'A snowstorm beneath a streetlight']
-  ];
-  const strip=document.getElementById('filmstrip');
-  let currentFrame=0;
-  function showFrame(index){
-    const count=yakumoFrames.length;
-    currentFrame=(index+count)%count;
-    const [path,title,alt]=yakumoFrames[currentFrame];
-    const img=document.getElementById('landscape');
-    img.alt=alt;
-    img.src='assets/'+path;
-    document.getElementById('caption').textContent=String(currentFrame+1).padStart(2,'0')+' / '+String(count).padStart(2,'0')+' · '+title;
-    Array.from(strip.children).forEach((button,i)=>button.setAttribute('aria-pressed',String(i===currentFrame)));
-    const selected=strip.children[currentFrame];
-    strip.scrollLeft=selected.offsetLeft+(selected.offsetWidth-strip.clientWidth)/2;
-  }
-  function openGallery(){
-    if(strip.children.length)return;
-    yakumoFrames.forEach(([path,title],i)=>{
-      const button=document.createElement('button'), thumb=new Image();
-      button.setAttribute('aria-label',title);
-      thumb.alt='';
-      thumb.onerror=()=>{thumb.onerror=null;thumb.src='assets/'+path};
-      thumb.src='assets/os2000/port/thumb-'+path.split('/').pop();
-      button.append(thumb);
-      button.onclick=()=>showFrame(i);
-      strip.append(button);
-    });
-    document.getElementById('frame').onclick=document.getElementById('next').onclick=()=>showFrame(currentFrame+1);
-    document.getElementById('previous').onclick=()=>showFrame(currentFrame-1);
-    document.querySelector('.gallery').onkeydown=e=>{
-      if(!['ArrowLeft','ArrowRight'].includes(e.key))return;
-      e.preventDefault();
-      showFrame(currentFrame+(e.key==='ArrowLeft'?-1:1));
-      if(strip.contains(e.target))strip.children[currentFrame].focus({preventScroll:true});
-    };
-    showFrame(0);
-  }
   document.querySelectorAll('[data-jump]').forEach(button=>button.onclick=()=>{
     const target=document.getElementById(button.dataset.jump);
     target.focus({preventScroll:true});
@@ -1081,11 +1194,14 @@
   });
 
   const companions = [
-    {title:'Mugi · The Keeper of Little Routines', file:'hokkaido-bear', angles:['on-bag','side','back'],
+    {title:'Mugi · The Keeper of Little Routines', ja:{title:'ムギ · 小さな日課の番人',story:'大好きな鮭をぎゅっと抱えた、北海道のクマ。自分のリズムを大切にしている。なんでもないことも、毎日繰り返すうちに特別になると信じている。'},
+     file:'hokkaido-bear', angles:['on-bag','side','back'],
      story:"A brown Hokkaido bear holding his favorite salmon. Mugi likes his days to have a gentle rhythm, and believes ordinary things become special when you return to them often enough."},
-    {title:'Piku · The Little Collector', file:'little-pig', angles:['side-left','side-right','back'],
+    {title:'Piku · The Little Collector', ja:{title:'ピク · 小さな収集家',story:'あたたかいフードをかぶったピンクの子ブタ。誰も気づかない宝物を見つけるのが得意。ボタンにリボン、小さな花、それから、とびきりいい形の小石。'},
+     file:'little-pig', angles:['side-left','side-right','back'],
      story:"A pink pig in a warm hood with a talent for spotting treasures nobody else notices: buttons, ribbons, tiny flowers, and a very good pebble."},
-    {title:'Raku · The Little Pathfinder', file:'little-tiger', angles:['side-left','side-right','back'],
+    {title:'Raku · The Little Pathfinder', ja:{title:'ラク · 小さな道案内',story:'風向きが変わるのを誰よりも早く感じ取る、好奇心いっぱいの子トラ。すぐそこの草むらにも、小さな冒険が待っている。'},
+     file:'little-tiger', angles:['side-left','side-right','back'],
      story:"A bright little tiger with sharp senses who notices a shift in the wind before anyone else. Brave, curious, and always ready for a small adventure close to home."}
   ];
   const tags = [...document.querySelectorAll('.tag-toy')];
@@ -1095,18 +1211,24 @@
     const toy = companions[selectedToy];
     angle = (angle + step + toy.angles.length) % toy.angles.length;
     const view = toy.angles[angle], photo = angles.querySelector('img');
-    photo.alt = toy.title.split(' · ')[0] + ', ' + view.replaceAll('-', ' ');
+    const views={'on-bag':'バッグにつけたところ',side:'横顔',back:'後ろ姿','side-left':'左から','side-right':'右から'};
+    photo.alt = jp ? toy.ja.title.split(' · ')[0]+'、'+views[view] : toy.title.split(' · ')[0] + ', ' + view.replaceAll('-', ' ');
     photo.src = 'assets/crochet/upright-1127/' + toy.file + '-' + view + '.jpg-1201.webp';
   }
-  function meetToy(index, open) {
-    selectedToy = index;
+  function renderToy(){
+    const index=selectedToy, open=!angles.hidden;
+    const text=jp?companions[index].ja:companions[index];
     tags.forEach((tag,i)=>{
       tag.setAttribute('aria-pressed', i===index);
-      tag.querySelector('small').textContent = open && i===index ? 'Close ×' : 'Photos +';
+      tag.querySelector('small').textContent = open && i===index ? tr('Close ×','閉じる ×') : tr('Photos +','写真 +');
     });
-    document.getElementById('toy-title').textContent = companions[index].title;
-    document.getElementById('toy-story').textContent = companions[index].story;
+    document.getElementById('toy-title').textContent = text.title;
+    document.getElementById('toy-story').textContent = text.story;
+  }
+  function meetToy(index,open){
+    selectedToy=index;
     angles.hidden = !open;
+    renderToy();
     if(open) {
       angle = 0;
       showAngle(0);
@@ -1122,30 +1244,30 @@
     zine:'Yakumo_Port.zine', shop:'Paper_Shop.app', harbor:'Harbor_Loop.yarn', about:'About_Lynn.txt', note:'Random_Note.exe'
   };
   const notes = [
-    "I know I'm settling in when I stop taking pictures of the walk home.",
-    "The first thing I unpack is the mug.",
-    "Some days the bravest thing I do is ask for a second key.",
-    "I still measure winter by the time it takes my glasses to clear indoors.",
-    "Somewhere in Yakumo, a snow hut used to be our dining room.",
-    "A blurry photograph is sometimes the only one that remembers the weather.",
-    "I like the first page better after I've spilled tea on it.",
-    "Today's souvenir is a grocery list in two languages.",
-    "You can miss a town and still be glad you left.",
-    "A borrowed kitchen starts to feel like mine when I know which drawer sticks.",
-    "Keep one good story off the internet.",
-    "I want a life with room in the budget for film.",
-    "I sewed the last page in crooked. It opens just fine.",
-    "A postcard is a very small way of saying you came with me.",
-    "I keep finding train tickets in books I meant to finish.",
-    "One day you give someone directions in a city that used to scare you.",
-    "Some friendships live quite happily in the spaces between letters.",
-    "There is a version of me who still knows the bus timetable by heart.",
-    "The sea was grey. I bought the blue thread anyway.",
-    "I think my ten-year-old self would like my pencil case.",
-    "Today I took the long way back for a window full of bread.",
-    "The nice paper is for ordinary Tuesdays too.",
-    "A quiet Sunday counts even if it never becomes a letter.",
-    "Leave a little space in the suitcase for the person you become."
+    ["I know I'm settling in when I stop taking pictures of the walk home.", "帰り道の写真を撮らなくなると、ああ、この町に馴染んできたなと思う。"],
+    ["The first thing I unpack is the mug.", "荷ほどきで、いちばん先に出すのはマグカップ。"],
+    ["Some days the bravest thing I do is ask for a second key.", "合鍵をもう一本ください。そう言うのが、その日いちばんの勇気だったりする。"],
+    ["I still measure winter by the time it takes my glasses to clear indoors.", "今でも、部屋に入ってから眼鏡の曇りが消えるまでの時間で、冬の深さを測っている。"],
+    ["Somewhere in Yakumo, a snow hut used to be our dining room.", "八雲のどこかに、私たちの食堂だったかまくらがあった。"],
+    ["A blurry photograph is sometimes the only one that remembers the weather.", "あの日の空模様を覚えているのは、ピンぼけの一枚だけだったりする。"],
+    ["I like the first page better after I've spilled tea on it.", "最初のページは、お茶をこぼしたあとのほうが好き。"],
+    ["Today's souvenir is a grocery list in two languages.", "今日のおみやげは、二つの言葉で書いた買い物メモ。"],
+    ["You can miss a town and still be glad you left.", "あの町が恋しい。あの町を出てよかった。どちらも本当だ。"],
+    ["A borrowed kitchen starts to feel like mine when I know which drawer sticks.", "どの引き出しが引っかかるかを覚えた頃、借りものの台所が少しだけ自分のものになる。"],
+    ["Keep one good story off the internet.", "とっておきの話をひとつ、ネットに載せずにとっておく。"],
+    ["I want a life with room in the budget for film.", "暮らしの予算に、フィルム代が入るくらいの余白がほしい。"],
+    ["I sewed the last page in crooked. It opens just fine.", "最後のページを斜めに綴じてしまった。ちゃんと開くから、まあいいか。"],
+    ["A postcard is a very small way of saying you came with me.", "「あなたも一緒に旅したよ」を、はがき一枚に込めて送る。"],
+    ["I keep finding train tickets in books I meant to finish.", "読みかけの本を開くたび、どこかの駅の切符が出てくる。"],
+    ["One day you give someone directions in a city that used to scare you.", "歩くのも心細かった町で、ある日、誰かに道を教えている。"],
+    ["Some friendships live quite happily in the spaces between letters.", "手紙と手紙のあいだの長い余白で、すくすく育つ友情もある。"],
+    ["There is a version of me who still knows the bus timetable by heart.", "どこかにまだ、あのバスの時刻表をそらで言える私がいる。"],
+    ["The sea was grey. I bought the blue thread anyway.", "海は灰色だった。それでも、青い糸を買った。"],
+    ["I think my ten-year-old self would like my pencil case.", "十歳の私も、今の筆箱をきっと気に入ると思う。"],
+    ["Today I took the long way back for a window full of bread.", "今日はパンがずらりと並ぶ窓を見たくて、遠回りして帰った。"],
+    ["The nice paper is for ordinary Tuesdays too.", "とっておきの紙は、なんでもない火曜日に使ってもいい。"],
+    ["A quiet Sunday counts even if it never becomes a letter.", "手紙にならなかった静かな日曜日も、ちゃんと大切な一日。"],
+    ["Leave a little space in the suitcase for the person you become.", "スーツケースには、旅の先で出会う新しい自分のために、少しだけ隙間を。"]
   ];
   let bag = [], last;
   function nextNote() {
@@ -1158,7 +1280,10 @@
       if(bag[bag.length-1]===last) [bag[0],bag[bag.length-1]]=[last,bag[0]];
     }
     last=bag.pop();
-    document.getElementById('noteText').textContent=last;
+    renderNote();
+  }
+  function renderNote(){
+    document.getElementById('noteText').textContent=tr(...last);
   }
   async function copyFrom(id,button) {
     const el=document.getElementById(id);
@@ -1174,10 +1299,10 @@
       try { copied=document.execCommand('copy'); } catch {}
       temp.remove();
       button.focus();
-      if(!copied) { window.prompt('Select and copy',value); return; }
+      if(!copied) { window.prompt(tr('Select and copy','選択してコピーしてください'),value); return; }
     }
-    button.textContent='Copied ✓';
-    setTimeout(()=>button.textContent=id==='email'?'Copy email':'Copy note',1400);
+    button.textContent=tr('Copied ✓','コピーしました ✓');
+    setTimeout(()=>button.textContent=jp?button.dataset.ja:(id==='email'?'Copy email':'Copy note'),1400);
   }
   const track=document.querySelector('.marquee-track');
   track.append(track.firstElementChild.cloneNode(true));
@@ -1194,6 +1319,49 @@
     if(!start.contains(e.target)&&!menu.contains(e.target)) toggleStart(false);
   });
   const content=document.querySelector('.win-content');
+  const yakumo=document.getElementById('view-zine');
+  const summer=yakumo.querySelector('.summer'), winter=yakumo.querySelector('.winter');
+  const motion=matchMedia('(prefers-reduced-motion: reduce)');
+  let reveal, skyFrame;
+  // Desktop scrolls within the browser window. Mobile scrolls the document.
+  function updateSky(){
+    skyFrame=0;
+    if(!yakumo.classList.contains('active')) return;
+    const box=content.getBoundingClientRect();
+    const top=Math.max(0,box.top);
+    const middle=top+(Math.min(innerHeight,box.bottom)-top)*(innerWidth<=860 ? 0.35 : 0.5);
+    const sky=winter.getBoundingClientRect().top<=middle?'night':
+      summer.getBoundingClientRect().top<=middle?'summer':'mist';
+    if(yakumo.dataset.sky!==sky) yakumo.dataset.sky=sky;
+  }
+  function scheduleSky(){
+    if(!skyFrame && yakumo.classList.contains('active')) skyFrame=requestAnimationFrame(updateSky);
+  }
+  content.addEventListener('scroll',scheduleSky,{passive:true});
+  window.addEventListener('scroll',scheduleSky,{passive:true});
+  window.addEventListener('resize',scheduleSky);
+  function watchYakumo(){
+    reveal?.disconnect();
+    yakumo.querySelectorAll('.pending,.develop,.narrate,.in-sight').forEach(el=>el.classList.remove('pending','develop','narrate','in-sight'));
+    if(!yakumo.classList.contains('active')) return;
+    scheduleSky();
+    if(motion.matches || !('IntersectionObserver' in window)) return;
+    reveal=new IntersectionObserver(entries=>{
+      for(const {target,isIntersecting} of entries){
+        const snow=target.classList.contains('snowfall');
+        if(snow) target.classList.toggle('in-sight',isIntersecting);
+        if(!isIntersecting) continue;
+        target.classList.remove('pending');
+        target.classList.add(target.matches('figure')?'develop':'narrate');
+        if(!snow) reveal.unobserve(target);
+      }
+    });
+    yakumo.querySelectorAll('.reel figure,.reel .voice,.colophon header').forEach(el=>{
+      el.classList.add('pending');
+      reveal.observe(el);
+    });
+  }
+  motion.addEventListener('change',watchYakumo);
   function goPage(name,fromHistory=false,initial=false) {
     const url=new URL(location.href);
     if(!Object.prototype.hasOwnProperty.call(titles,name)) name='home';
@@ -1209,23 +1377,33 @@
       img.src=img.dataset.src;
       img.removeAttribute('data-src');
     });
-    document.getElementById('browserTitle').textContent=titles[name];
-    document.getElementById('browserAddr').textContent='https://kita-sora.com/'+url.search;
-    document.title='Kita-Sora OS 2000 · '+(name==='home'?'make home anywhere':titles[name]);
+    updateChrome(name,url);
     document.querySelectorAll('[data-nav]').forEach(el=>{
       const active=el.dataset.nav===name;
       el.classList.toggle('active',active);
       if(active) el.setAttribute('aria-current','page');
       else el.removeAttribute('aria-current');
     });
-    if(name==='zine') openGallery();
+    content.classList.toggle('screening',name==='zine');
+    watchYakumo();
     if(name==='note') nextNote();
     content.scrollTop=0;
     if(!initial) {content.focus({preventScroll:true});window.scrollTo(0,0);}
     resetLayout();
   }
   function readRoute(initial=false) {
-    goPage(new URLSearchParams(location.search).get('page')||'home',true,initial);
+    const params=new URLSearchParams(location.search);
+    let lang=params.get('lang');
+    if(lang!=='ja' && lang!=='en'){
+      try{lang=localStorage.getItem(languageKey)}catch{}
+      lang=lang==='ja'?'ja':'en';
+      if(lang==='ja' || params.has('lang')){
+        params.set('lang',lang);
+        history.replaceState(null,'','?'+params+location.hash);
+      }
+    }
+    setLanguage(lang);
+    goPage(params.get('page')||'home',true,initial);
   }
   window.addEventListener('popstate',()=>readRoute());
   if('scrollRestoration' in history) history.scrollRestoration='manual';
@@ -1238,12 +1416,16 @@
   const sound = document.getElementById('bgAudio');
   const playKey = document.getElementById('playBtn');
   let currentSound = 0, playRequest = 0;
+  let soundState='READY';
+  const soundLabels={READY:'準備完了',RETRY:'再試行',PLAYING:'再生中',PAUSED:'一時停止',LOADING:'読込中'};
+  const soundNames=['北海道の潮騒','八雲の雪を踏む音','たこ焼きの夜','ハチのオルゴール'];
   function showSound(state) {
+    soundState=state;
     const song = postcards[currentSound];
     document.getElementById('ampFile').textContent = String(currentSound+1).padStart(2,'0')+'. '+song.file;
-    document.getElementById('ampStatus').textContent = state+' · '+song.name.toUpperCase();
+    document.getElementById('ampStatus').textContent = tr(state,soundLabels[state])+' · '+tr(song.name.toUpperCase(),soundNames[currentSound]);
     document.getElementById('ampEq').classList.toggle('playing',state==='PLAYING');
-    playKey.textContent = sound.paused ? '▶ Play' : 'Ⅱ Pause';
+    playKey.textContent = sound.paused ? tr('▶ Play','▶ 再生') : tr('Ⅱ Pause','Ⅱ 一時停止');
   }
   function startSound() {
     const song = postcards[currentSound];
@@ -1311,9 +1493,56 @@
   function tick() {
     const parts=Object.fromEntries(japanTime.formatToParts(new Date()).map(p=>[p.type,p.value]));
     document.getElementById('clock').textContent=parts.hour+':'+parts.minute+' JST';
-    document.getElementById('season').textContent=['Winter','Spring','Summer','Autumn'][Math.floor(parts.month%12/3)];
+    document.getElementById('season').textContent=tr(['Winter','Spring','Summer','Autumn'],['冬','春','夏','秋'])[Math.floor(parts.month%12/3)];
   }
-  tick();
+  const description=document.querySelector('meta[name="description"]');
+  const originalDescription=description.content;
+  const languageKey='kitasora_os_language';
+  const languages=document.querySelectorAll('[data-lang]');
+  const jpTitles={home:'✦ 北空へようこそ.html',letters:'日曜日の手紙.mail',zine:'八雲の港.zine',shop:'紙もののお店.app',harbor:'Harbor Loop.yarn',about:'Lynnのこと.txt',note:'引き出しのメモ.exe'};
+  // Save the English text once. Only leaf elements are translated, never the controls around them.
+  const localized=[];
+  for(const attr of ['textContent','alt','aria-label','title']){
+    const key=attr==='textContent'?'data-ja':'data-ja-'+attr;
+    document.querySelectorAll('['+key+']').forEach(el=>{
+      const english=attr==='textContent'?el.textContent:el.getAttribute(attr);
+      const japanese=el.getAttribute(key);
+      localized.push(()=>{
+        const value=jp?japanese:english;
+        if(attr==='textContent')el.textContent=value;
+        else el.setAttribute(attr,value);
+      });
+    });
+  }
+  function updateChrome(name,url){
+    const title=(jp?jpTitles:titles)[name];
+    document.getElementById('browserTitle').textContent=title;
+    document.getElementById('browserAddr').textContent='https://kita-sora.com/'+url.search;
+    document.title='Kita-Sora OS 2000 · '+(name==='home'?'make home anywhere':title);
+  }
+  function setLanguage(lang){
+    jp=lang==='ja';
+    document.documentElement.lang=lang;
+    description.content=tr(originalDescription,'北空はLynnの小さなスタジオ。北海道八雲の35mm写真、手綴じの写真集、日曜日の手紙、紙ものと母の手編みをお届けします。');
+    try{localStorage.setItem(languageKey,lang)}catch{}
+    languages.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lang===lang)));
+    localized.forEach(render=>render());
+    document.querySelectorAll('[data-route]').forEach(a=>a.href='?page='+a.dataset.route+'&lang='+lang);
+    renderProducts();
+    renderToy();
+    if(!angles.hidden)showAngle(0);
+    if(last)renderNote();
+    showSound(soundState);
+    tick();
+    scheduleSky();
+  }
+  languages.forEach(b=>b.addEventListener('click',()=>{
+    const url=new URL(location.href);
+    url.searchParams.set('lang',b.dataset.lang);
+    history.replaceState(null,'',url);
+    setLanguage(b.dataset.lang);
+    updateChrome(document.querySelector('.page-view.active').id.slice(5),url);
+  }));
   setInterval(tick,15000);
   readRoute(true);
 </script>
